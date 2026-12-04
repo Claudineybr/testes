@@ -33,8 +33,8 @@
   <link rel="preconnect" href="https://images.unsplash.com">
     <!-- Marca a aba antes do primeiro paint (hash liberado na CSP): fora da home o HTML
        não pinta o hero nem o trilho de Natal, que o JS remove depois e faria a página pular. -->
-  <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}</script>
-  <link rel="stylesheet" href="/assets/app.css?v=33">
+  <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}try{var h=JSON.parse(localStorage.getItem('clauFlix_historico_v1')||'null');if(Array.isArray(h)&&h.length)document.documentElement.dataset.continuar='1'}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/app.css?v=34">
 </head>
 <body>
 
@@ -65,8 +65,13 @@
   </section>
 
   <main class="section" id="conteudo">
-    <section class="continuar" id="continuar" aria-label="Continuar assistindo" hidden></section>
-    <section class="continuar" id="natal" aria-label="Especial de Natal" hidden></section>
+    <!-- Trilho "Continuar assistindo" também reservado no HTML: ele é montado pelo JS acima
+         do grid e, ao aparecer depois do primeiro paint, empurrava o catálogo (CLS ~0,15
+         para quem volta com histórico). O <head> só o deixa visível quando há histórico. -->
+    <section class="continuar aguardando" id="continuar" aria-label="Continuar assistindo"><div class="sk rail-sk" aria-hidden="true"></div></section>
+    <!-- Trilho de Natal já reservado no HTML: ele fica acima do grid e só era revelado
+         pelo JS, o que empurrava o catálogo para baixo (CLS ~0,17 em rede lenta). -->
+    <section class="continuar aguardando" id="natal" aria-label="Especial de Natal"><div class="sk rail-sk" aria-hidden="true"></div></section>
     <div class="section-head">
       <h1 id="tituloSecao">Destaques</h1>
       <span class="contagem" id="contagem"></span>
@@ -111,6 +116,6 @@
   </div>
 
   <script src="/player.js?v=30"></script>
-    <script src="/assets/home.js?v=34"></script>
+    <script src="/assets/home.js?v=35"></script>
 </body>
 </html>

@@ -272,6 +272,9 @@
     html:not([data-view="home"]) #hero,
     html:not([data-view="home"]) #continuar,
     html:not([data-view="home"]) #natal { display: none; }
+    /* Sem histórico salvo não há trilho "Continuar assistindo" para reservar: o <head> marca
+       [data-continuar] quando encontra histórico, e só aí a reserva existe. */
+    html:not([data-continuar="1"]) #continuar { display: none; }
     /* Na home não há fileira de gêneros para reservar: o espaço sairia do lugar depois. */
     html[data-view="home"] #reservaBarras { display: none; }
     /* Minha Lista costuma abrir vazia: 12 cartões de esqueleto encolheriam para uma linha. */

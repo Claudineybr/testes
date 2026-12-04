@@ -588,6 +588,8 @@
         ? lerHistorico().map((h) => ({ h, item: itemDoHistorico(h) }))
         : [];
       assinaturaContinuar = assinaturaDoContinuar();
+      // A reserva de altura do HTML vale só enquanto o trilho está vazio (classe aguardando).
+      continuarEl.classList.remove('aguardando');
       if (!itens.length) { continuarEl.hidden = true; continuarEl.innerHTML = ''; return; }
 
       const progresso = lerProgressoPlayer();
