@@ -1,0 +1,51 @@
+{
+  "contagem": {},
+  "eventos": [],
+  "metricas": {
+    "ultima_run": {
+      "requisicoes": 64,
+      "ok": 64,
+      "429": 0,
+      "5xx": 0,
+      "retries": 0,
+      "falhas_definitivas": 0,
+      "html_invalido": 0,
+      "serie_inconsistente": 0,
+      "conflitos": 0,
+      "proxy_fallback": 0,
+      "proxy_hit": 0,
+      "pausas_evitadas": 99,
+      "http_realizados": 0,
+      "playwright_skip": 0,
+      "proxmint_listas": 0,
+      "link_em_a_href": 0,
+      "link_convertido_w2embed": 0,
+      "multifilme_paginas": 0,
+      "multifilme_arquivos": 0,
+      "robo": "filmes",
+      "quando": "2026-12-04T23:02:32+00:00",
+      "duracao_min": 16.6
+    },
+    "acumulado": {
+      "requisicoes": 64,
+      "ok": 64,
+      "429": 0,
+      "5xx": 0,
+      "retries": 0,
+      "falhas_definitivas": 0,
+      "html_invalido": 0,
+      "serie_inconsistente": 0,
+      "conflitos": 0,
+      "proxy_fallback": 0,
+      "proxy_hit": 0,
+      "pausas_evitadas": 99,
+      "http_realizados": 0,
+      "playwright_skip": 0,
+      "proxmint_listas": 0,
+      "link_em_a_href": 0,
+      "link_convertido_w2embed": 0,
+      "multifilme_paginas": 0,
+      "multifilme_arquivos": 0
+    }
+  }
+}
