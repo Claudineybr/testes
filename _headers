@@ -6,25 +6,15 @@
 # uma regra específica faz o Pages enviar o header duas vezes.
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://proxy-videos.claudineibu12.workers.dev https://api.theintrodb.org https://raw.githubusercontent.com https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://proxy-videos.claudineibu12.workers.dev https://api.theintrodb.org https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 
-/
-  Cache-Control: public, max-age=0, must-revalidate
-
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-/404.html
-  Cache-Control: public, max-age=0, must-revalidate
-
+# Só a regra /* define o cache do HTML: repetir o mesmo Cache-Control em /index.html ou
+# /404.html faz o Pages SOMAR as regras e enviar o header duplicado na resposta.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

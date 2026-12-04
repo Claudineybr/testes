@@ -671,10 +671,10 @@
       hero.dataset.k = '';
       hero.innerHTML = '<div class="sk hero-sk" aria-hidden="true"></div>';
       reservaBarras.hidden = false;
-      // Reserva a altura do trilho de Natal enquanto os dados chegam: sem isso o trilho
-      // entra depois do primeiro paint e empurra o resto da página (CLS alto).
-      if (!estado.homeOk && !hero.hidden) {
-        natalEl.hidden = false;
+      // O HTML já traz o trilho reservado (o primeiro paint precisa da altura); aqui só
+      // decidimos se ele continua: some fora da home ou quando o catálogo já está pronto.
+      natalEl.hidden = hero.hidden || estado.homeOk;
+      if (!natalEl.hidden) {
         natalEl.classList.add('aguardando');
         natalEl.innerHTML = '<div class="sk rail-sk" aria-hidden="true"></div>';
       }
