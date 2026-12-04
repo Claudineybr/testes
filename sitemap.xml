@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://testes-f1t.pages.dev/sitemap-1.xml</loc></sitemap>
-  <sitemap><loc>https://testes-f1t.pages.dev/sitemap-2.xml</loc></sitemap>
-  <sitemap><loc>https://testes-f1t.pages.dev/sitemap-3.xml</loc></sitemap>
-</sitemapindex>
+<!-- Só as rotas que existem de fato: a home. As fichas de título e /serie não são
+     publicadas (limite de 20.000 arquivos por deploy no Cloudflare Pages) e /serie
+     é noindex, então ficam fora do sitemap. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://testes-f1t.pages.dev/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,0 +1,1408 @@
+  (() => {
+    'use strict';
+
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+    // ===================================================================
+    // 1. CONFIGURAÇÃO
+    // ===================================================================
+    const CONFIG = {
+      WORKER_URL: 'https://proxy-videos.claudineibu12.workers.dev/',
+      CATALOGO_INDICE_URL: 'catalogo/indice.json',
+      FETCH_TIMEOUT_MS: 12000,
+      ITENS_POR_PAGINA: 50,
+      QTD_DESTAQUES: 20,
+      DESTAQUES_VALIDADE_MS: 30 * 60 * 1000,
+      TROCA_FUNDO_MS: 10000,
+      NEVE_INTERVALO_MS: 200,
+      NEVE_MAX_FLOCOS: 60,
+      QTD_LUZES: 36,
+      SKELETONS: 12,
+      DEBOUNCE_MS: 300,
+      CLASSIFICACAO_URL: 'classificacao.json',
+      CLASSIFICACAO_TIMEOUT_MS: 25000,
+      CLASSIFICACAO_GRACA_MS: 1500,
+      NOTAS_URL: 'catalogo/notas.json',
+      NOTAS_TIMEOUT_MS: 15000,
+      HOME_URL: 'catalogo/home.json',
+      HOME_TIMEOUT_MS: 8000,
+      CARTOES_URL: 'catalogo/cartoes.json',
+      VIDEOS_URL: 'catalogo/videos.json',
+      GENERO_INDEFINIDO: 'indefinido',
+      MAX_GENEROS_CARD: 2,
+      MAX_GENEROS_HERO: 3,
+      MAX_NATAL: 20,
+    };
+
+    const FUNDOS = [
+      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1280&q=70&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1280&q=70&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1280&q=70&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1280&q=70&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1280&q=70&auto=format&fm=webp&fit=crop'
+    ];
+
+    const LS = {
+      DESTAQUES: 'clauFlix_destaques_links_v3',
+      TIMESTAMP: 'clauFlix_destaques_timestamp_v3',
+      FAVORITOS: 'clauFlix_favoritos_v1',
+      HISTORICO: 'clauFlix_historico_v1',
+      PROGRESSO: 'clauFlix_progresso_v1',
+    };
+    const MAX_HISTORICO = 20;
+    const SS = { VIEW: 'clauFlix_view', SEARCH: 'clauFlix_search', PAGE: 'clauFlix_page', GENRE: 'clauFlix_genero', ORDEM: 'clauFlix_ordem', DECADA: 'clauFlix_decada' };
+    const TITULOS_VIEW = { home: 'Destaques', filmes: 'Filmes', series: 'Séries', favoritos: 'Minha Lista' };
+
+    // ===================================================================
+    // 2. UTILITÁRIOS
+    // ===================================================================
+    const $ = (id) => document.getElementById(id);
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const collator = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const normalizar = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    const isMobile = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+    const storage = {
+      ler(store, chave, padrao = null) { try { const v = store.getItem(chave); return v === null ? padrao : v; } catch { return padrao; } },
+      gravar(store, chave, valor) { try { store.setItem(chave, valor); } catch {  } },
+      lerArray(store, chave) { try { const v = JSON.parse(store.getItem(chave)); return Array.isArray(v) ? v : []; } catch { return []; } },
+    };
+
+    function debounce(fn, espera) {
+      let timer;
+      const debounced = (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), espera); };
+      debounced.cancelar = () => clearTimeout(timer);
+      return debounced;
+    }
+
+    function embaralhar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    const ordenarLista = (lista) => [...lista].sort((a, b) => collator.compare(a.titulo, b.titulo));
+    const temCapa = (item) => !!(item.thumbnailUrl && String(item.thumbnailUrl).trim());
+    // Cards têm ~190 px de largura: w342 do TMDB basta e pesa ~40% menos que w500.
+    const capaMenor = (url) => String(url || '').replace(/\/t\/p\/w500\//, '/t/p/w342/');
+
+    // ===================================================================
+    // 3. FUNDO, NEVE E LUZES
+    // ===================================================================
+
+    function iniciarSlideshow() {
+      const container = $('bg-slideshow');
+      const camadas = [document.createElement('div'), document.createElement('div')];
+      camadas.forEach((c) => { c.className = 'bg-layer'; container.appendChild(c); });
+      let indice = 0;
+      let camadaAtual = 0;
+
+      const trocar = () => {
+        const url = FUNDOS[indice];
+        const img = new Image();
+        img.onload = () => {
+          const proxima = camadas[camadaAtual];
+          proxima.style.backgroundImage = `url('${url}')`;
+          proxima.classList.add('visivel');
+          camadas[1 - camadaAtual].classList.remove('visivel');
+          camadaAtual = 1 - camadaAtual;
+          indice = (indice + 1) % FUNDOS.length;
+        };
+        img.src = url;
+      };
+      trocar();
+      setInterval(() => { if (!document.hidden) trocar(); }, CONFIG.TROCA_FUNDO_MS);
+    }
+
+    function iniciarNeve() {
+      if (reduzirMovimento) return;
+      const container = $('snow-container');
+      const simbolos = ['❅', '❆', '❄', '✧'];
+
+      setInterval(() => {
+        if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
+        const floco = document.createElement('div');
+        floco.className = 'snowflake';
+        floco.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        floco.style.left = Math.random() * 100 + 'vw';
+        floco.style.fontSize = Math.random() * 15 + 10 + 'px';
+        floco.style.opacity = Math.random() * 0.5 + 0.3;
+        floco.style.animationDuration = Math.random() * 5 + 3 + 's';
+        floco.addEventListener('animationend', () => floco.remove(), { once: true });
+        container.appendChild(floco);
+      }, CONFIG.NEVE_INTERVALO_MS);
+    }
+
+    function iniciarLuzes() {
+      const cores = ['#e5384a', '#ffc233', '#2fb59f', '#5aa9ff'];
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < CONFIG.QTD_LUZES; i++) {
+        const luz = document.createElement('i');
+        luz.style.setProperty('--c', cores[i % cores.length]);
+        luz.style.animationDelay = ((i * 0.37) % 2.4) + 's';
+        frag.appendChild(luz);
+      }
+      $('luzes').appendChild(frag);
+    }
+
+    // ===================================================================
+    // 4. ESTADO E DADOS
+    // ===================================================================
+    const estado = {
+      catalogo: [],
+      filmes: [],
+      series: [],
+      destaques: [],
+      porChave: new Map(),
+      todos: [],
+      temClassificacao: false,
+      notas: null,
+      generos: new Map(),
+      view: 'home',
+      busca: '',
+      genero: '',
+      ordem: '',
+      decada: '',
+      itens: [],
+      pagina: 1,
+      completo: false,
+      homeOk: false,
+      natal: [],
+      decadas: [],
+      totalTitulos: 0,
+      videos: null,
+    };
+
+    let favoritos = storage.lerArray(localStorage, LS.FAVORITOS);
+    let favKeys = new Set(favoritos.map((f) => f.k));
+
+    const grid = $('catalogGrid');
+    const paginacao = $('paginationContainer');
+    const searchInput = $('searchInput');
+    const tituloSecao = $('tituloSecao');
+    const contagem = $('contagem');
+    const filtroGeneros = $('filtroGeneros');
+    const hero = $('hero');
+    const continuarEl = $('continuar');
+    const natalEl = $('natal');
+    const ordemBox = $('ordem');
+    const reservaBarras = $('reservaBarras');
+    const selOrdem = $('selOrdem');
+    const selDecada = $('selDecada');
+    const videoModal = $('videoModal');
+    const playerContainer = $('playerContainer');
+    const modalTitulo = $('modalTitulo');
+    const linkOriginal = $('linkOriginal');
+
+    const PADRAO_LINK = /(_t\d+e(?:p)?\d+|_(\d+)x(\d+)|^(?:\d+|tt\d+)s\d+e\d+)/i;
+    const PADRAO_TITULO = /(T\d+E\d+|S\d+E\d+|\d+x\d+|\sE\d+$)/i;
+
+    function isSerie(item, entrada) {
+      if (PADRAO_LINK.test(item.link)) return true;
+      if (!PADRAO_TITULO.test(item.titulo)) return false;
+      return !(entrada && entrada.tipo === 'filme');
+    }
+
+    function nomeDaSerie(item) {
+      const nome = (item.serie || '').trim();
+      return nome || item.titulo.replace(/\s*-\s*(T\d+E\d+|\d+x\d+|\sE\d+$).*/i, '').trim();
+    }
+
+    const chave = (item) => (item.isAgrupado ? 'serie:' + item.titulo : item.link);
+
+    function agruparSeries(episodios) {
+      const mapa = new Map();
+      episodios.forEach((item) => {
+        const nome = nomeDaSerie(item);
+        if (!mapa.has(nome)) {
+          mapa.set(nome, {
+            titulo: nome, serie: nome, thumbnailUrl: item.thumbnailUrl,
+            link: `serie.html?nome=${encodeURIComponent(nome)}`, isAgrupado: true, _busca: normalizar(nome),
+            _eps: [], _generos: [],
+          });
+        }
+        mapa.get(nome)._eps.push(item);
+      });
+      return [...mapa.values()];
+    }
+
+    const arquivoDoLink = (link) => {
+      try { return decodeURIComponent(String(link || '').split(/[?#]/)[0].split('/').pop()).toLowerCase(); } catch { return ''; }
+    };
+
+    const limparGeneros = (lista) => (Array.isArray(lista) ? lista : []).filter((g) => g && g !== CONFIG.GENERO_INDEFINIDO);
+
+    function indexarClassificacao(cls) {
+      const porArquivo = new Map(Object.entries(cls));
+      const porTitulo = new Map();
+      porArquivo.forEach((entrada) => {
+        const t = normalizar(entrada && entrada.titulo);
+        if (t && !porTitulo.has(t)) porTitulo.set(t, entrada);
+      });
+      return { porArquivo, porTitulo };
+    }
+
+    function entradaDaClassificacao(indice, item, diag) {
+      const direta = indice.porArquivo.get(arquivoDoLink(item.link));
+      if (direta) { diag.porArquivo++; return direta; }
+      const porTitulo = indice.porTitulo.get(normalizar(item.titulo));
+      if (porTitulo) diag.porTitulo++;
+      return porTitulo || null;
+    }
+
+    function generosDaSerie(eps) {
+      const cont = new Map();
+      eps.forEach((ep) => (ep._generos || []).forEach((g) => cont.set(g, (cont.get(g) || 0) + 1)));
+      return [...cont].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0])).slice(0, CONFIG.MAX_GENEROS_HERO).map(([g]) => g);
+    }
+
+    function extrairAno(item) {
+      const m = String(item.titulo || '').match(/\(((?:19|20)\d{2})\)/) || arquivoDoLink(item.link).match(/[_\- ]((?:19|20)\d{2})(?:\.html?)?$/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    const RX_EP = /^(.+?)_(?:t(\d+)e(?:p)?(\d+)|(\d+)x(\d+))(?:_\d+)?$/i;
+    const RX_ID_EP = /^(\d+|tt\d+)s\d+e\d+$/i;
+
+    // Chave do arquivo em detalhes/ — mesma regra usada pela página da série/filme.
+    function chaveDetalhe(item) {
+      const base = arquivoDoLink(item.link).replace(/\.html?$/, '');
+      const mId = base.match(RX_ID_EP);
+      if (mId) return 'serie--' + mId[1];
+      const mEp = base.match(RX_EP);
+      if (!mEp) return base;
+      return 'serie--' + mEp[1].replace(/:/g, '--').replace(/[^a-z0-9_.-]/g, '_');
+    }
+
+    function carregarNotas() {
+      return buscarJson(CONFIG.NOTAS_URL, CONFIG.NOTAS_TIMEOUT_MS)
+        .then((n) => (n && typeof n === 'object' && !Array.isArray(n) ? n : null))
+        .catch((erro) => { console.warn('[Clau Flix] notas.json indisponível; cards seguem sem nota.', erro); return null; });
+    }
+
+    function aplicarNotas() {
+      const notas = estado.notas;
+      const notaDe = (item) => (notas && notas[chaveDetalhe(item)]) || 0;
+      estado.filmes.forEach((filme) => { filme._nota = notaDe(filme); });
+      estado.series.forEach((serie) => {
+        serie._eps.forEach((ep) => { ep._nota = notaDe(ep); });
+        serie._nota = serie._eps.reduce((maior, ep) => maior || ep._nota, 0);
+      });
+    }
+
+    function prepararCatalogo(dados, cls = null) {
+      estado.catalogo = dados;
+      const indice = cls ? indexarClassificacao(cls) : null;
+      estado.temClassificacao = !!indice;
+      const diag = { porArquivo: 0, porTitulo: 0, divergentes: 0 };
+
+      dados.forEach((item) => {
+        const entrada = indice ? entradaDaClassificacao(indice, item, diag) : null;
+        item._ehSerie = isSerie(item, entrada);
+        item._busca = normalizar(item._ehSerie ? nomeDaSerie(item) : item.titulo);
+        item._generos = entrada ? limparGeneros(entrada.generos) : [];
+        item._ano = extrairAno(item);
+        if (entrada && (entrada.tipo === 'serie') !== item._ehSerie) diag.divergentes++;
+      });
+
+      estado.filmes = ordenarLista(dados.filter((i) => !i._ehSerie));
+      estado.series = ordenarLista(agruparSeries(dados.filter((i) => i._ehSerie)));
+      estado.series.forEach((s) => {
+        s._generos = generosDaSerie(s._eps);
+        s._ano = Math.min(...s._eps.map((e) => e._ano || 9999).concat(9999));
+        if (s._ano === 9999) s._ano = 0;
+      });
+      aplicarNotas();
+      estado.todos = ordenarLista([...estado.filmes, ...estado.series]);
+
+      estado.porChave.clear();
+      estado.todos.forEach((i) => estado.porChave.set(chave(i), i));
+
+      if (indice) {
+        console.info(`[Clau Flix] classificação: ${diag.porArquivo + diag.porTitulo} de ${dados.length} itens casados ` +
+          `(${diag.porTitulo} pelo título); ${diag.divergentes} divergências de tipo resolvidas pelo padrão TxxExx do arquivo.`);
+      }
+    }
+
+    // ---- Home leve: catalogo/home.json (gerado por gerar_home.py) ----
+    function prepararItemHome(bruto) {
+      const origem = bruto && typeof bruto === 'object' ? bruto : {};
+      const agrupado = !!origem.isAgrupado;
+      const titulo = String(origem.titulo || '').trim();
+      const nome = String(origem.serie || '').trim();
+      return {
+        titulo,
+        serie: agrupado ? (nome || titulo) : nome,
+        temporada: origem.temporada || 0,
+        episodio: origem.episodio || 0,
+        link: origem.link || '',
+        thumbnailUrl: origem.thumbnailUrl || '',
+        videoUrl: origem.videoUrl || '',
+        isAgrupado: agrupado,
+        _ehSerie: agrupado,
+        _generos: limparGeneros(origem.generos),
+        _ano: Number(origem.ano) || 0,
+        _nota: Number(origem.nota) || 0,
+        _busca: normalizar(agrupado ? (nome || titulo) : titulo),
+        _eps: [],
+      };
+    }
+
+    // Considera a home "leve" pronta; o catálogo completo continua vazio até ser pedido.
+    function aplicarHome(dados) {
+      const home = dados && typeof dados === 'object' ? dados : {};
+      const lista = (brutos) => (Array.isArray(brutos) ? brutos : [])
+        .map(prepararItemHome)
+        .filter((i) => i.titulo && i.link);
+
+      estado.destaques = lista(home.destaques);
+      if (!estado.destaques.length) throw new Error('home.json sem destaques');
+      estado.natal = lista(home.natal);
+      estado.generos = new Map(Object.entries(home.generos && typeof home.generos === 'object' ? home.generos : {}));
+      estado.decadas = Array.isArray(home.decadas) ? home.decadas.slice() : [];
+      estado.totalTitulos = Number(home.total) || 0;
+      estado.homeOk = true;
+
+      [...estado.destaques, ...estado.natal].forEach((item) => {
+        const k = chave(item);
+        if (!estado.porChave.has(k)) estado.porChave.set(k, item);
+      });
+    }
+
+    function carregarHome() {
+      return buscarJson(CONFIG.HOME_URL, CONFIG.HOME_TIMEOUT_MS)
+        .catch((erro) => { console.warn('[Clau Flix] home.json indisponível; carregando o catálogo completo.', erro); return null; });
+    }
+
+    // Índice de cartões (catalogo/cartoes.json): tudo que as abas, a busca e Minha Lista precisam.
+    function prepararCartoes(dados) {
+      if (!Array.isArray(dados)) throw new Error('cartoes.json inválido');
+      const cartoes = dados.map((c) => {
+        const agrupado = !!c.s;
+        const titulo = String(c.t || '').trim();
+        return {
+          titulo,
+          serie: agrupado ? titulo : '',
+          link: c.l || '',
+          thumbnailUrl: c.u || '',
+          videoUrl: '',
+          isAgrupado: agrupado,
+          _ehSerie: agrupado,
+          _generos: limparGeneros(c.g),
+          _ano: Number(c.a) || 0,
+          _nota: Number(c.n) || 0,
+          _busca: normalizar(titulo),
+          _eps: [],
+        };
+      }).filter((c) => c.titulo && c.link);
+      if (!cartoes.length) throw new Error('cartoes.json vazio');
+
+      estado.catalogo = cartoes;
+      estado.filmes = ordenarLista(cartoes.filter((c) => !c.isAgrupado));
+      estado.series = ordenarLista(cartoes.filter((c) => c.isAgrupado));
+      estado.todos = ordenarLista(cartoes);
+      estado.temClassificacao = true;
+      estado.porChave.clear();
+      estado.todos.forEach((c) => estado.porChave.set(chave(c), c));
+      estado.completo = true;
+    }
+
+    // URLs dos vídeos ficam fora do índice (1,6 MB): só carregam quando algo vai tocar.
+    let promessaVideos = null;
+    function carregarVideos() {
+      if (estado.videos) return Promise.resolve(estado.videos);
+      if (!promessaVideos) {
+        promessaVideos = buscarJson(CONFIG.VIDEOS_URL, CONFIG.FETCH_TIMEOUT_MS)
+          .then((v) => (estado.videos = v && typeof v === 'object' && !Array.isArray(v) ? v : {}))
+          .catch((erro) => {
+            console.warn('[Clau Flix] videos.json indisponível; abrindo a ficha do título.', erro);
+            estado.videos = {};
+            return estado.videos;
+          })
+          .finally(() => { promessaVideos = null; });
+      }
+      return promessaVideos;
+    }
+
+    async function abrirPlayerDoIndice(link, titulo, inicio) {
+      const videos = await carregarVideos();
+      const url = videos[link];
+      if (!url) { window.location.href = urlDetalheFilme(link); return; }
+      abrirPlayer(url, titulo, link, inicio);
+    }
+
+    function gerenciarDestaques() {
+      const agora = Date.now();
+      const salvos = storage.lerArray(localStorage, LS.DESTAQUES);
+      const ts = parseInt(storage.ler(localStorage, LS.TIMESTAMP), 10);
+
+      if (salvos.length && ts && agora - ts < CONFIG.DESTAQUES_VALIDADE_MS) {
+        const recuperados = salvos.map((k) => estado.porChave.get(k)).filter(Boolean);
+        if (recuperados.length) { estado.destaques = recuperados; return; }
+      }
+
+      estado.destaques = embaralhar([...estado.filmes, ...estado.series]).slice(0, CONFIG.QTD_DESTAQUES);
+      storage.gravar(localStorage, LS.DESTAQUES, JSON.stringify(estado.destaques.map(chave)));
+      storage.gravar(localStorage, LS.TIMESTAMP, String(agora));
+    }
+
+    async function buscarJson(url, limiteMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), limiteMs);
+      try {
+        const resposta = await fetch(url, { signal: controller.signal });
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
+        return await resposta.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function buscarCatalogo(limiteMs) {
+      const indice = await buscarJson(CONFIG.CATALOGO_INDICE_URL, limiteMs);
+      if (!indice || !Array.isArray(indice.partes)) throw new Error('Índice do catálogo inválido');
+      const partes = await Promise.all(indice.partes.map((p) => buscarJson(p.arquivo, limiteMs)));
+      return partes.flat();
+    }
+
+    // ===================================================================
+    // 5. FAVORITOS (MINHA LISTA)
+    // ===================================================================
+    const rotuloFavorito = (titulo, ativo) => ativo ? `Remover ${titulo} da Minha Lista` : `Adicionar ${titulo} à Minha Lista`;
+
+    function salvarFavoritos() {
+      favKeys = new Set(favoritos.map((f) => f.k));
+      storage.gravar(localStorage, LS.FAVORITOS, JSON.stringify(favoritos));
+    }
+
+    function atualizarBotoesFavorito(k) {
+      const ativo = favKeys.has(k);
+      document.querySelectorAll('.fav-btn').forEach((b) => {
+        if (b.dataset.key !== k) return;
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', String(ativo));
+        b.textContent = ativo ? '★' : '☆';
+        b.setAttribute('aria-label', rotuloFavorito(b.dataset.titulo, ativo));
+      });
+    }
+
+    function alternarFavorito(botao) {
+      const k = botao.dataset.key;
+      if (favKeys.has(k)) {
+        favoritos = favoritos.filter((f) => f.k !== k);
+      } else {
+        const item = estado.porChave.get(k);
+        if (!item) return;
+        favoritos.push({ k, titulo: item.titulo, thumbnailUrl: item.thumbnailUrl || '', link: item.link, videoUrl: item.videoUrl || '', isAgrupado: !!item.isAgrupado });
+      }
+      salvarFavoritos();
+
+      if (estado.view === 'favoritos' && !estado.busca) {
+        recalcular();
+      } else {
+        atualizarBotoesFavorito(k);
+      }
+    }
+
+    // ===================================================================
+    // 6. RENDERIZAÇÃO
+    // ===================================================================
+
+    function favoritosAtuais() {
+      return [...favoritos].reverse().map((f) => estado.porChave.get(f.k) || f);
+    }
+
+    const lerHistorico = () => storage.lerArray(localStorage, LS.HISTORICO).filter((h) => h && h.k && h.titulo);
+    const gravarHistorico = (lista) => storage.gravar(localStorage, LS.HISTORICO, JSON.stringify(lista.slice(0, MAX_HISTORICO)));
+
+    // Progresso gravado pelo player (mesmo formato de player.js/serie.html)
+    function lerProgressoPlayer() {
+      try { const v = JSON.parse(localStorage.getItem(LS.PROGRESSO)); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
+    }
+    const chaveProgressoHistorico = (h) => (h.tipo === 'serie' ? `${h.k}:t${h.temp}e${h.ep}` : h.k);
+    function percentualVisto(h, progresso) {
+      const p = progresso[chaveProgressoHistorico(h)];
+      if (!p || !(p.dur > 0)) return 0;
+      return Math.max(1, Math.min(99, Math.round((p.time / p.dur) * 100)));
+    }
+
+    function registrarFilme(link, titulo) {
+      const item = estado.porChave.get(link);
+      const lista = lerHistorico().filter((h) => h.k !== link);
+      lista.unshift({ k: link, titulo, link, thumbnailUrl: item ? item.thumbnailUrl : '', videoUrl: (item && item.videoUrl) || '', tipo: 'filme', t: Date.now() });
+      gravarHistorico(lista);
+    }
+
+    // Assinatura do que a fila mostra: evita re-renderizar à toa quando o storage não mudou.
+    let assinaturaContinuar = '';
+    function assinaturaDoContinuar() {
+      const progresso = lerProgressoPlayer();
+      return lerHistorico().map((h) => {
+        const p = progresso[chaveProgressoHistorico(h)];
+        return [h.k, h.t, h.temp || '', h.ep || '', p ? Math.round(p.time / 30) : 0].join('~');
+      }).join('|');
+    }
+
+    // A fila precisa funcionar sem o catálogo completo: o histórico já guarda o que o card mostra.
+    function itemDoHistorico(h) {
+      const carregado = estado.porChave.get(h.k);
+      if (carregado) return carregado;
+      const titulo = h.titulo || 'Título';
+      const serie = h.tipo === 'serie';
+      const item = {
+        titulo,
+        serie: serie ? titulo : '',
+        temporada: h.temp || 0,
+        episodio: h.ep || 0,
+        link: h.link || (serie ? `serie.html?nome=${encodeURIComponent(titulo)}` : h.k),
+        thumbnailUrl: h.thumbnailUrl || '',
+        videoUrl: h.videoUrl || '',
+        isAgrupado: serie,
+        _ehSerie: serie,
+        _generos: [],
+        _ano: 0,
+        _nota: 0,
+        _busca: normalizar(titulo),
+      };
+      estado.porChave.set(h.k, item);
+      return item;
+    }
+
+    // Link da página da série já no episódio salvo (ver=1 abre o player direto nele).
+    const linkDoEpisodio = (h) => {
+      const base = h.link || (h.tipo === 'serie' ? `serie.html?nome=${encodeURIComponent(h.titulo)}` : h.k);
+      const extra = `t=${h.temp || 1}&e=${h.ep || 1}&ver=1`;
+      return base + (base.includes('?') ? '&' : '?') + extra;
+    };
+
+    function renderizarContinuar() {
+      const visivel = estado.view === 'home' && !estado.busca && !generoAtivo() && !filtrosExtras();
+      const itens = visivel
+        ? lerHistorico().map((h) => ({ h, item: itemDoHistorico(h) }))
+        : [];
+      assinaturaContinuar = assinaturaDoContinuar();
+      if (!itens.length) { continuarEl.hidden = true; continuarEl.innerHTML = ''; return; }
+
+      const progresso = lerProgressoPlayer();
+      continuarEl.innerHTML = `<h2>▶ Continuar assistindo</h2><div class="fila">${itens.map(({ h, item }) => {
+        const pct = percentualVisto(h, progresso);
+        const base = h.tipo === 'serie' ? `T${h.temp} · E${String(h.ep).padStart(2, '0')}` : 'Retomar';
+        const rotulo = pct ? `${base} · ${pct}%` : base;
+        // Série: o card já leva ao episódio. Filme: abre o player no segundo em que parou.
+        const alvo = h.tipo === 'serie'
+          ? { ...item, link: linkDoEpisodio(h) }
+          : { ...item, _inicio: (progresso[chaveProgressoHistorico(h)] || {}).time || 0 };
+        return `<div class="fila-item">${cardHtml(alvo)}<span class="fila-rotulo"${pct ? ` title="Você já assistiu ${pct}%"` : ''}>${esc(rotulo)}</span>` +
+          `<button type="button" class="fila-x" data-remover="${esc(h.k)}" aria-label="Remover ${esc(h.titulo)} de Continuar assistindo" title="Remover">✕</button></div>`;
+      }).join('')}</div>`;
+      continuarEl.hidden = false;
+    }
+
+    const RX_NATAL = /\b(natal|natalin[oa]s?|christmas|xmas|noel|grinch|navidad|expresso polar|polar express|santa claus)\b/;
+
+    function renderizarNatal() {
+      const itens = (estado.view === 'home' && !estado.busca && !generoAtivo() && !filtrosExtras())
+        ? (estado.completo
+          ? estado.todos.filter((i) => RX_NATAL.test(normalizar(i.titulo))).slice(0, CONFIG.MAX_NATAL)
+          : estado.natal)
+        : [];
+      natalEl.classList.remove('aguardando');
+      if (!itens.length) { natalEl.hidden = true; natalEl.innerHTML = ''; return; }
+      natalEl.innerHTML = `<h2>🎄 Especial de Natal</h2><div class="fila">${itens.map((item) =>
+        `<div class="fila-item">${cardHtml(item)}</div>`).join('')}</div>`;
+      natalEl.hidden = false;
+    }
+
+    function diasParaNatal() {
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      let natal = new Date(hoje.getFullYear(), 11, 25);
+      if (natal < hoje) natal = new Date(hoje.getFullYear() + 1, 11, 25);
+      return Math.round((natal - hoje) / 864e5);
+    }
+    function textoContagem() {
+      const d = diasParaNatal();
+      if (d === 0) return '🎅 Hoje é Natal! Feliz Natal!';
+      if (d === 1) return '🎁 Falta 1 dia para o Natal!';
+      return `🎁 Faltam ${d} dias para o Natal!`;
+    }
+
+    async function surpreenda() {
+      if (!(await garantirLista())) return;
+      let base = universoDaView();
+      const genero = generoAtivo();
+      if (genero) base = base.filter((i) => (i._generos || []).includes(genero));
+      base = aplicarOrdemEDecada(base);
+      if (!base.length) return;
+      const item = base[Math.floor(Math.random() * base.length)];
+      window.location.href = item.isAgrupado ? item.link : urlDetalheFilme(item.link);
+    }
+
+    const urlDetalheFilme = (link) => `serie.html?filme=${encodeURIComponent(link)}`;
+
+    function salvarSessao() {
+      storage.gravar(sessionStorage, SS.VIEW, estado.view);
+      storage.gravar(sessionStorage, SS.SEARCH, estado.busca);
+      storage.gravar(sessionStorage, SS.PAGE, String(estado.pagina));
+      storage.gravar(sessionStorage, SS.GENRE, estado.genero);
+      storage.gravar(sessionStorage, SS.ORDEM, estado.ordem);
+      storage.gravar(sessionStorage, SS.DECADA, estado.decada);
+    }
+
+    function marcarNavAtiva(view) {
+      document.querySelectorAll('nav a').forEach((a) => {
+        const ativo = a.dataset.view === view;
+        a.classList.toggle('active', ativo);
+        if (ativo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    }
+
+    function mostrarSkeleton() {
+      grid.setAttribute('aria-busy', 'true');
+      paginacao.innerHTML = '';
+      contagem.textContent = '';
+      hero.hidden = (viewDaUrl() || storage.ler(sessionStorage, SS.VIEW, 'home')) !== 'home';
+      hero.dataset.k = '';
+      hero.innerHTML = '<div class="sk hero-sk" aria-hidden="true"></div>';
+      reservaBarras.hidden = false;
+      // Reserva a altura do trilho de Natal enquanto os dados chegam: sem isso o trilho
+      // entra depois do primeiro paint e empurra o resto da página (CLS alto).
+      if (!estado.homeOk && !hero.hidden) {
+        natalEl.hidden = false;
+        natalEl.classList.add('aguardando');
+        natalEl.innerHTML = '<div class="sk rail-sk" aria-hidden="true"></div>';
+      }
+      grid.innerHTML = Array.from({ length: CONFIG.SKELETONS }, () => `
+        <div class="skeleton-card" aria-hidden="true">
+          <div class="sk sk-img"></div>
+          <div class="sk-body"><div class="sk sk-linha"></div><div class="sk sk-linha curta"></div></div>
+        </div>`).join('');
+    }
+
+    function mostrarErro(erro) {
+      const demorou = erro && erro.name === 'AbortError';
+      let titulo = 'Não foi possível carregar o catálogo';
+      let msg = 'Algo deu errado ao buscar os filmes e séries. Tente novamente em instantes.';
+      if (!navigator.onLine) { titulo = 'Você está sem internet'; msg = 'Verifique sua conexão e tente novamente.'; }
+      else if (demorou) { titulo = 'O catálogo está demorando demais'; msg = 'A conexão está lenta ou o servidor não respondeu a tempo. Tente de novo.'; }
+
+      hero.hidden = true;
+      reservaBarras.hidden = true;
+      contagem.textContent = '';
+      grid.setAttribute('aria-busy', 'false');
+      paginacao.innerHTML = '';
+      grid.innerHTML = `
+        <div class="estado-grid" role="alert">
+          <div class="estado-icone" aria-hidden="true">🎅</div>
+          <h3>${titulo}</h3>
+          <p>${msg}</p>
+          <button type="button" class="btn btn-primary" data-acao="tentar" aria-label="Tentar carregar o catálogo novamente">↻ Tentar novamente</button>
+        </div>`;
+    }
+
+    function htmlVazio() {
+      if (estado.view === 'favoritos' && !estado.busca && !generoAtivo()) {
+        return `<div class="estado-grid"><div class="estado-icone" aria-hidden="true">⭐</div><h3>Sua lista está vazia</h3><p>Toque na estrela de qualquer filme ou série para salvá-lo aqui.</p><button type="button" class="btn btn-primary" data-acao="ir-filmes">Explorar filmes</button></div>`;
+      }
+      return `<div class="estado-grid"><div class="estado-icone" aria-hidden="true">😕</div><h3>Nenhum resultado encontrado</h3><p>Tente outro termo de pesquisa ou outro gênero.</p></div>`;
+    }
+
+    function legendaCard(item) {
+      const generos = (item._generos || []).slice(0, CONFIG.MAX_GENEROS_CARD).join(' · ');
+      return generos || (item.isAgrupado ? 'Ver Episódios' : 'Assistir');
+    }
+
+    function cardHtml(item) {
+      const k = chave(item);
+      const fav = favKeys.has(k);
+      const titulo = esc(item.titulo);
+      const rotulo = item.isAgrupado ? 'SÉRIE' : 'FILME';
+      const capa = temCapa(item) ? `<img src="${esc(capaMenor(item.thumbnailUrl))}" alt="Capa de ${titulo}" width="342" height="513" loading="lazy" decoding="async">` : '';
+      const nota = Number(item._nota) || 0;
+      const seloNota = nota ? `<span class="nota-selo" title="Nota no TMDB">★ ${nota.toFixed(1)}</span>` : '';
+
+      return `
+        <article class="card">
+          <a href="${esc(item.link)}" class="card-link${item.isAgrupado ? '' : ' filme-card'}"
+             data-url="${esc(item.videoUrl || '')}" data-inicio="${Number(item._inicio) || 0}" data-titulo="${titulo}" data-link="${esc(item.link)}"
+             aria-label="${item.isAgrupado ? 'Ver episódios de' : 'Assistir'} ${titulo}">
+            <div class="card-media">
+              ${capa}
+              <div class="card-fallback"${temCapa(item) ? ' hidden' : ''}><i class="fb-play" aria-hidden="true">▶</i><strong class="fb-titulo">${titulo}</strong></div>
+              <span class="tag${item.isAgrupado ? ' serie' : ''}">${rotulo}</span>
+              ${seloNota}
+            </div>
+            <div class="card-info">
+              <h3>${titulo}</h3>
+              <div class="meta"><span>${esc(legendaCard(item))}</span><span class="rating">${item._ano || '▶ Play'}</span></div>
+            </div>
+          </a>
+          <button type="button" class="fav-btn${fav ? ' ativo' : ''}" data-key="${esc(k)}" data-titulo="${titulo}"
+                  aria-pressed="${fav}" aria-label="${esc(rotuloFavorito(item.titulo, fav))}">${fav ? '★' : '☆'}</button>
+        </article>`;
+    }
+
+    // "Retomar" no hero: só quando o destaque tem episódio no histórico (série) ou progresso salvo (filme).
+    function retomarDoItem(item) {
+      const k = chave(item);
+      if (item.isAgrupado) {
+        const h = lerHistorico().find((x) => x.k === k && x.tipo === 'serie' && x.temp && x.ep);
+        if (!h) return null;
+        return { href: linkDoEpisodio(h), filme: false, rotulo: `Retomar T${h.temp} · E${String(h.ep).padStart(2, '0')}` };
+      }
+      const p = lerProgressoPlayer()[k];
+      if (!p || !(p.time > 10) || !item.videoUrl) return null;
+      return { href: item.link, filme: true, url: item.videoUrl, inicio: Math.round(p.time), rotulo: 'Retomar' };
+    }
+
+    function renderizarHero() {
+      if (estado.view !== 'home' || estado.busca || generoAtivo() || filtrosExtras() || !estado.destaques.length) { hero.hidden = true; return; }
+
+      const item = estado.destaques.find(temCapa) || estado.destaques[0];
+      const k = chave(item);
+      const generos = (item._generos || []).slice(0, CONFIG.MAX_GENEROS_HERO);
+      const retomar = retomarDoItem(item);
+      const versao = `${k}|${generos.join(',')}|${diasParaNatal()}|${retomar ? retomar.rotulo + (retomar.inicio || '') : ''}`;
+      hero.hidden = false;
+      if (hero.dataset.k === versao) { atualizarBotoesFavorito(k); return; }
+      hero.dataset.k = versao;
+
+      const titulo = esc(item.titulo);
+      const fav = favKeys.has(k);
+      const capa = temCapa(item) ? String(item.thumbnailUrl).replace(/"/g, '%22') : '';
+      if (capa) hero.style.setProperty('--capa', `url("${capa}")`); else hero.style.removeProperty('--capa');
+
+      hero.innerHTML = `
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+          ${capa ? `<img class="hero-poster" src="${esc(capa)}" alt="Capa de ${titulo}" width="500" height="750" decoding="async">` : ''}
+          <div class="hero-texto">
+            <span class="eyebrow">🎄 Especial de Natal · Em destaque</span>
+            <span class="contagem-natal" aria-live="off">${textoContagem()}</span>
+            <h2 class="hero-titulo">${titulo}</h2>
+            <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}</p>
+            ${generos.length ? `<div class="hero-generos">${generos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
+            <div class="hero-acoes">
+              <a href="${esc(item.link)}" class="btn btn-primary${item.isAgrupado ? '' : ' filme-card'}"
+                 data-url="${esc(item.videoUrl || '')}" data-titulo="${titulo}" data-link="${esc(item.link)}"
+                 aria-label="${item.isAgrupado ? 'Ver episódios de' : 'Assistir'} ${titulo}">${item.isAgrupado ? '▶ Ver episódios' : '▶ Assistir agora'}</a>
+              ${retomar ? (retomar.filme
+                ? `<a href="${esc(retomar.href)}" class="btn btn-vidro filme-card" data-url="${esc(retomar.url)}" data-inicio="${retomar.inicio}" data-titulo="${titulo}" data-link="${esc(item.link)}" aria-label="Retomar ${titulo} de onde você parou">▶ ${esc(retomar.rotulo)}</a>`
+                : `<a href="${esc(retomar.href)}" class="btn btn-vidro" aria-label="${esc(retomar.rotulo)} de ${titulo}">▶ ${esc(retomar.rotulo)}</a>`) : ''}
+              <button type="button" class="fav-btn hero-fav${fav ? ' ativo' : ''}" data-key="${esc(k)}" data-titulo="${titulo}"
+                      aria-pressed="${fav}" aria-label="${esc(rotuloFavorito(item.titulo, fav))}">${fav ? '★' : '☆'}</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderizar() {
+      const total = estado.itens.length;
+      grid.setAttribute('aria-busy', 'false');
+      tituloSecao.textContent = tituloAtual();
+      atualizarMeta();
+      reservaBarras.hidden = true;
+      contagem.textContent = total ? `${total} ${total === 1 ? 'título' : 'títulos'}` : '';
+      renderizarHero();
+      renderizarContinuar();
+      renderizarNatal();
+
+      if (total === 0) { grid.innerHTML = htmlVazio(); paginacao.innerHTML = ''; salvarSessao(); return; }
+
+      const totalPaginas = Math.ceil(total / CONFIG.ITENS_POR_PAGINA);
+      estado.pagina = Math.min(Math.max(1, estado.pagina), totalPaginas);
+
+      const inicio = (estado.pagina - 1) * CONFIG.ITENS_POR_PAGINA;
+      const fim = Math.min(inicio + CONFIG.ITENS_POR_PAGINA, total);
+
+      let html = estado.itens.slice(inicio, fim).map(cardHtml).join('');
+      if (total > CONFIG.ITENS_POR_PAGINA) {
+        html += `<div class="aviso-mais">Mostrando <strong>${fim}</strong> de <strong>${total}</strong> resultados.</div>`;
+      }
+      grid.innerHTML = html;
+      renderizarPaginacao(totalPaginas);
+      salvarSessao();
+    }
+
+    function renderizarPaginacao(totalPaginas) {
+      if (totalPaginas <= 1) { paginacao.innerHTML = ''; return; }
+      const atual = estado.pagina;
+      const btn = (n, texto = n) => {
+        const ativo = n === atual && texto === n;
+        return `<button type="button" class="page-btn${ativo ? ' active' : ''}" data-page="${n}" aria-label="${typeof texto === 'number' ? 'Página ' + n : texto}"${ativo ? ' aria-current="page"' : ''}>${texto}</button>`;
+      };
+
+      const inicio = Math.max(1, atual - 2);
+      const fim = Math.min(totalPaginas, atual + 2);
+      let html = '';
+      if (atual > 1) html += btn(atual - 1, '« Anterior');
+      if (inicio > 1) { html += btn(1); if (inicio > 2) html += '<span class="page-dots">...</span>'; }
+      for (let i = inicio; i <= fim; i++) html += btn(i);
+      if (fim < totalPaginas) { if (fim < totalPaginas - 1) html += '<span class="page-dots">...</span>'; html += btn(totalPaginas); }
+      if (atual < totalPaginas) html += btn(atual + 1, 'Próxima »');
+      paginacao.innerHTML = html;
+    }
+
+    function irParaPagina(n) {
+      estado.pagina = n;
+      renderizar();
+      document.querySelector('.section').scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth' });
+    }
+
+    // ===================================================================
+    // 7. NAVEGAÇÃO, BUSCA E FILTRO DE GÊNERO
+    // ===================================================================
+
+    const generoAtivo = () => (estado.generos.size ? estado.genero : '');
+
+    const META_VIEW = {
+      home: ['🎄 Clau Flix - Especial de Natal', 'Clau Flix reúne filmes e séries de Natal para assistir na hora: catálogo com capas, notas, gêneros e player direto no navegador.'],
+      filmes: ['Filmes de Natal para assistir agora - Clau Flix', 'Catálogo de filmes natalinos com capa, nota e gênero. Filtre por gênero, década e ordem e assista no navegador.'],
+      series: ['Séries de Natal para maratonar - Clau Flix', 'Séries natalinas com todos os episódios organizados por temporada e player direto no navegador.'],
+      favoritos: ['Minha lista - Clau Flix', 'Os filmes e séries de Natal que você salvou para assistir depois.'],
+    };
+
+    // Título e descrição acompanham a aba atual: a listagem de filmes não deve herdar o title da home.
+    function atualizarMeta() {
+      const meta = !estado.busca && META_VIEW[estado.view] ? META_VIEW[estado.view] : null;
+      const titulo = estado.busca
+        ? `Busca: "${estado.busca}" - Clau Flix`
+        : (meta ? meta[0] : META_VIEW.home[0]);
+      const desc = estado.busca
+        ? `Resultados de filmes e séries de Natal para "${estado.busca}" no catálogo Clau Flix.`
+        : (meta ? meta[1] : META_VIEW.home[1]);
+      document.title = titulo;
+      const pdesc = document.querySelector('meta[name="description"]');
+      if (pdesc) pdesc.setAttribute('content', desc);
+      const ogt = document.querySelector('meta[property="og:title"]');
+      if (ogt) ogt.setAttribute('content', titulo.replace(/^🎄 /, ''));
+      const ogd = document.querySelector('meta[property="og:description"]');
+      if (ogd) ogd.setAttribute('content', desc);
+    }
+
+    function tituloAtual() {
+      const genero = generoAtivo();
+      const base = estado.busca
+        ? `Resultados para: "${estado.busca}"`
+        : (estado.view === 'home' && (genero || filtrosExtras()) ? 'Catálogo' : TITULOS_VIEW[estado.view]);
+      const partes = [base, genero, estado.decada ? `${estado.decada}s` : ''].filter(Boolean);
+      return partes.join(' · ');
+    }
+
+    // Busca por palavras: "matrix 1999" acha "The Matrix (1999)". Título que contém o
+    // termo inteiro (ou começa por ele) vem antes dos que só têm as palavras soltas.
+    function casarBusca(itens, termo) {
+      const palavras = termo.split(/[^a-z0-9]+/).filter(Boolean);
+      if (!palavras.length) return itens;
+      const achados = [];
+      itens.forEach((i) => {
+        const alvo = i._busca;
+        let primeiro = -1;
+        for (const p of palavras) {
+          const at = alvo.indexOf(p);
+          if (at < 0) return;
+          if (primeiro < 0 || at < primeiro) primeiro = at;
+        }
+        const peso = (alvo.includes(termo) ? 0 : 1) + (alvo.startsWith(palavras[0]) ? 0 : 1);
+        achados.push({ i, peso, primeiro });
+      });
+      achados.sort((a, b) => a.peso - b.peso || a.primeiro - b.primeiro);
+      return achados.map((x) => x.i);
+    }
+
+    function universoDaView() {
+      if (estado.busca) return casarBusca(estado.todos, normalizar(estado.busca));
+      if (estado.view === 'filmes') return estado.filmes;
+      if (estado.view === 'series') return estado.series;
+      if (estado.view === 'favoritos') return favoritosAtuais();
+      return estado.todos;
+    }
+
+    function contarGeneros(itens) {
+      const mapa = new Map();
+      itens.forEach((i) => (i._generos || []).forEach((g) => mapa.set(g, (mapa.get(g) || 0) + 1)));
+      return mapa;
+    }
+
+    function renderizarChips() {
+      if (!estado.generos.size) { filtroGeneros.hidden = true; filtroGeneros.innerHTML = ''; return; }
+
+      const rolagem = filtroGeneros.scrollLeft;
+      const focado = filtroGeneros.contains(document.activeElement) ? document.activeElement.dataset.genero : null;
+      const atual = generoAtivo();
+      const chip = (valor, texto, qtd) =>
+        `<button type="button" class="chip" data-genero="${esc(valor)}" aria-pressed="${atual === valor}">${esc(texto)}${qtd ? `<small>${qtd}</small>` : ''}</button>`;
+
+      const ordenados = [...estado.generos].sort((a, b) => b[1] - a[1] || collator.compare(a[0], b[0]));
+      // No modo leve (home.json) a contagem é do catálogo inteiro, não dos 20 destaques na tela.
+      const comContagem = estado.completo;
+      filtroGeneros.innerHTML = chip('', 'Todos', 0) + ordenados.map(([g, n]) => chip(g, g, comContagem ? n : 0)).join('');
+      filtroGeneros.hidden = false;
+      filtroGeneros.scrollLeft = rolagem;
+      if (focado !== null) {
+        const alvo = filtroGeneros.querySelector(`[data-genero="${CSS.escape(focado)}"]`);
+        if (alvo) alvo.focus({ preventScroll: true });
+      }
+    }
+
+    const filtrosExtras = () => !!(estado.decada || estado.ordem);
+
+    function aplicarOrdemEDecada(lista) {
+      let r = lista;
+      if (estado.decada) { const d = parseInt(estado.decada, 10); r = r.filter((i) => i._ano >= d && i._ano < d + 10); }
+      const cmp = {
+        az: (a, b) => collator.compare(a.titulo, b.titulo),
+        za: (a, b) => collator.compare(b.titulo, a.titulo),
+        novos: (a, b) => (b._ano || 0) - (a._ano || 0) || collator.compare(a.titulo, b.titulo),
+        antigos: (a, b) => (a._ano || 9999) - (b._ano || 9999) || collator.compare(a.titulo, b.titulo),
+      }[estado.ordem];
+      return cmp ? [...r].sort(cmp) : r;
+    }
+
+    function renderizarOrdem(universo, decadasProntas = null) {
+      const decadas = decadasProntas || [...new Set(universo.filter((i) => i._ano).map((i) => Math.floor(i._ano / 10) * 10))].sort((a, b) => b - a);
+      if (estado.decada && !decadas.includes(parseInt(estado.decada, 10))) estado.decada = '';
+      selDecada.innerHTML = '<option value="">Todas</option>' + decadas.map((d) => `<option value="${d}">${d}s</option>`).join('');
+      selDecada.value = estado.decada;
+      selOrdem.value = estado.ordem;
+      selDecada.closest('label').hidden = !decadas.length;
+      ordemBox.hidden = !(universo.length || decadas.length);
+    }
+
+    function recalcular({ resetPagina = false } = {}) {
+      if (!estado.completo) {
+        // Home leve: chips, décadas e destaques já vêm prontos do home.json.
+        renderizarOrdem([], estado.decadas);
+        renderizarChips();
+        const genero = generoAtivo();
+        const lista = genero ? estado.destaques.filter((i) => (i._generos || []).includes(genero)) : estado.destaques;
+        estado.itens = aplicarOrdemEDecada(lista);
+        if (resetPagina) estado.pagina = 1;
+        renderizar();
+        return;
+      }
+
+      const universo = universoDaView();
+      renderizarOrdem(universo);
+      estado.generos = estado.temClassificacao ? contarGeneros(universo) : new Map();
+      if (estado.temClassificacao && estado.genero && !estado.generos.has(estado.genero)) estado.genero = '';
+
+      const genero = generoAtivo();
+      if (genero) estado.itens = universo.filter((i) => (i._generos || []).includes(genero));
+      else estado.itens = (estado.view === 'home' && !estado.busca && !filtrosExtras()) ? estado.destaques : universo;
+      estado.itens = aplicarOrdemEDecada(estado.itens);
+
+      if (resetPagina) estado.pagina = 1;
+      renderizarChips();
+      renderizar();
+    }
+
+    async function alternarGenero(genero) {
+      estado.genero = estado.genero === genero ? '' : genero;
+      if (estado.genero && !(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+    }
+
+    async function mudarView(novaView) {
+      buscar.cancelar();
+      estado.view = novaView;
+      estado.busca = '';
+      searchInput.value = '';
+      marcarNavAtiva(novaView);
+      // "Início" volta ao começo: sem gênero, ordenação ou década pendurados da aba anterior.
+      if (novaView === 'home') { estado.genero = ''; estado.ordem = ''; estado.decada = ''; }
+      if (novaView !== 'home' && !(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+
+      if (!navegandoHistorico) {
+        const url = new URL(location.href);
+        if (novaView === 'home') url.searchParams.delete('view'); else url.searchParams.set('view', novaView);
+        history.pushState({ view: novaView }, '', url.pathname + url.search + url.hash);
+      }
+    }
+
+    let navegandoHistorico = false;
+    window.addEventListener('popstate', (e) => {
+      const alvo = (e.state && e.state.view) || viewDaUrl() || 'home';
+      navegandoHistorico = true;
+      Promise.resolve(mudarView(alvo)).finally(() => { navegandoHistorico = false; });
+    });
+
+    async function executarBusca() {
+      const texto = searchInput.value.trim();
+      if (!normalizar(texto)) { mudarView(estado.view); return; }
+      estado.busca = texto;
+      if (!(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+    }
+    const buscar = debounce(executarBusca, CONFIG.DEBOUNCE_MS);
+
+    // Sessão com filtro, busca ou aba que não seja a home só funciona com o catálogo completo.
+    const precisaLista = () => estado.view !== 'home' || !!estado.busca || !!estado.genero || !!estado.ordem || !!estado.decada;
+
+    // A aba vem da URL (?view=filmes): link compartilhável e F5 não troca de tela.
+    // Sem parâmetro, sempre abre em Destaques — e não na última aba visitada.
+    function viewDaUrl() {
+      const v = new URLSearchParams(location.search).get('view');
+      return TITULOS_VIEW[v] ? v : '';
+    }
+
+    function restaurarSessao() {
+      estado.view = viewDaUrl() || 'home';
+      estado.busca = storage.ler(sessionStorage, SS.SEARCH, '');
+      estado.genero = storage.ler(sessionStorage, SS.GENRE, '');
+      estado.ordem = storage.ler(sessionStorage, SS.ORDEM, '');
+      estado.decada = storage.ler(sessionStorage, SS.DECADA, '');
+      estado.pagina = parseInt(storage.ler(sessionStorage, SS.PAGE, '1'), 10) || 1;
+
+      searchInput.value = estado.busca;
+      marcarNavAtiva(estado.view);
+    }
+
+    // ===================================================================
+    // 8. PLAYER MODAL
+    // ===================================================================
+    let focoAnterior = null;
+
+    function abrirPlayer(videoUrl, titulo, linkHtml, inicio = 0) {
+      if (window.ClauPlayer) {
+        ClauPlayer.escolher({
+          chave: linkHtml, videoUrl, titulo, subtitulo: 'Filme', link: linkHtml, workerUrl: CONFIG.WORKER_URL, inicio,
+          aoIniciar: () => registrarFilme(linkHtml, titulo),
+          aoFechar: () => renderizarContinuar(),
+          segmentos: () => ClauPlayer.segmentosDoArquivo(linkHtml),
+        });
+        return;
+      }
+      registrarFilme(linkHtml, titulo);
+      if (!videoUrl || !videoUrl.trim() || videoUrl === 'undefined') {
+        alert('Link do vídeo não encontrado no catálogo. Abrindo a página do título.');
+        window.location.href = urlDetalheFilme(linkHtml);
+        return;
+      }
+
+      focoAnterior = document.activeElement;
+      modalTitulo.textContent = titulo;
+      // Páginas .html de título não são publicadas no Pages (dão 404): aponta para a ficha interna.
+      linkOriginal.href = urlDetalheFilme(linkHtml);
+      playerContainer.innerHTML = '<p>Carregando vídeo...</p>';
+      videoModal.classList.add('aberto');
+      document.body.classList.add('modal-aberto');
+      $('btnFechar').focus();
+
+      const ehArquivoDeVideo = /\.(mp4|webm|m4v|mov|ogv|ogg)(\?|#|$)/i.test(videoUrl);
+      const ehEmbed = !ehArquivoDeVideo && /youtube\.com|youtu\.be|vimeo\.com|tankie\.tube|dailymotion|\/embed\//i.test(videoUrl);
+      if (ehEmbed) {
+        playerContainer.innerHTML = `<iframe src="${esc(videoUrl)}" title="${esc(titulo)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+        return;
+      }
+
+      const urlParaTocar = videoUrl.startsWith('http://') ? `${CONFIG.WORKER_URL}?url=${encodeURIComponent(videoUrl)}` : videoUrl;
+      playerContainer.innerHTML = `<video id="meuPlayer" controls playsinline autoplay preload="metadata" src="${esc(urlParaTocar)}">Seu navegador não suporta vídeo HTML5.</video>`;
+      $('meuPlayer').addEventListener('error', () => {
+        playerContainer.innerHTML = `
+          <div class="erro-player">
+            <h3>Vídeo indisponível 😕</h3>
+            <p>O navegador bloqueou a conexão com o vídeo.</p>
+            <a href="${esc(urlDetalheFilme(linkHtml))}" class="btn-erro">Abrir ficha do título</a>
+          </div>`;
+      });
+    }
+
+    function fecharModal() {
+      videoModal.classList.remove('aberto');
+      document.body.classList.remove('modal-aberto');
+      playerContainer.innerHTML = '';
+      renderizarContinuar();
+      if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+    }
+
+    // ===================================================================
+    // 9. EVENTOS (DELEGAÇÃO)
+    // ===================================================================
+    // Um único listener cobre hero e grid (retry, favoritos e filmes no modal)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-acao="tentar"]')) { iniciar(); return; }
+      if (e.target.closest('[data-acao="ir-home"]')) { window.location.href = '/'; return; }
+      if (e.target.closest('[data-acao="ir-filmes"]')) { mudarView('filmes'); return; }
+
+      const rem = e.target.closest('[data-remover]');
+      if (rem) { gravarHistorico(lerHistorico().filter((h) => h.k !== rem.dataset.remover)); renderizarContinuar(); return; }
+
+      const fav = e.target.closest('.fav-btn');
+      if (fav) { alternarFavorito(fav); return; }
+
+      const filme = e.target.closest('.filme-card');
+      const teclaModificadora = e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
+      if (filme && !teclaModificadora) {
+        e.preventDefault();
+
+        const direto = (filme.classList.contains('btn') || filme.closest('#continuar')) && (filme.dataset.url || filme.dataset.link);
+        const inicio = Number(filme.dataset.inicio) || 0;
+        if (!direto) window.location.href = urlDetalheFilme(filme.dataset.link);
+        else if (filme.dataset.url) abrirPlayer(filme.dataset.url, filme.dataset.titulo, filme.dataset.link, inicio);
+        else abrirPlayerDoIndice(filme.dataset.link, filme.dataset.titulo, inicio);   // vídeo vem do videos.json
+      }
+    });
+
+    grid.addEventListener('error', (e) => {
+      if (e.target.tagName !== 'IMG') return;
+      e.target.hidden = true;
+      const fallback = e.target.nextElementSibling;
+      if (fallback) fallback.hidden = false;
+    }, true);
+
+    hero.addEventListener('error', (e) => {
+      if (e.target.classList && e.target.classList.contains('hero-poster')) e.target.style.display = 'none';
+    }, true);
+
+    paginacao.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-page]');
+      if (b) irParaPagina(parseInt(b.dataset.page, 10));
+    });
+
+    filtroGeneros.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-genero]');
+      if (chip) alternarGenero(chip.dataset.genero);
+    });
+
+    $('topo').addEventListener('click', (e) => {
+      const alvo = e.target.closest('[data-view]');
+      if (!alvo) return;
+      e.preventDefault();
+      mudarView(alvo.dataset.view);
+    });
+
+    window.addEventListener('scroll', () => $('topo').classList.toggle('rolou', window.scrollY > 20), { passive: true });
+    $('btnFechar').addEventListener('click', fecharModal);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) fecharModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (!videoModal.classList.contains('aberto')) return;
+      if (e.key === 'Escape') { fecharModal(); return; }
+      if (e.key !== 'Tab') return;
+      // Focus trap: o Tab circula dentro do modal enquanto ele está aberto.
+      const focaveis = videoModal.querySelectorAll('a[href], button:not([disabled]), video[controls], iframe, [tabindex]:not([tabindex="-1"])');
+      if (!focaveis.length) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    });
+    searchInput.addEventListener('input', buscar);
+    $('btnSurpresa').addEventListener('click', surpreenda);
+    selOrdem.addEventListener('change', async () => {
+      estado.ordem = selOrdem.value;
+      if (estado.ordem && !(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+    });
+    selDecada.addEventListener('change', async () => {
+      estado.decada = selDecada.value;
+      if (estado.decada && !(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+    });
+
+    // A home pode voltar do cache de navegação (botão voltar) sem rodar o script de novo:
+    // relê histórico e favoritos do storage para "Continuar assistindo" e as estrelas não ficarem velhos.
+    let assinaturaFavoritos = '';
+    function recarregarDoStorage() {
+      if (!estado.homeOk && !estado.completo) return;
+
+      favoritos = storage.lerArray(localStorage, LS.FAVORITOS);
+      favKeys = new Set(favoritos.map((f) => f.k));
+      const sigFav = favoritos.map((f) => f.k).join('|');
+      if (sigFav !== assinaturaFavoritos) {
+        assinaturaFavoritos = sigFav;
+        if (estado.view === 'favoritos') recalcular();
+      }
+
+      document.querySelectorAll('.fav-btn').forEach((b) => {
+        const ativo = favKeys.has(b.dataset.key);
+        if (b.classList.contains('ativo') === ativo) return;
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', String(ativo));
+        b.textContent = ativo ? '★' : '☆';
+        b.setAttribute('aria-label', rotuloFavorito(b.dataset.titulo, ativo));
+      });
+
+      if (assinaturaDoContinuar() !== assinaturaContinuar) renderizarContinuar();
+    }
+    window.addEventListener('pageshow', (e) => { if (e.persisted) recarregarDoStorage(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) recarregarDoStorage(); });
+    window.addEventListener('storage', (e) => {
+      if (!e.key || e.key === LS.HISTORICO || e.key === LS.PROGRESSO || e.key === LS.FAVORITOS) recarregarDoStorage();
+    });
+
+    // ===================================================================
+    // 10. INICIALIZAÇÃO
+    // ===================================================================
+    const SEM_RESPOSTA = Symbol('sem-resposta');
+    const atraso = (ms) => new Promise((resolve) => setTimeout(() => resolve(SEM_RESPOSTA), ms));
+
+    function carregarClassificacao() {
+      return buscarJson(CONFIG.CLASSIFICACAO_URL, CONFIG.CLASSIFICACAO_TIMEOUT_MS)
+        .then(async (cls) => {
+          if (cls && Array.isArray(cls.parts)) {
+            const partes = await Promise.all(cls.parts.map((p) => buscarJson(p, CONFIG.CLASSIFICACAO_TIMEOUT_MS)));
+            cls = Object.assign({}, ...partes);
+          }
+          return cls && typeof cls === 'object' && !Array.isArray(cls) ? cls : null;
+        })
+        .catch((erro) => { console.warn('[Clau Flix] classificacao.json indisponível; seguindo sem gêneros.', erro); return null; });
+    }
+
+    // Catálogo completo (37 MB em partes + 19 MB de classificação): só como plano B.
+    async function carregarCatalogoCompleto() {
+      const promessaCls = carregarClassificacao();
+      const promessaNotas = carregarNotas();
+      const catalogo = await buscarCatalogo(CONFIG.FETCH_TIMEOUT_MS);
+      if (!Array.isArray(catalogo)) throw new Error('Formato inválido do catálogo');
+
+      const cedo = await Promise.race([promessaCls, atraso(CONFIG.CLASSIFICACAO_GRACA_MS)]);
+      const chegouCedo = cedo !== SEM_RESPOSTA;
+      prepararCatalogo(catalogo, chegouCedo ? cedo : null);
+      estado.completo = true;
+      if (!estado.homeOk) gerenciarDestaques();
+
+      if (!chegouCedo) {
+        promessaCls.then((cls) => {
+          if (!cls) return;
+          prepararCatalogo(catalogo, cls);
+          recalcular();
+        });
+      }
+      promessaNotas.then((notas) => {
+        if (!notas) return;
+        estado.notas = notas;
+        aplicarNotas();
+        recalcular();
+      });
+    }
+
+    // Aquece o cache HTTP de cartoes.json quando o navegador fica ocioso: o download (~1 MB
+    // comprimido, segundos num 4G fraco) já aconteceu quando a pessoa clica em Filmes/Séries.
+    // Pulado em economia de dados e em 2G/3G, onde os bytes extras custariam caro.
+    function preaquecerLista() {
+      if (estado.completo) return;
+      const conexao = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const lenta = /(^|-)2g$|^3g$/.test(String((conexao && conexao.effectiveType) || ''));
+      if (conexao && (conexao.saveData || lenta)) return;
+      const ocioso = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+      ocioso(() => {
+        fetch(CONFIG.CARTOES_URL, { priority: 'low' })
+          .then((r) => (r.ok ? r.arrayBuffer() : null))
+          .catch(() => {});
+      }, { timeout: 3000 });
+    }
+
+    // O que as abas, a busca, os filtros e Minha Lista precisam: um cartão por título, não o catálogo inteiro.
+    let carregandoLista = null;
+    function garantirLista() {
+      if (estado.completo) return Promise.resolve(true);
+      if (carregandoLista) return carregandoLista;
+
+      carregandoLista = (async () => {
+        mostrarSkeleton();
+        try {
+          const cartoes = await buscarJson(CONFIG.CARTOES_URL, CONFIG.FETCH_TIMEOUT_MS);
+          prepararCartoes(cartoes);
+          return true;
+        } catch (erro) {
+          console.warn('[Clau Flix] cartoes.json indisponível; carregando o catálogo completo.', erro);
+          await carregarCatalogoCompleto();
+          return true;
+        }
+      })()
+        .catch((erro) => {
+          console.error('[Clau Flix] falha ao carregar a lista de títulos:', erro);
+          mostrarErro(erro);
+          return false;
+        })
+        .finally(() => { carregandoLista = null; });
+
+      return carregandoLista;
+    }
+
+    // Plano B: sem home.json (deploy antigo ou arquivo corrompido). O cartoes.json já tem
+    // título, link, capa, ano, nota e gêneros de todos os títulos — dá para abrir as abas,
+    // a busca e Minha Lista sem baixar as 6 partes (37 MB) + a classificação (19 MB).
+    async function iniciarCatalogoCompleto() {
+      mostrarSkeleton();
+      try {
+        const cartoes = await buscarJson(CONFIG.CARTOES_URL, CONFIG.FETCH_TIMEOUT_MS).catch(() => null);
+        if (Array.isArray(cartoes) && cartoes.length) {
+          prepararCartoes(cartoes);
+          if (!estado.homeOk) gerenciarDestaques();
+        } else {
+          await carregarCatalogoCompleto();
+        }
+        restaurarSessao();
+        recalcular();
+      } catch (erro) {
+        console.error('Falha ao carregar o catálogo:', erro);
+        mostrarErro(erro);
+      }
+    }
+
+    // O Pages devolve a home (200) para qualquer caminho desconhecido: avisa em vez de fingir que a página existe.
+    const ROTAS_CONHECIDAS = new Set(['/', '/index.html', '/serie', '/serie.html']);
+    function rotaDesconhecida() {
+      let caminho = location.pathname.toLowerCase();
+      try { caminho = decodeURIComponent(caminho); } catch { /* mantém como veio */ }
+      if (ROTAS_CONHECIDAS.has(caminho)) return false;
+      return !(caminho.endsWith('/') && ROTAS_CONHECIDAS.has(caminho.slice(0, -1)));
+    }
+
+    function paginaNaoEncontrada() {
+      document.title = 'Página não encontrada - Clau Flix';
+      tituloSecao.textContent = 'Página não encontrada';
+      contagem.textContent = '';
+      hero.hidden = true;
+      continuarEl.hidden = true;
+      natalEl.hidden = true;
+      reservaBarras.hidden = true;
+      filtroGeneros.hidden = true;
+      ordemBox.hidden = true;
+      paginacao.innerHTML = '';
+      grid.setAttribute('aria-busy', 'false');
+      const endereco = esc(location.pathname);
+      grid.innerHTML = `
+        <div class="estado-grid" role="alert">
+          <div class="estado-icone" aria-hidden="true">🔍</div>
+          <h3>Essa página não existe</h3>
+          <p>O endereço <code>${endereco}</code> não leva a nenhum título. Use a busca acima ou volte para os destaques.</p>
+          <button type="button" class="btn btn-primary" data-acao="ir-home">Ver os destaques</button>
+        </div>`;
+    }
+
+    async function iniciar() {
+      mostrarSkeleton();
+      if (rotaDesconhecida()) { paginaNaoEncontrada(); return; }
+      const home = await carregarHome();
+      if (!home) { await iniciarCatalogoCompleto(); return; }
+
+      try {
+        aplicarHome(home);
+      } catch (erro) {
+        console.warn('[Clau Flix] home.json inválido; carregando o catálogo completo.', erro);
+        await iniciarCatalogoCompleto();
+        return;
+      }
+
+      restaurarSessao();
+      if (precisaLista() && !(await garantirLista())) return;
+      if (!estado.completo) preaquecerLista();
+      recalcular();
+    }
+
+    $('anoAtual').textContent = new Date().getFullYear();
+    iniciarSlideshow();
+    iniciarNeve();
+    iniciarLuzes();
+    iniciar();
+  })();

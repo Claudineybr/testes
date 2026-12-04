@@ -1,0 +1,832 @@
+  (() => {
+    'use strict';
+
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+
+    // ===================================================================
+    // 1. CONFIGURAÇÃO
+    // ===================================================================
+    const CONFIG = {
+      WORKER_URL: 'https://proxy-videos.claudineibu12.workers.dev/',
+      FETCH_TIMEOUT_MS: 12000,
+      TROCA_FUNDO_MS: 10000,
+      NEVE_INTERVALO_MS: 200,
+      NEVE_MAX_FLOCOS: 60,
+      QTD_LUZES: 36,
+      // Índice leve: 16 pedaços em catalogo/ (gerados por gerar_home.py), um por faixa de títulos.
+      EPS_URL: 'catalogo/eps-',
+      EPS_SHARDS: 16,
+      CARTOES_URL: 'catalogo/cartoes.json',
+      CARTOES_TIMEOUT_MS: 25000,
+      DETALHES_GRACA_MS: 1500,
+    };
+
+    const FUNDOS = [
+      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1920&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1920&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1920&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1920&q=80&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1920&q=80&auto=format&fit=crop'
+    ];
+
+    const LS_FAVORITOS = 'clauFlix_favoritos_v1';
+
+    const LS_HISTORICO = 'clauFlix_historico_v1';
+    const MAX_HISTORICO = 20;
+
+    function lerHistorico() {
+      try { const v = JSON.parse(localStorage.getItem(LS_HISTORICO)); return Array.isArray(v) ? v : []; } catch { return []; }
+    }
+    function gravarHistorico(lista) {
+      try { localStorage.setItem(LS_HISTORICO, JSON.stringify(lista.slice(0, MAX_HISTORICO))); } catch {  }
+    }
+
+    function semCapa(titulo) {
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const linhas = [];
+      let atual = '';
+      String(titulo || '').split(/\s+/).forEach((p) => {
+        if ((atual + ' ' + p).trim().length > 16 && atual) { linhas.push(atual); atual = p; } else { atual = (atual + ' ' + p).trim(); }
+      });
+      if (atual) linhas.push(atual);
+      const txt = linhas.slice(0, 3).map((l, n) => `<text x="50%" y="${372 + n * 34}" fill="#fff" font-family="Arial" font-size="27" font-weight="bold" text-anchor="middle">${esc(l)}</text>`).join('');
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><defs><radialGradient id="g" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#1f4a40"/><stop offset="1" stop-color="#0d1a16"/></radialGradient></defs>'
+        + '<rect width="100%" height="100%" fill="url(#g)"/><circle cx="200" cy="230" r="52" fill="#e5384a"/><path d="M184 202 L184 258 L232 230 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>'
+        + txt + '<rect x="170" y="' + (372 + Math.min(linhas.length, 3) * 34) + '" width="60" height="5" rx="2.5" fill="#ffc83d"/></svg>';
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // ===================================================================
+    // 2. UTILITÁRIOS
+    // ===================================================================
+    const $ = (id) => document.getElementById(id);
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const isMobile = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
+
+    function lerFavoritos() {
+      try { const v = JSON.parse(localStorage.getItem(LS_FAVORITOS)); return Array.isArray(v) ? v : []; } catch { return []; }
+    }
+    function gravarFavoritos(lista) {
+      try { localStorage.setItem(LS_FAVORITOS, JSON.stringify(lista)); } catch {  }
+    }
+
+    // ===================================================================
+    // 3. FUNDO, NEVE E LUZES
+    // ===================================================================
+    function iniciarSlideshow() {
+      const container = $('bg-slideshow');
+      const camadas = [document.createElement('div'), document.createElement('div')];
+      camadas.forEach((c) => { c.className = 'bg-layer'; container.appendChild(c); });
+      let indice = 0;
+      let camadaAtual = 0;
+
+      const trocar = () => {
+        const url = FUNDOS[indice];
+        const img = new Image();
+        img.onload = () => {
+          const proxima = camadas[camadaAtual];
+          proxima.style.backgroundImage = `url('${url}')`;
+          proxima.classList.add('visivel');
+          camadas[1 - camadaAtual].classList.remove('visivel');
+          camadaAtual = 1 - camadaAtual;
+          indice = (indice + 1) % FUNDOS.length;
+        };
+        img.src = url;
+      };
+      trocar();
+      setInterval(() => { if (!document.hidden) trocar(); }, CONFIG.TROCA_FUNDO_MS);
+    }
+
+    function iniciarNeve() {
+      if (reduzirMovimento) return;
+      const container = $('snow-container');
+      const simbolos = ['❅', '❆', '❄', '✧'];
+
+      setInterval(() => {
+        if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
+        const floco = document.createElement('div');
+        floco.className = 'snowflake';
+        floco.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        floco.style.left = Math.random() * 100 + 'vw';
+        floco.style.fontSize = Math.random() * 15 + 10 + 'px';
+        floco.style.opacity = Math.random() * 0.5 + 0.3;
+        floco.style.animationDuration = Math.random() * 5 + 3 + 's';
+        floco.addEventListener('animationend', () => floco.remove(), { once: true });
+        container.appendChild(floco);
+      }, CONFIG.NEVE_INTERVALO_MS);
+    }
+
+    function iniciarLuzes() {
+      const cores = ['#e5384a', '#ffc233', '#2fb59f', '#5aa9ff'];
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < CONFIG.QTD_LUZES; i++) {
+        const luz = document.createElement('i');
+        luz.style.setProperty('--c', cores[i % cores.length]);
+        luz.style.animationDelay = ((i * 0.37) % 2.4) + 's';
+        frag.appendChild(luz);
+      }
+      $('luzes').appendChild(frag);
+    }
+
+    // ===================================================================
+    // 4. REFERÊNCIAS E ESTADO
+    // ===================================================================
+    const params = new URLSearchParams(window.location.search);
+    const nomeSerieParam = params.get('nome') || '';
+    const modoFilme = params.get('filme') || '';
+    // ?t=2&e=5 vem do card "Continuar assistindo": abre no episódio salvo, e &ver=1 já abre o player.
+    const tempParam = parseInt(params.get('t'), 10) || 0;
+    const epParam = parseInt(params.get('e'), 10) || 0;
+    const verParam = params.get('ver') === '1';
+    const ehFilme = !!modoFilme;
+    const conteudo = $('conteudoEpisodios');
+    const heroEl = $('serieHero');
+    const videoModal = $('videoModal');
+    const playerContainer = $('playerContainer');
+    const modalTitulo = $('modalTitulo');
+    const linkOriginal = $('linkOriginal');
+
+
+    let serieAtual = null;
+    let episodios = [];
+    let temporadaAtiva = 1;
+
+    // As fichas (detalhes/*.json) NÃO vão para o deploy: são ~21 mil arquivos e o Cloudflare tem cota.
+    // Elas são lidas do RAW do GitHub (mesmo repositório), onde já estão publicadas com CORS liberado.
+    const USAR_DETALHES = true;
+    // Ficha: o jsDelivr guarda por 7 dias (o RAW do GitHub, só 5 minutos); se ele falhar, cai no RAW.
+    const DETALHES_CDN = 'https://cdn.jsdelivr.net/gh/Claudineybr/testes@main/detalhes/';
+    const DETALHES_RAW = 'https://raw.githubusercontent.com/Claudineybr/testes/refs/heads/main/detalhes/';
+    let cdnDasFichas = true;
+    let detalhes = {};
+    let secaoAtiva = '';
+    let similaresCache = null, promessaCartoes = null;
+    const RX_EP = /^(.+?)_(?:t(\d+)e(?:p)?(\d+)|(\d+)x(\d+))(?:_\d+)?$/i;
+
+    // ===================================================================
+    // 5. SKELETON, ERRO E MENSAGENS
+    // ===================================================================
+    function mostrarSkeleton() {
+      heroEl.hidden = false;
+      heroEl.innerHTML = '<div class="sk serie-sk" aria-hidden="true"></div>';
+      conteudo.setAttribute('aria-busy', 'true');
+      conteudo.innerHTML = `
+        <div class="painel" aria-hidden="true">
+          <div class="sk sk-aba"></div><div class="sk sk-aba"></div>
+          ${'<div class="sk sk-ep"></div>'.repeat(5)}
+        </div>`;
+    }
+
+    function mostrarErro(erro) {
+      const demorou = erro && erro.name === 'AbortError';
+      let titulo = 'Não foi possível carregar os episódios';
+      let msg = 'Algo deu errado ao buscar a lista. Tente novamente em instantes.';
+      if (!navigator.onLine) { titulo = 'Você está sem internet'; msg = 'Verifique sua conexão e tente novamente.'; }
+      else if (demorou) { titulo = 'O catálogo está demorando demais'; msg = 'A conexão está lenta ou o servidor não respondeu a tempo.'; }
+
+      heroEl.hidden = true;
+      conteudo.setAttribute('aria-busy', 'false');
+      conteudo.innerHTML = `
+        <div class="estado-erro" role="alert">
+          <div class="estado-icone" aria-hidden="true">🎅</div>
+          <h3>${titulo}</h3>
+          <p>${msg}</p>
+          <button type="button" class="btn btn-primary" data-acao="tentar" aria-label="Tentar carregar novamente">↻ Tentar novamente</button>
+          <a href="index.html" class="btn btn-vidro">Voltar ao início</a>
+        </div>`;
+    }
+
+    function mostrarMensagem(titulo, msg) {
+      heroEl.hidden = true;
+      conteudo.setAttribute('aria-busy', 'false');
+      conteudo.innerHTML = `
+        <div class="estado-erro">
+          <div class="estado-icone" aria-hidden="true">🎬</div>
+          <h3>${esc(titulo)}</h3>
+          <p>${esc(msg)}</p>
+          <a href="index.html" class="btn btn-primary">Voltar ao início</a>
+        </div>`;
+    }
+
+    async function buscarJson(url, limiteMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), limiteMs);
+      try {
+        const resposta = await fetch(url, { signal: controller.signal });
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
+        return await resposta.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // ===================================================================
+    // 5b. ÍNDICE LEVE (catalogo/eps-XX.json)
+    // -------------------------------------------------------------------
+    // A ficha não baixa mais as 6 partes do catálogo (37 MB): o gerador
+    // (gerar_home.py) distribui cada série/filme em 16 arquivos pequenos e a
+    // página busca só o pedaço do título aberto. A chave é a mesma dos dois
+    // lados: "s:"+nome normalizado (série) | "f:"+arquivo do link (filme).
+    // ===================================================================
+    const fnv1a = (texto) => {
+      let h = 0x811c9dc5;
+      const bytes = new TextEncoder().encode(texto);
+      for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 0x01000193) >>> 0; }
+      return h;
+    };
+    const chaveDeSerie = (nome) => 's:' + normalizar(nome).trim();
+    const chaveDeFilme = (link) => 'f:' + arquivoDoLink(link);
+    const arquivoShard = (chave) => `${CONFIG.EPS_URL}${String(fnv1a(chave) % CONFIG.EPS_SHARDS).padStart(2, '0')}.json`;
+
+    async function carregarShard(chave, limiteMs) {
+      const dados = await buscarJson(arquivoShard(chave), limiteMs);
+      if (!dados || typeof dados !== 'object' || !dados.s || !dados.f) throw new Error('Índice de episódios inválido');
+      return dados;
+    }
+
+    // Mesmo formato dos itens do catálogo: o resto da página não precisa saber que a fonte mudou.
+    const episodiosDaSerie = (item) => (item.e || [])
+      .map(([t, e, link, video]) => normalizarEpisodio({
+        titulo: `${item.t} - T${t}E${String(e).padStart(2, '0')}`, serie: item.t,
+        temporada: t, episodio: e, link, thumbnailUrl: '', videoUrl: video || '',
+      }))
+      .sort((a, b) => a._temp - b._temp || a._ep - b._ep);
+
+    const SEM_RESPOSTA = Symbol('sem-resposta');
+    const atraso = (ms) => new Promise((resolve) => setTimeout(() => resolve(SEM_RESPOSTA), ms));
+
+    // Similares usam o índice de cartões (título, capa e gêneros) em vez do catálogo inteiro.
+    function carregarCartoes() {
+      if (!promessaCartoes) {
+        promessaCartoes = buscarJson(CONFIG.CARTOES_URL, CONFIG.CARTOES_TIMEOUT_MS)
+          .then((lista) => (Array.isArray(lista) ? lista : []))
+          .catch((erro) => { console.warn('[Clau Flix] cartoes.json indisponível; seguindo sem similares.', erro); return []; });
+      }
+      return promessaCartoes;
+    }
+
+    const normalizar = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const arquivoDoLink = (link) => {
+      try { return decodeURIComponent(String(link || '').split(/[?#]/)[0].split('/').pop()).toLowerCase(); } catch { return ''; }
+    };
+
+    // ===================================================================
+    // 6. HERO, TEMPORADAS E EPISÓDIOS
+    // ===================================================================
+
+    function normalizarEpisodio(ep) {
+      const m = ep.titulo.match(/[TS](\d+)E(\d+)/i);
+      return {
+        ...ep,
+        _temp: Number(ep.temporada) || (m ? parseInt(m[1], 10) : 1),
+        _ep: Number(ep.episodio) || (m ? parseInt(m[2], 10) : 0),
+      };
+    }
+
+    function tituloLimpo(ep, nome) {
+      let t = ep.titulo.replace(nome, '').replace(/-\s*T\d+E\d+/i, '').replace(/T\d+E\d+/i, '').trim();
+      if (t.startsWith('-')) t = t.substring(1).trim();
+      return t || `Episódio ${ep._ep}`;
+    }
+
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const listaTemporadas = () => [...new Set(episodios.map((e) => e._temp))];
+    const chaveSerie = () => (ehFilme ? serieAtual.link : 'serie:' + serieAtual.nome);
+
+    function lerProgresso() { try { const v = JSON.parse(localStorage.getItem('clauFlix_progresso_v1')); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
+    const chaveProgresso = (ep) => (ehFilme ? ep.link : `${chaveSerie()}:t${ep._temp}e${ep._ep}`);
+    const progressoDe = (ep) => (ep ? lerProgresso()[chaveProgresso(ep)] || null : null);
+    function fmtTempo(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, '0');
+      return h ? `${h}:${p(m)}:${p(x)}` : `${p(m)}:${p(x)}`;
+    }
+    const fmtDuracao = (min) => (min >= 60 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}min` : `${min} min`);
+
+    function indiceVisto() {
+      const h = lerHistorico().find((x) => x.k === chaveSerie());
+      if (!h) return -1;
+      return episodios.findIndex((e) => e._temp === h.temp && e._ep === h.ep);
+    }
+
+    function registrarVisto(i) {
+      const ep = episodios[i];
+      if (!ep) return;
+      const k = chaveSerie();
+      const lista = lerHistorico().filter((x) => x.k !== k);
+      lista.unshift(ehFilme
+        ? { k, titulo: serieAtual.nome, link: serieAtual.link, thumbnailUrl: serieAtual.capa, tipo: 'filme', t: Date.now() }
+        : { k, titulo: serieAtual.nome, link: serieAtual.link, thumbnailUrl: serieAtual.capa, tipo: 'serie', temp: ep._temp, ep: ep._ep, t: Date.now() });
+      gravarHistorico(lista);
+    }
+
+    // Fichas antigas ainda não têm a marca: detecta pelo texto (sem acentos/português e com palavras só do inglês).
+    function sinopseEmIngles(texto, marcada) {
+      if (!texto) return false;
+      if (marcada) return true;
+      const t = ' ' + normalizar(texto).replace(/[^a-z]+/g, ' ') + ' ';
+      const ingles = (t.match(/\b(the|and|of|with|his|her|their|from|into|after|when|while|who|this|that|was|has)\b/g) || []).length;
+      const portugues = /[áâãàéêíóôõúç]/i.test(texto) || /\b(que|com|para|uma|dos|das|não|seu|sua|ele|ela|quando|depois|sobre|entre)\b/.test(t);
+      return !portugues && ingles >= 2;
+    }
+
+    function renderizarHero() {
+      const { nome, capa } = serieAtual;
+      const d = detalhes || {};
+      const nTemp = listaTemporadas().length;
+      const capaCss = capa ? capa.replace(/"/g, '%22') : '';
+      if (capaCss) heroEl.style.setProperty('--capa', `url("${capaCss}")`); else heroEl.style.removeProperty('--capa');
+      if (d.fundo) heroEl.style.setProperty('--fundo', `url("${String(d.fundo).replace(/"/g, '%22')}")`); else heroEl.style.removeProperty('--fundo');
+      heroEl.classList.toggle('pk', !!d.fundo);
+
+      const vistoI = indiceVisto();
+      const proxI = !ehFilme && vistoI >= 0 && vistoI + 1 < episodios.length ? vistoI + 1 : -1;
+      const alvoI = vistoI >= 0 ? vistoI : 0;
+      const alvo = episodios[alvoI];
+      const prog = progressoDe(alvo);
+      const rotuloBtn = (ehFilme ? !!prog : vistoI >= 0) ? 'Continuar' : 'Assistir';
+      const rotuloEp = ehFilme ? '' : ` T${alvo._temp} · E${pad2(alvo._ep)}`;
+
+      const ano = d.ano || ((serieAtual.exibicao || nome).match(/\((\d{4})\)/) || [])[1] || '';
+      const partes = [];
+      if (ano) partes.push(`<span>${esc(ano)}</span>`);
+      if (ehFilme) { if (d.duracao) partes.push(`<span>${esc(fmtDuracao(d.duracao))}</span>`); }
+      else partes.push(`<span>${nTemp} temporada${nTemp > 1 ? 's' : ''} · ${episodios.length} episódio${episodios.length > 1 ? 's' : ''}</span>`);
+      const g1 = (serieAtual.generos || [])[0];
+      if (g1) partes.push(`<span class="tag-g" id="tagGenero">${esc(g1)}</span>`);
+      if (d.nota) partes.push(`<span class="nota" title="Nota no TMDB">★ ${String(d.nota).replace('.', ',')}</span>`);
+
+      const sinopse = d.sinopse
+        ? `${sinopseEmIngles(d.sinopse, d.sinopseEn) ? '<span class="selo-idioma" title="O TMDB ainda não tem esta sinopse em português">Sinopse em inglês</span>' : ''}` +
+          `<p class="sinopse" id="sinopse">${esc(d.sinopse)}</p>${d.sinopse.length > 190 ? '<button type="button" class="ler-mais" id="lerMais" aria-expanded="false">Ler mais</button>' : ''}`
+        : '';
+      const barra = prog && prog.dur
+        ? `<div class="progresso"><div class="linha"><span>Continuar de onde parou</span><span>Parou em ${fmtTempo(prog.time)}</span></div><div class="trilho"><div class="enche" style="width:${Math.min(100, Math.round((prog.time / prog.dur) * 100))}%"></div></div></div>` : '';
+
+      heroEl.hidden = false;
+      heroEl.innerHTML = `
+        <div class="serie-bg"></div>
+        <div class="serie-inner">
+          <img class="serie-poster" id="capaSerie" data-capa="${esc(capa)}" src="${esc(capa || semCapa(serieAtual.exibicao || nome))}" alt="Capa de ${esc(serieAtual.exibicao || nome)}" width="500" height="750" decoding="async">
+          <div class="serie-texto">
+            <span class="eyebrow">🎄 ${ehFilme ? 'Filme' : 'Série'}</span>
+            <h1 id="tituloSerie">${esc(serieAtual.exibicao || nome)}</h1>
+            <div class="meta-linha" id="serieMeta">${partes.join('')}</div>
+            <div class="serie-generos" id="serieGeneros" hidden></div>
+            ${d.frase ? `<p class="frase">“${esc(d.frase)}”</p>` : ''}
+            ${sinopse}
+            ${barra}
+            <div class="acoes">
+              <a href="${esc(alvo.link)}" class="btn btn-play" data-i="${alvoI}" aria-label="${rotuloBtn} ${esc(serieAtual.exibicao || nome)}${rotuloEp}">▶ ${rotuloBtn}${rotuloEp}</a>
+              ${proxI >= 0 ? `<a href="${esc(episodios[proxI].link)}" class="btn btn-vidro" data-i="${proxI}">Próximo · T${episodios[proxI]._temp} E${pad2(episodios[proxI]._ep)}</a>` : ''}
+              ${d.trailer ? '<button type="button" class="btn btn-vidro" data-acao="ver-trailer">🎬 Trailer</button>' : ''}
+              <button type="button" class="btn btn-vidro" id="btnFavSerie" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>`;
+      atualizarBotaoFavorito();
+      pintarGeneros();
+    }
+
+    function pintarGeneros() {
+      const box = $('serieGeneros');
+      if (!box || !serieAtual) return;
+      const generos = serieAtual.generos || [];
+      const meta = $('serieMeta');
+      if (meta && generos[0] && !$('tagGenero')) {
+        const t = document.createElement('span'); t.className = 'tag-g'; t.id = 'tagGenero'; t.textContent = generos[0];
+        const nota = meta.querySelector('.nota'); meta.insertBefore(t, nota || null);
+      }
+      box.innerHTML = generos.slice(1).map((g) => `<span>${esc(g)}</span>`).join('');
+      box.hidden = generos.length < 2;
+    }
+
+    const secoesDisponiveis = () => [
+      ...(ehFilme ? [] : [['eps', 'Episódios']]),
+      ['det', 'Detalhes'],
+      ['sim', 'Similares'],
+      ...(detalhes.trailer ? [['tr', 'Trailer']] : []),
+    ];
+
+    function renderizarPainel() {
+      const secs = secoesDisponiveis();
+      if (!secs.some(([id]) => id === secaoAtiva)) secaoAtiva = secs[0][0];
+      conteudo.setAttribute('aria-busy', 'false');
+      conteudo.innerHTML = `<section class="painel"><div class="secoes" role="tablist" aria-label="Seções">${secs.map(([id, t]) =>
+        `<button type="button" class="secao-aba" role="tab" data-secao="${id}" aria-selected="${id === secaoAtiva}">${t}</button>`).join('')}</div><div id="secaoCorpo"></div></section>`;
+      renderizarSecao();
+    }
+
+    function renderizarSecao() {
+      const corpo = $('secaoCorpo');
+      if (!corpo) return;
+      if (secaoAtiva === 'eps') { renderizarEpisodiosSecao(corpo); return; }
+      if (secaoAtiva === 'det') { corpo.innerHTML = htmlDetalhes(); return; }
+      if (secaoAtiva === 'tr') {
+        corpo.innerHTML = `<div class="trailer-box"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(detalhes.trailer)}?rel=0&autoplay=1&hl=pt-BR" title="Trailer de ${esc(serieAtual.exibicao || serieAtual.nome)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+        return;
+      }
+      corpo.innerHTML = '<p class="vazio-sec">Procurando títulos parecidos...</p>';
+      montarSimilares().then((lista) => {
+        if (secaoAtiva !== 'sim' || !$('secaoCorpo')) return;
+        $('secaoCorpo').innerHTML = lista.length
+          ? `<div class="sim-grade">${lista.map((c) => `<a class="sim-card" href="${esc(c.link)}" aria-label="Ver ${esc(c.titulo)}"><img src="${esc(c.thumb)}" alt="Capa de ${esc(c.titulo)}" width="342" height="513" loading="lazy" decoding="async"><span>${esc(c.titulo)}</span></a>`).join('')}</div>`
+          : '<p class="vazio-sec">Ainda não encontramos títulos parecidos.</p>';
+      });
+    }
+
+    function renderizarEpisodiosSecao(corpo) {
+      const temporadas = listaTemporadas();
+      if (!temporadas.includes(temporadaAtiva)) temporadaAtiva = temporadas[0];
+      const abas = temporadas.length > 1
+        ? `<div class="abas" role="tablist" aria-label="Temporadas">${temporadas.map((t) =>
+            `<button type="button" class="aba" role="tab" data-temp="${t}" aria-selected="${t === temporadaAtiva}">${t}ª Temporada</button>`).join('')}</div>`
+        : '';
+      corpo.innerHTML = `${abas}<h2 class="painel-titulo">${temporadaAtiva}ª Temporada</h2><div class="lista-eps" id="listaEps" role="tabpanel"></div>`;
+      renderizarLista();
+    }
+
+    function htmlDetalhes() {
+      const d = detalhes || {};
+      const itens = [];
+      const add = (rot, val) => { if (val) itens.push(`<div class="info-item"><small>${rot}</small><strong>${esc(val)}</strong></div>`); };
+      const ano = d.ano || ((serieAtual.exibicao || serieAtual.nome).match(/\((\d{4})\)/) || [])[1];
+      add('Tipo', ehFilme ? 'Filme' : 'Série');
+      add('Ano', ano);
+      if (ehFilme) add('Duração', d.duracao ? fmtDuracao(d.duracao) : '');
+      else { add('Temporadas', String(listaTemporadas().length)); add('Episódios', String(episodios.length)); if (d.duracao) add('Duração média', `${d.duracao} min`); }
+      add('Nota (TMDB)', d.nota ? `★ ${String(d.nota).replace('.', ',')} / 10` : '');
+      add('Gêneros', (serieAtual.generos || []).join(', '));
+      return `<div class="info-grid">${itens.join('')}</div>${d.sinopse ? `<p class="info-texto">${esc(d.sinopse)}</p>` : '<p class="vazio-sec">Sinopse ainda não disponível.</p>'}`;
+    }
+
+    async function montarSimilares() {
+      if (similaresCache) return similaresCache;
+      const meus = new Set(serieAtual.generos || []);
+      if (!meus.size) return (similaresCache = []);
+      const cartoes = await carregarCartoes();
+      const hash = (t) => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % 7; };
+      const pont = [];
+      cartoes.forEach((c) => {
+        if (!c.u) return;
+        if (ehFilme ? c.l === serieAtual.link : (c.s && c.t === serieAtual.nome)) return;
+        const comuns = (c.g || []).filter((g) => meus.has(g)).length;
+        if (!comuns) return;
+        pont.push({ c, score: comuns * 10 + (!!c.s === !ehFilme ? 3 : 0) + hash(c.t + serieAtual.nome) / 10 });
+      });
+      pont.sort((a, b) => b.score - a.score);
+      return (similaresCache = pont.slice(0, 18).map((x) => ({
+        titulo: x.c.t,
+        thumb: x.c.u,
+        link: x.c.s ? x.c.l : `serie.html?filme=${encodeURIComponent(x.c.l)}`,
+      })));
+    }
+
+    function renderizarLista() {
+      const nome = serieAtual.nome;
+      const vistoI = indiceVisto();
+      let html = '';
+      let atraso = 0;
+      episodios.forEach((ep, i) => {
+        if (ep._temp !== temporadaAtiva) return;
+        const limpo = esc(tituloLimpo(ep, nome));
+        html += `
+          <a href="${esc(ep.link)}" class="ep-item${i === vistoI ? ' visto' : ''}" data-i="${i}" style="animation-delay:${Math.min(atraso++, 12) * 30}ms"
+             aria-label="Assistir episódio ${ep._ep}: ${limpo}">
+            <div class="ep-info">
+              <span class="ep-numero">E${pad2(ep._ep)}</span>
+              <span class="ep-titulo">${limpo}</span>
+            </div>
+            <div class="ep-play" aria-hidden="true">▶</div>
+          </a>`;
+      });
+      $('listaEps').innerHTML = html;
+    }
+
+    function capaDaTemporada(t) {
+      const caps = (serieAtual && serieAtual.caps) || {};
+      return caps[t] || serieAtual.capa;
+    }
+
+    function atualizarCapa(t) {
+      const img = $('capaSerie');
+      const nova = capaDaTemporada(t);
+      if (!img || img.dataset.capa === nova) return;
+      img.dataset.capa = nova;
+      img.style.transition = 'opacity 0.25s ease';
+      img.style.opacity = '0';
+      const aplicar = () => {
+        if (img.dataset.capa !== nova) return;
+        img.src = nova || semCapa(serieAtual.nome);
+        if (nova) heroEl.style.setProperty('--capa', `url("${nova.replace(/"/g, '%22')}")`);
+        img.style.opacity = '1';
+      };
+      const pre = new Image();
+      pre.onload = aplicar;
+      pre.onerror = aplicar;
+      pre.src = nova || semCapa(serieAtual.nome);
+    }
+
+    function trocarTemporada(t) {
+      temporadaAtiva = t;
+      atualizarCapa(t);
+      conteudo.querySelectorAll('.aba').forEach((a) => a.setAttribute('aria-selected', String(Number(a.dataset.temp) === t)));
+      const titulo = conteudo.querySelector('.painel-titulo');
+      if (titulo) titulo.textContent = `${t}ª Temporada`;
+      if ($('listaEps')) renderizarLista();
+    }
+
+    // Mesma chave usada pelo capas.yml: detalhes/<slug>.json
+    //   100010s01e01 -> serie--100010 | tt0944947s01e01 -> serie--tt0944947 | nome_t1e2 -> serie--nome | filme -> <slug>
+    function arquivoDetalhes() {
+      if (ehFilme) return arquivoDoLink(serieAtual.link).replace(/\.html?$/, '');
+      const slug = arquivoDoLink(episodios[0].link).replace(/\.html?$/, '');
+      const mId = slug.match(/^(\d+|tt\d+)s\d+e\d+$/i);
+      const mEp = slug.match(RX_EP);
+      const chave = mId ? 'serie:' + mId[1].toLowerCase()
+        : mEp ? 'serie:' + mEp[1]
+        : 'serie:' + serieAtual.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_+|_+$/g, '');
+      return chave.toLowerCase().replace(/:/g, '--').replace(/[^a-z0-9_.-]/g, '_');
+    }
+    function carregarDetalhes() {
+      if (!USAR_DETALHES) return Promise.resolve(null);
+      const ler = (base) => buscarJson(`${base}${arquivoDetalhes()}.json`, 6000)
+        .then((d) => (d && typeof d === 'object' && !Array.isArray(d) ? d : null))
+        .catch(() => null);
+      if (!cdnDasFichas) return ler(DETALHES_RAW);
+      return ler(DETALHES_CDN).then((d) => {
+        if (d) return d;
+        cdnDasFichas = false;   // CDN fora do ar nesta sessão: as próximas fichas vão direto no RAW
+        return ler(DETALHES_RAW);
+      });
+    }
+
+    async function carregarEpisodios() {
+      mostrarSkeleton();
+      try {
+        const chave = ehFilme ? chaveDeFilme(modoFilme) : chaveDeSerie(nomeSerieParam);
+        const dados = await carregarShard(chave, CONFIG.FETCH_TIMEOUT_MS);
+        let item;
+
+        if (ehFilme) {
+          item = dados.f[chave];
+          if (!item) { mostrarMensagem('Filme não encontrado', 'Não encontramos este filme no catálogo.'); return; }
+          const nome = (item.t || '').trim() || 'Filme';
+          episodios = [normalizarEpisodio({ titulo: nome, serie: nome, temporada: 1, episodio: 1,
+            link: item.l, thumbnailUrl: item.c || '', videoUrl: item.v || '' })];
+          serieAtual = { tipo: 'filme', nome, exibicao: nome, capa: (item.c || '').trim(), link: item.l, generos: item.g || [] };
+          document.title = `🎄 ${nome} - Clau Flix`;
+        } else {
+          item = dados.s[chave];
+          if (!item) { mostrarMensagem('Nenhum episódio encontrado', 'Não encontramos episódios para esta série.'); return; }
+          episodios = episodiosDaSerie(item);
+          if (!episodios.length) { mostrarMensagem('Nenhum episódio encontrado', 'Não encontramos episódios para esta série.'); return; }
+          const nome = item.t;
+          serieAtual = { tipo: 'serie', nome, exibicao: nome, capa: (item.c || '').trim(), caps: item.caps || {},
+            link: `serie.html?nome=${encodeURIComponent(nome)}`, generos: item.g || [] };
+          document.title = `🎄 ${nome} - Clau Flix`;
+        }
+        temporadaAtiva = episodios[0]._temp;
+
+        // Nota e ano já vêm do índice; a ficha (sinopse, trailer, duração) chega em paralelo.
+        const padrao = { nota: item.n || 0, ano: item.a || 0 };
+        const promDet = carregarDetalhes();
+        const detCedo = await Promise.race([promDet, atraso(CONFIG.DETALHES_GRACA_MS)]);
+        detalhes = detCedo && detCedo !== SEM_RESPOSTA ? Object.assign(padrao, detCedo) : padrao;
+
+        renderizarHero();
+        renderizarPainel();
+        abrirEpisodioDoLink();
+
+        if (detCedo === SEM_RESPOSTA) {
+          promDet.then((d) => { if (!d) return; detalhes = Object.assign(padrao, d); renderizarHero(); renderizarPainel(); });
+        }
+      } catch (erro) {
+        console.error('Falha ao carregar episódios:', erro);
+        mostrarErro(erro);
+      }
+    }
+
+    // ===================================================================
+    // 7. FAVORITO DA SÉRIE
+    // ===================================================================
+    const chaveFav = () => chaveSerie();
+
+    function atualizarBotaoFavorito() {
+      const btn = $('btnFavSerie');
+      if (!btn || !serieAtual) return;
+      const ativo = lerFavoritos().some((f) => f.k === chaveFav());
+      btn.classList.toggle('ativo', ativo);
+      btn.setAttribute('aria-pressed', String(ativo));
+      btn.textContent = ativo ? '★ Na Minha Lista' : '☆ Minha Lista';
+      btn.setAttribute('aria-label', ativo ? `Remover ${serieAtual.nome} da Minha Lista` : `Adicionar ${serieAtual.nome} à Minha Lista`);
+    }
+
+    function alternarFavorito() {
+      let lista = lerFavoritos();
+      const k = chaveFav();
+      if (lista.some((f) => f.k === k)) {
+        lista = lista.filter((f) => f.k !== k);
+      } else {
+        lista.push({ k, titulo: serieAtual.nome, thumbnailUrl: serieAtual.capa, link: serieAtual.link, videoUrl: ehFilme ? (episodios[0].videoUrl || '') : '', isAgrupado: !ehFilme });
+      }
+      gravarFavoritos(lista);
+      atualizarBotaoFavorito();
+    }
+
+    // ===================================================================
+    // 8. PLAYER MODAL
+    // ===================================================================
+    let focoAnterior = null;
+    let epAtual = -1;
+    const btnProximo = $('btnProximo');
+
+    function atualizarAposAssistir() {
+      epAtual = -1;
+      if (serieAtual) {
+        renderizarHero();
+        if ($('listaEps')) renderizarLista();
+        if (!ehFilme) atualizarCapa(temporadaAtiva);
+      }
+    }
+
+    // Link ?t=&e= (do card "Continuar assistindo"): vai ao episódio e, com ver=1, já abre o player no segundo salvo.
+    function abrirEpisodioDoLink() {
+      if (ehFilme || (!tempParam && !epParam)) return;
+      const i = episodios.findIndex((ep) => (!tempParam || ep._temp === tempParam) && (!epParam || ep._ep === epParam));
+      if (i < 0) return;
+      const ep = episodios[i];
+      if (ep._temp !== temporadaAtiva) trocarTemporada(ep._temp);
+      const item = document.querySelector(`#listaEps .ep-item[data-i="${i}"]`);
+      if (item) item.scrollIntoView({ block: 'center', behavior: reduzirMovimento ? 'auto' : 'smooth' });
+      if (!verParam) return;
+      // ver=1 é de uso único: sai da URL para recarregar ou voltar não reabrirem o player.
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('ver');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      } catch { /* sem history: abre o player mesmo assim */ }
+      tocarEpisodio(i, true, (progressoDe(ep) || {}).time || 0);
+    }
+
+    function tocarEpisodio(i, direto, inicio) {
+      const ep = episodios[i];
+      if (!ep) return;
+      epAtual = i;
+      const prox = episodios[i + 1];
+
+      if (window.ClauPlayer) {
+        const opcoes = {
+          chave: chaveProgresso(ep),
+          inicio: Number(inicio) || 0,
+          segmentos: () => ClauPlayer.segmentosDoArquivo(ep.link, ehFilme ? null : ep._temp, ehFilme ? null : ep._ep),
+          videoUrl: ep.videoUrl, titulo: serieAtual.nome, subtitulo: ehFilme ? 'Filme' : `T${ep._temp} · E${pad2(ep._ep)}`,
+          link: ep.link, workerUrl: CONFIG.WORKER_URL,
+          aoIniciar: () => registrarVisto(i),
+          proximo: prox ? () => { temporadaAtiva = prox._temp; tocarEpisodio(i + 1, true); } : null,
+          rotuloProximo: prox ? `Próximo: T${prox._temp} · E${pad2(prox._ep)}` : '',
+          aoFechar: atualizarAposAssistir,
+        };
+        if (direto) ClauPlayer.abrir(opcoes); else ClauPlayer.escolher(opcoes);
+        return;
+      }
+      registrarVisto(i);
+      btnProximo.hidden = !prox;
+      if (prox) btnProximo.textContent = `Próximo: T${prox._temp} · E${pad2(prox._ep)} ▶`;
+      abrirPlayer(ep.videoUrl, `${serieAtual.nome} · T${ep._temp} E${pad2(ep._ep)}`, ep.link);
+    }
+
+    function abrirPlayer(videoUrl, titulo, linkHtml) {
+      if (!videoUrl || !videoUrl.trim()) {
+        alert('Link do vídeo não encontrado no catálogo para este episódio.');
+        return;
+      }
+
+      focoAnterior = document.activeElement;
+      modalTitulo.textContent = titulo;
+      // As páginas .html de episódio não são publicadas (404 no Pages): o botão não teria destino válido.
+      linkOriginal.hidden = true;
+      playerContainer.innerHTML = '<p>Carregando vídeo...</p>';
+      videoModal.classList.add('aberto');
+      document.body.classList.add('modal-aberto');
+      $('btnFechar').focus();
+
+      const ehArquivoDeVideo = /\.(mp4|webm|m4v|mov|ogv|ogg)(\?|#|$)/i.test(videoUrl);
+      const ehEmbed = !ehArquivoDeVideo && /youtube\.com|youtu\.be|vimeo\.com|tankie\.tube|dailymotion|\/embed\//i.test(videoUrl);
+      if (ehEmbed) {
+        playerContainer.innerHTML = `<iframe src="${esc(videoUrl)}" title="${esc(titulo)}" allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+        return;
+      }
+
+      const urlParaTocar = videoUrl.startsWith('http://') ? `${CONFIG.WORKER_URL}?url=${encodeURIComponent(videoUrl)}` : videoUrl;
+      playerContainer.innerHTML = `<video id="meuPlayer" controls playsinline autoplay preload="metadata" src="${esc(urlParaTocar)}">Seu navegador não suporta vídeo HTML5.</video>`;
+      $('meuPlayer').addEventListener('error', () => {
+        playerContainer.innerHTML = `
+          <div class="erro-player">
+            <h3>Vídeo indisponível 😕</h3>
+            <p>O navegador bloqueou a conexão com o vídeo.</p>
+            <a href="${esc(linkHtml)}" class="btn-erro">Abrir Página Original</a>
+          </div>`;
+      });
+    }
+
+    function fecharModal() {
+      videoModal.classList.remove('aberto');
+      document.body.classList.remove('modal-aberto');
+      playerContainer.innerHTML = '';
+      btnProximo.hidden = true;
+      if (epAtual >= 0 && serieAtual) {
+        epAtual = -1;
+        renderizarHero();
+        if ($('listaEps')) renderizarLista();
+        atualizarCapa(temporadaAtiva);
+      }
+      epAtual = -1;
+      if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+    }
+
+    // ===================================================================
+    // 9. EVENTOS (DELEGAÇÃO)
+    // ===================================================================
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-acao="tentar"]')) { carregarEpisodios(); return; }
+      if (e.target.closest('#btnFavSerie')) { alternarFavorito(); return; }
+      if (e.target.closest('#lerMais')) {
+        const sin = $('sinopse'), b = $('lerMais'), aberta = sin.classList.toggle('aberta');
+        b.textContent = aberta ? 'Ler menos' : 'Ler mais'; b.setAttribute('aria-expanded', String(aberta)); return;
+      }
+      if (e.target.closest('[data-acao="ver-trailer"]')) {
+        secaoAtiva = 'tr'; renderizarPainel();
+        const c = $('conteudoEpisodios'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
+      }
+      const sa = e.target.closest('.secao-aba');
+      if (sa) { secaoAtiva = sa.dataset.secao; renderizarPainel(); return; }
+
+      const aba = e.target.closest('.aba');
+      if (aba) { trocarTemporada(Number(aba.dataset.temp)); return; }
+
+      if (e.target.closest('#btnProximo')) { if (epAtual >= 0) { temporadaAtiva = episodios[epAtual + 1]?._temp ?? temporadaAtiva; tocarEpisodio(epAtual + 1); } return; }
+
+      const alvo = e.target.closest('[data-i]');
+      const teclaModificadora = e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
+      if (alvo && !teclaModificadora) {
+        const i = Number(alvo.dataset.i);
+        if (!episodios[i]) return;
+        e.preventDefault();
+        tocarEpisodio(i);
+      }
+    });
+
+    heroEl.addEventListener('error', (e) => {
+      if (e.target.id === 'capaSerie' && !e.target.src.startsWith('data:')) e.target.src = semCapa((e.target.alt || '').replace(/^Capa de /, ''));
+    }, true);
+
+    // Voltando pelo botão voltar a página vem do cache de navegação: relê progresso e favorito do storage.
+    window.addEventListener('pageshow', (e) => {
+      if (!e.persisted || !serieAtual) return;
+      atualizarBotaoFavorito();
+      renderizarHero();
+      if ($('listaEps')) renderizarLista();
+    });
+
+    window.addEventListener('scroll', () => $('topo').classList.toggle('rolou', window.scrollY > 20), { passive: true });
+    $('btnFechar').addEventListener('click', fecharModal);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) fecharModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (!videoModal.classList.contains('aberto')) return;
+      if (e.key === 'Escape') { fecharModal(); return; }
+      if (e.key !== 'Tab') return;
+      // Focus trap: o Tab circula dentro do modal enquanto ele está aberto.
+      const focaveis = videoModal.querySelectorAll('a[href]:not([hidden]), button:not([disabled]), video[controls], iframe, [tabindex]:not([tabindex="-1"])');
+      if (!focaveis.length) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    });
+
+    // Capa de "títulos parecidos" que falha ao carregar sai da lista (sem handler inline, exigido pela CSP).
+    document.addEventListener('error', (e) => {
+      const alvo = e.target;
+      if (alvo && alvo.tagName === 'IMG') {
+        const card = alvo.closest('.sim-card');
+        if (card) card.remove();
+      }
+    }, true);
+
+    // ===================================================================
+    // 10. INICIALIZAÇÃO
+    // ===================================================================
+    const anoRodape = document.getElementById('anoAtual');
+    if (anoRodape) anoRodape.textContent = new Date().getFullYear();
+    iniciarSlideshow();
+    iniciarNeve();
+    iniciarLuzes();
+
+    if (!nomeSerieParam && !ehFilme) {
+      mostrarMensagem('Título não encontrado', 'Volte e escolha um filme ou série.');
+    } else {
+      carregarEpisodios();
+    }
+  })();

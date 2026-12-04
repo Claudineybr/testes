@@ -1,13 +1,32 @@
 # Cabeçalhos do Cloudflare Pages (o GitHub Pages ignora este arquivo).
-# Sem CSP de propósito: index.html e serie.html usam <style> e <script> inline.
+# CSP: o CSS e o JS agora são arquivos próprios em /assets (sem <script> inline).
+# style-src mantém 'unsafe-inline' por causa de poucos style="" gerados no JS;
+# media-src/img-src aceitam https: porque os provedores de vídeo mudam de domínio.
+# Cache-Control do HTML fica só nas regras por caminho: uma regra global somada a
+# uma regra específica faz o Pages enviar o header duas vezes.
 
 /*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://proxy-videos.claudineibu12.workers.dev https://api.theintrodb.org https://raw.githubusercontent.com https://cdn.jsdelivr.net; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/
   Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /icones/*
   Cache-Control: public, max-age=31536000, immutable
@@ -25,5 +44,17 @@
 /catalogo/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
+# O índice de cartões (~1 MB comprimido) só muda quando o catálogo é regerado: 1 dia de
+# cache, servindo a cópia antiga na hora e revalidando em segundo plano. O "! Cache-Control"
+# é obrigatório: o Pages junta os valores de TODAS as regras que casam, não sobrescreve,
+# e dois max-age na mesma resposta quebram o cache.
+/catalogo/cartoes.json
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /classificacao.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/sitemap.xml
+  Content-Type: application/xml
+  Cache-Control: public, max-age=3600
