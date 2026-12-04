@@ -18,6 +18,10 @@ on:
         required: false
         default: ''
 
+  push:
+    branches: [main]
+    paths:
+      - 'detalhes/**'
 permissions:
   contents: write
 
@@ -27,6 +31,7 @@ concurrency:
 
 jobs:
   trailers:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

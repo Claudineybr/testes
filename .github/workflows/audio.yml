@@ -9,6 +9,11 @@ name: Verificar audio pt-BR
   schedule:
     - cron: '0 7 * * 1'          # toda segunda, 7h UTC
 
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'detalhes/**'
 permissions:
   contents: write
 
@@ -18,6 +23,7 @@ concurrency:
 
 jobs:
   audio:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:

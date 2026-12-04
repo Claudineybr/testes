@@ -33,6 +33,10 @@ on:
           - limpar
         default: corrigir
 
+  push:
+    branches: [main]
+    paths:
+      - 'detalhes/**'
 permissions:
   contents: write
 
@@ -42,6 +46,7 @@ concurrency:
 
 jobs:
   sinopses:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

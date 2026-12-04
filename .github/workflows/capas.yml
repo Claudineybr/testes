@@ -44,6 +44,10 @@ name: Trocar capas pelo TMDB
           - w300
           - original
 
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
 permissions:
   contents: write
   actions: write
@@ -56,6 +60,7 @@ concurrency:
 
 jobs:
   capas:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
