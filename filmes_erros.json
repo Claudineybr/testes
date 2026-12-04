@@ -1,6 +1,6 @@
 {
   "contagem": {
-    "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html": 1
+    "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html": 2
   },
   "eventos": [
     {
@@ -56,11 +56,25 @@
       "status": 429,
       "detalhe": "HTTP 429",
       "tentativas": 1
+    },
+    {
+      "quando": "2026-12-04T23:58:05+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html",
+      "detalhe": "link inválido para alem_do_ceu_2020.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt13139218.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:58:31+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
     }
   ],
   "metricas": {
     "ultima_run": {
-      "requisicoes": 36,
+      "requisicoes": 34,
       "ok": 33,
       "429": 1,
       "5xx": 0,
@@ -75,31 +89,31 @@
       "http_realizados": 0,
       "playwright_skip": 1,
       "proxmint_listas": 1,
-      "link_em_a_href": 2,
+      "link_em_a_href": 1,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0,
       "robo": "filmes",
-      "quando": "2026-12-04T23:47:48+00:00",
-      "duracao_min": 10.6
+      "quando": "2026-12-04T23:58:54+00:00",
+      "duracao_min": 9.6
     },
     "acumulado": {
-      "requisicoes": 202,
-      "ok": 196,
-      "429": 3,
+      "requisicoes": 236,
+      "ok": 229,
+      "429": 4,
       "5xx": 0,
       "retries": 0,
-      "falhas_definitivas": 3,
+      "falhas_definitivas": 4,
       "html_invalido": 0,
       "serie_inconsistente": 0,
       "conflitos": 0,
-      "proxy_fallback": 3,
-      "proxy_hit": 3,
-      "pausas_evitadas": 494,
+      "proxy_fallback": 4,
+      "proxy_hit": 4,
+      "pausas_evitadas": 593,
       "http_realizados": 1,
-      "playwright_skip": 4,
-      "proxmint_listas": 3,
-      "link_em_a_href": 4,
+      "playwright_skip": 5,
+      "proxmint_listas": 4,
+      "link_em_a_href": 5,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0
