@@ -1,6 +1,6 @@
 {
   "contagem": {
-    "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html": 1
+    "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html": 2
   },
   "eventos": [
     {
@@ -16,36 +16,26 @@
       "tipo": "excecao",
       "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
       "detalhe": "link inválido para a_morte_do_demonio_em_chamas_cinema_2026.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt31170389.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:34:55+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
+      "detalhe": "link inválido para a_morte_do_demonio_em_chamas_cinema_2026.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt31170389.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:35:21+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
     }
   ],
   "metricas": {
     "ultima_run": {
-      "requisicoes": 33,
+      "requisicoes": 34,
       "ok": 33,
-      "429": 0,
-      "5xx": 0,
-      "retries": 0,
-      "falhas_definitivas": 0,
-      "html_invalido": 0,
-      "serie_inconsistente": 0,
-      "conflitos": 0,
-      "proxy_fallback": 0,
-      "proxy_hit": 0,
-      "pausas_evitadas": 99,
-      "http_realizados": 0,
-      "playwright_skip": 1,
-      "proxmint_listas": 0,
-      "link_em_a_href": 1,
-      "link_convertido_w2embed": 0,
-      "multifilme_paginas": 0,
-      "multifilme_arquivos": 0,
-      "robo": "filmes",
-      "quando": "2026-12-04T23:24:41+00:00",
-      "duracao_min": 9.2
-    },
-    "acumulado": {
-      "requisicoes": 132,
-      "ok": 130,
       "429": 1,
       "5xx": 0,
       "retries": 0,
@@ -55,11 +45,35 @@
       "conflitos": 0,
       "proxy_fallback": 1,
       "proxy_hit": 1,
-      "pausas_evitadas": 296,
-      "http_realizados": 1,
-      "playwright_skip": 2,
+      "pausas_evitadas": 99,
+      "http_realizados": 0,
+      "playwright_skip": 1,
       "proxmint_listas": 1,
       "link_em_a_href": 1,
+      "link_convertido_w2embed": 0,
+      "multifilme_paginas": 0,
+      "multifilme_arquivos": 0,
+      "robo": "filmes",
+      "quando": "2026-12-04T23:35:44+00:00",
+      "duracao_min": 9.7
+    },
+    "acumulado": {
+      "requisicoes": 166,
+      "ok": 163,
+      "429": 2,
+      "5xx": 0,
+      "retries": 0,
+      "falhas_definitivas": 2,
+      "html_invalido": 0,
+      "serie_inconsistente": 0,
+      "conflitos": 0,
+      "proxy_fallback": 2,
+      "proxy_hit": 2,
+      "pausas_evitadas": 395,
+      "http_realizados": 1,
+      "playwright_skip": 3,
+      "proxmint_listas": 2,
+      "link_em_a_href": 2,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0
