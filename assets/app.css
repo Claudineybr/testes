@@ -264,6 +264,19 @@
     .continuar.aguardando { min-height: 481px; }
     .continuar.aguardando .rail-sk { height: 435px; border-radius: 18px; }
 
+    /* As reservas do primeiro paint (hero, trilho e barras) são da home. Fora dela o JS
+       remove esses blocos; se o HTML já os tivesse pintado, o resto da página pularia.
+       O data-view é escrito pelo <script> do <head>, antes da primeira pintura. */
+    /* #reservaBarras fica de fora: a fileira de gêneros e a ordenação existem em toda aba
+       de lista, então a altura dela também precisa estar reservada fora da home. */
+    html:not([data-view="home"]) #hero,
+    html:not([data-view="home"]) #continuar,
+    html:not([data-view="home"]) #natal { display: none; }
+    /* Na home não há fileira de gêneros para reservar: o espaço sairia do lugar depois. */
+    html[data-view="home"] #reservaBarras { display: none; }
+    /* Minha Lista costuma abrir vazia: 12 cartões de esqueleto encolheriam para uma linha. */
+    html[data-view="favoritos"] #catalogGrid > .skeleton-card { display: none; }
+
     footer .creditos { max-width: 760px; margin: 12px auto 0; font-size: 0.8rem; line-height: 1.6; color: var(--mudo); }
     footer .creditos a { color: var(--suave); }
 

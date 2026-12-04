@@ -31,7 +31,10 @@
   <meta name="twitter:image" content="https://testes-f1t.pages.dev/icones/og-clau-flix.jpg">
   <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="stylesheet" href="/assets/app.css?v=31">
+    <!-- Marca a aba antes do primeiro paint (hash liberado na CSP): fora da home o HTML
+       não pinta o hero nem o trilho de Natal, que o JS remove depois e faria a página pular. -->
+  <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}</script>
+  <link rel="stylesheet" href="/assets/app.css?v=33">
 </head>
 <body>
 
@@ -68,7 +71,9 @@
       <h1 id="tituloSecao">Destaques</h1>
       <span class="contagem" id="contagem"></span>
     </div>
-    <div class="reserva-barras" id="reservaBarras" aria-hidden="true" hidden></div>
+    <!-- Reserva a fileira de gêneros/ordenação já no primeiro paint: ela existe em toda aba
+         de lista e é montada pelo JS depois; sem a reserva o grid desce quando ela aparece. -->
+    <div class="reserva-barras" id="reservaBarras" aria-hidden="true"></div>
     <div class="filtro-generos" id="filtroGeneros" role="group" aria-label="Filtrar por gênero" hidden></div>
     <div class="ordem" id="ordem" hidden>
       <label>Ordenar
@@ -106,6 +111,6 @@
   </div>
 
   <script src="/player.js?v=30"></script>
-    <script src="/assets/home.js?v=33"></script>
+    <script src="/assets/home.js?v=34"></script>
 </body>
 </html>

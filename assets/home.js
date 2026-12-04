@@ -656,6 +656,9 @@
     }
 
     function marcarNavAtiva(view) {
+      // Mantém o <html data-view> em sincronia com a aba: o CSS usa isso para não pintar
+      // as reservas da home (hero e trilho) quando a view é outra.
+      document.documentElement.dataset.view = view || 'home';
       document.querySelectorAll('nav a').forEach((a) => {
         const ativo = a.dataset.view === view;
         a.classList.toggle('active', ativo);

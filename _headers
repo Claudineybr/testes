@@ -6,7 +6,7 @@
 # uma regra específica faz o Pages enviar o header duas vezes.
 
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://proxy-videos.claudineibu12.workers.dev https://api.theintrodb.org https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net https://static.cloudflareinsights.com 'sha256-b4NdPoyatWsxOhUEH3+qc7dpWWG0wnm31g0LZ+bK/94='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://proxy-videos.claudineibu12.workers.dev https://api.theintrodb.org https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
