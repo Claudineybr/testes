@@ -1,10 +1,99 @@
 {
   "contagem": {},
-  "eventos": [],
+  "eventos": [
+    {
+      "quando": "2026-12-04T23:12:48+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-04T23:24:17+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
+      "detalhe": "link inválido para a_morte_do_demonio_em_chamas_cinema_2026.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt31170389.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:34:55+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
+      "detalhe": "link inválido para a_morte_do_demonio_em_chamas_cinema_2026.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt31170389.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:35:21+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-04T23:46:02+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
+      "detalhe": "link inválido para a_morte_do_demonio_em_chamas_cinema_2026.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt31170389.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:46:02+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html",
+      "detalhe": "link inválido para alem_do_ceu_2020.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt13139218.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:46:05+00:00",
+      "tipo": "url_descartada",
+      "url": "https://www.vini7xgrave.site/2026/08/inix-morte-do-demonio-em-chamas-2026.html",
+      "motivo": "3 falhas seguidas"
+    },
+    {
+      "quando": "2026-12-04T23:46:30+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-04T23:58:05+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html",
+      "detalhe": "link inválido para alem_do_ceu_2020.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt13139218.mp4'"
+    },
+    {
+      "quando": "2026-12-04T23:58:31+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T00:09:32+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html",
+      "detalhe": "link inválido para alem_do_ceu_2020.html: 'ttp://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt13139218.mp4'"
+    },
+    {
+      "quando": "2026-12-05T00:09:34+00:00",
+      "tipo": "url_descartada",
+      "url": "https://www.vini7xgrave.site/2026/06/inix-alem-do-ceu-2020.html",
+      "motivo": "3 falhas seguidas"
+    },
+    {
+      "quando": "2026-12-05T00:09:55+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/06/inix-indiana-jones-e-ultima-cruzada-1989.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    }
+  ],
   "metricas": {
     "ultima_run": {
-      "requisicoes": 64,
-      "ok": 64,
+      "requisicoes": 32,
+      "ok": 32,
       "429": 0,
       "5xx": 0,
       "retries": 0,
@@ -18,31 +107,31 @@
       "http_realizados": 0,
       "playwright_skip": 0,
       "proxmint_listas": 0,
-      "link_em_a_href": 0,
+      "link_em_a_href": 1,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0,
       "robo": "filmes",
-      "quando": "2026-12-04T23:02:32+00:00",
-      "duracao_min": 16.6
+      "quando": "2026-12-05T00:21:56+00:00",
+      "duracao_min": 8.9
     },
     "acumulado": {
-      "requisicoes": 64,
-      "ok": 64,
-      "429": 0,
+      "requisicoes": 304,
+      "ok": 294,
+      "429": 5,
       "5xx": 0,
       "retries": 0,
-      "falhas_definitivas": 0,
+      "falhas_definitivas": 5,
       "html_invalido": 0,
       "serie_inconsistente": 0,
       "conflitos": 0,
-      "proxy_fallback": 0,
-      "proxy_hit": 0,
-      "pausas_evitadas": 99,
-      "http_realizados": 0,
-      "playwright_skip": 0,
-      "proxmint_listas": 0,
-      "link_em_a_href": 0,
+      "proxy_fallback": 5,
+      "proxy_hit": 5,
+      "pausas_evitadas": 791,
+      "http_realizados": 1,
+      "playwright_skip": 6,
+      "proxmint_listas": 5,
+      "link_em_a_href": 9,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0
