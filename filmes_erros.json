@@ -1,6 +1,6 @@
 {
   "contagem": {
-    "https://www.vini7xgrave.site/2025/09/inix-academia-de-viloes-2025.html": 1
+    "https://www.vini7xgrave.site/2025/09/inix-academia-de-viloes-2025.html": 2
   },
   "eventos": [
     {
@@ -328,50 +328,88 @@
       "status": 429,
       "detalhe": "HTTP 429",
       "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T04:12:17+00:00",
+      "tipo": "excecao",
+      "url": "https://www.vini7xgrave.site/2025/09/inix-academia-de-viloes-2025.html",
+      "detalhe": "link inválido para academia_de_viloes_2025.html: 'com/m/Academia.de.Vil%C3%B5es.2025.1080p.WEB-DL.DUAL.5.1.mp4'"
+    },
+    {
+      "quando": "2026-12-05T04:12:18+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/09/inix-o-protetor-2-2013.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T04:14:58+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/03/inix-sorte-2022.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T04:15:58+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/09/inix-marcas-do-passado-2022.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T04:17:25+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2025/09/inix-sequestro-1971-2024.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
     }
   ],
   "metricas": {
     "ultima_run": {
-      "requisicoes": 46,
-      "ok": 37,
-      "429": 3,
+      "requisicoes": 47,
+      "ok": 39,
+      "429": 4,
       "5xx": 0,
       "retries": 0,
-      "falhas_definitivas": 3,
+      "falhas_definitivas": 4,
       "html_invalido": 0,
       "serie_inconsistente": 0,
       "conflitos": 0,
-      "proxy_fallback": 3,
-      "proxy_hit": 3,
-      "pausas_evitadas": 97,
-      "http_realizados": 2,
-      "playwright_skip": 4,
-      "proxmint_listas": 3,
-      "link_em_a_href": 5,
+      "proxy_fallback": 4,
+      "proxy_hit": 4,
+      "pausas_evitadas": 96,
+      "http_realizados": 3,
+      "playwright_skip": 7,
+      "proxmint_listas": 4,
+      "link_em_a_href": 3,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 0,
       "multifilme_arquivos": 0,
       "robo": "filmes",
-      "quando": "2026-12-05T04:02:05+00:00",
-      "duracao_min": 15.2
+      "quando": "2026-12-05T04:18:55+00:00",
+      "duracao_min": 15.5
     },
     "acumulado": {
-      "requisicoes": 940,
-      "ok": 866,
-      "429": 34,
+      "requisicoes": 987,
+      "ok": 905,
+      "429": 38,
       "5xx": 0,
       "retries": 0,
-      "falhas_definitivas": 34,
+      "falhas_definitivas": 38,
       "html_invalido": 0,
       "serie_inconsistente": 0,
       "conflitos": 0,
-      "proxy_fallback": 34,
-      "proxy_hit": 34,
-      "pausas_evitadas": 2361,
-      "http_realizados": 15,
-      "playwright_skip": 64,
-      "proxmint_listas": 34,
-      "link_em_a_href": 24,
+      "proxy_fallback": 38,
+      "proxy_hit": 38,
+      "pausas_evitadas": 2457,
+      "http_realizados": 18,
+      "playwright_skip": 71,
+      "proxmint_listas": 38,
+      "link_em_a_href": 27,
       "link_convertido_w2embed": 0,
       "multifilme_paginas": 1,
       "multifilme_arquivos": 2
