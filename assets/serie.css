@@ -23,6 +23,8 @@
     body.modal-aberto { overflow: hidden; }
     a, button { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+    .pular { position: absolute; left: 12px; top: -80px; z-index: 2000; padding: 12px 22px; border-radius: 999px; background: var(--ouro); color: #1a1200; font-weight: 800; text-decoration: none; transition: top 0.2s var(--ease); }
+    .pular:focus { top: 12px; }
     ::selection { background: var(--vermelho); color: #fff; }
 
     /* =====================================================================
