@@ -88,53 +88,133 @@
       "status": 429,
       "detalhe": "HTTP 429",
       "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T00:43:25+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/03/inix-finja-se-de-morta-2025.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T00:44:41+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/03/inix-song-sung-blue-um-sonho-dois-2025.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T00:46:25+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/04/inix-um-sonho-de-natal-2024.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:11:03+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/04/inix-um-sonho-de-natal-2024.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:12:15+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/03/inix-finja-se-de-morta-2025.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:14:36+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/02/inix-56-dias-2026.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:16:06+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/02/inix-coisa-1985.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:28:34+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/03/inix-finja-se-de-morta-2025.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:29:45+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/03/inix-o-segredo-da-chef-2025.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
+    },
+    {
+      "quando": "2026-12-05T01:31:42+00:00",
+      "tipo": "http_esgotado",
+      "url": "https://www.vini7xgrave.site/2026/02/inix-56-dias-2026.html",
+      "status": 429,
+      "detalhe": "HTTP 429",
+      "tentativas": 1
     }
   ],
   "metricas": {
     "ultima_run": {
-      "requisicoes": 32,
-      "ok": 32,
-      "429": 0,
+      "requisicoes": 45,
+      "ok": 39,
+      "429": 3,
       "5xx": 0,
       "retries": 0,
-      "falhas_definitivas": 0,
+      "falhas_definitivas": 3,
       "html_invalido": 0,
       "serie_inconsistente": 0,
       "conflitos": 0,
-      "proxy_fallback": 0,
-      "proxy_hit": 0,
-      "pausas_evitadas": 99,
-      "http_realizados": 0,
-      "playwright_skip": 0,
-      "proxmint_listas": 0,
-      "link_em_a_href": 1,
-      "link_convertido_w2embed": 0,
-      "multifilme_paginas": 0,
-      "multifilme_arquivos": 0,
-      "robo": "filmes",
-      "quando": "2026-12-05T00:21:56+00:00",
-      "duracao_min": 8.9
-    },
-    "acumulado": {
-      "requisicoes": 304,
-      "ok": 294,
-      "429": 5,
-      "5xx": 0,
-      "retries": 0,
-      "falhas_definitivas": 5,
-      "html_invalido": 0,
-      "serie_inconsistente": 0,
-      "conflitos": 0,
-      "proxy_fallback": 5,
-      "proxy_hit": 5,
-      "pausas_evitadas": 791,
+      "proxy_fallback": 3,
+      "proxy_hit": 3,
+      "pausas_evitadas": 98,
       "http_realizados": 1,
       "playwright_skip": 6,
-      "proxmint_listas": 5,
-      "link_em_a_href": 9,
+      "proxmint_listas": 3,
+      "link_em_a_href": 0,
       "link_convertido_w2embed": 0,
-      "multifilme_paginas": 0,
-      "multifilme_arquivos": 0
+      "multifilme_paginas": 1,
+      "multifilme_arquivos": 2,
+      "robo": "filmes",
+      "quando": "2026-12-05T01:33:13+00:00",
+      "duracao_min": 14.6
+    },
+    "acumulado": {
+      "requisicoes": 506,
+      "ok": 478,
+      "429": 15,
+      "5xx": 0,
+      "retries": 0,
+      "falhas_definitivas": 15,
+      "html_invalido": 0,
+      "serie_inconsistente": 0,
+      "conflitos": 0,
+      "proxy_fallback": 15,
+      "proxy_hit": 15,
+      "pausas_evitadas": 1279,
+      "http_realizados": 8,
+      "playwright_skip": 29,
+      "proxmint_listas": 15,
+      "link_em_a_href": 11,
+      "link_convertido_w2embed": 0,
+      "multifilme_paginas": 1,
+      "multifilme_arquivos": 2
     }
   }
 }
