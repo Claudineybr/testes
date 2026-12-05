@@ -15,15 +15,44 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Apagar tudo, exceto .github e .git
+      - name: Apagar tudo, exceto o que não se regenera sozinho
         run: |
-          echo "Iniciando limpeza radical..."
-          
-          # O comando abaixo varre a pasta raiz (maxdepth 1) e apaga tudo
-          # EXCETO a pasta .git (controle do Git) e .github (onde ficam os YAMLs)
-          find . -maxdepth 1 -mindepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
-          
-          echo "Limpeza concluída! O que sobrou no repositório foi:"
+          echo "Iniciando limpeza (preservando apenas o que não se regenera)..."
+
+          # Apaga tudo da raiz, EXCETO o que nenhum workflow recria:
+          #  - .git / .github (controle e workflows)
+          #  - páginas, player, service worker e PWA
+          #  - assets/ e icones/ (CSS, JS, favicons e imagem social)
+          #  - robots.txt, sitemap.xml, _headers e _redirects
+          #  - gerar_home.py e audio_ptbr.py (scripts do repositório)
+          # HTMLs de títulos, catalogo/, classificacao*.json, detalhes/ e
+          # capas.json são recriados por sync, catalogo, classificar e capas.
+          find . -maxdepth 1 -mindepth 1 \
+            ! -name '.git' ! -name '.github' \
+            ! -name 'index.html' ! -name 'serie.html' ! -name '404.html' \
+            ! -name 'player.js' ! -name 'sw.js' ! -name 'manifest.webmanifest' \
+            ! -name 'favicon.ico' ! -name 'robots.txt' ! -name 'sitemap.xml' \
+            ! -name '_headers' ! -name '_redirects' \
+            ! -name 'assets' ! -name 'icones' \
+            ! -name 'gerar_home.py' ! -name 'audio_ptbr.py' \
+            -exec rm -rf {} +
+
+          echo "Limpeza concluída! Verificando se os arquivos essenciais sobreviveram..."
+          faltando=0
+          for f in index.html serie.html 404.html player.js sw.js \
+                   manifest.webmanifest favicon.ico robots.txt sitemap.xml \
+                   _headers _redirects assets icones gerar_home.py audio_ptbr.py; do
+            if [ ! -e "$f" ]; then
+              echo "[ERRO] arquivo essencial ausente após a limpeza: $f"
+              faltando=1
+            fi
+          done
+          if [ "$faltando" -ne 0 ]; then
+            echo "Abortando: um arquivo necessário para o site seria apagado."
+            exit 1
+          fi
+
+          echo "Tudo certo. O que sobrou no repositório foi:"
           ls -la
 
       - name: Salvar e enviar a limpeza
