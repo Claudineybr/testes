@@ -17,10 +17,12 @@ Modos (variáveis de ambiente):
   IDS=a,b,c     restringe a essas fichas
 """
 
+import collections
 import json
 import os
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -35,6 +37,10 @@ CAPAS = os.path.join(RAIZ, "capas.json")
 CHAVE = (os.environ.get("TMDB_API_KEY") or "").strip()
 LIMITE = int(os.environ.get("LIMITE") or 0)
 WORKERS = int(os.environ.get("WORKERS") or 4)
+# Google/MyMemory derrubam a conexão quando recebem dezenas de pedidos por
+# segundo (era ~30/s com 6 workers); o intervalo abaixo vale para o processo
+# inteiro, não por thread.
+INTERVALO = float(os.environ.get("INTERVALO") or 0.4)
 IDS = {i for i in (os.environ.get("IDS") or "").replace(" ", "").split(",") if i}
 RETRADUZIR = os.environ.get("RETRADUZIR") == "1"
 SO_LIMPAR = os.environ.get("LIMPAR") == "1"
@@ -198,15 +204,36 @@ def limpar(texto, glossario=True):
     return s
 
 
-def http_json(url, tentativas=3):
+_RITMO = threading.Lock()
+_ULTIMO = [0.0]
+
+
+FALHAS = collections.Counter()   # motivo -> quantidade, impresso no fim do run
+
+
+def _esperar_vez():
+    """Um pedido por INTERVALO segundos, somando todas as threads."""
+    with _RITMO:
+        espera = _ULTIMO[0] + INTERVALO - time.time()
+        if espera > 0:
+            time.sleep(espera)
+        _ULTIMO[0] = time.time()
+
+
+def http_json(url, tentativas=4):
     for i in range(tentativas):
+        _esperar_vez()
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"})
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503) and i < tentativas - 1:
-                time.sleep(2.0 * (i + 1))
+                try:
+                    espera = float(e.headers.get("Retry-After") or 0)
+                except (TypeError, ValueError):
+                    espera = 0
+                time.sleep(min(espera or 2.0 * (2 ** i), 30))
                 continue
             raise
         except Exception:
@@ -220,11 +247,20 @@ def http_json(url, tentativas=3):
 def tmdb_campo(tipo, tid, idioma, campo):
     if not CHAVE or not tid:
         return ""
+    params = {"language": idioma}
+    cab = {}
+    if CHAVE.startswith("eyJ"):          # token v4 (Bearer): api_key= devolve 401
+        cab["Authorization"] = "Bearer " + CHAVE
+    else:
+        params["api_key"] = CHAVE
     url = ("https://api.themoviedb.org/3/%s/%s?" % (tipo, tid) +
-           urllib.parse.urlencode({"api_key": CHAVE, "language": idioma}))
+           urllib.parse.urlencode(params))
+    req = urllib.request.Request(url, headers={"accept": "application/json", **cab})
     try:
-        d = http_json(url) or {}
-    except Exception:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            d = json.loads(r.read().decode("utf-8", "replace")) or {}
+    except Exception as e:
+        FALHAS[f"tmdb:{type(e).__name__}"] += 1
         return ""
     return " ".join((d.get(campo) or "").split())
 
@@ -245,14 +281,35 @@ def _pedacos(texto, limite=450):
         resto = resto[corte + 1:].strip()
 
 
+def _google_um_pedaco(pedaco):
+    """Traduz um pedaço. O host translate.googleapis.com é bloqueado/limitado
+    em muitas faixas de IP de runner; clients5.google.com costuma responder."""
+    consultas = [
+        ("gtx", "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
+            {"client": "gtx", "sl": "en", "tl": "pt-BR", "dt": "t", "q": pedaco})),
+        ("clients5", "https://clients5.google.com/translate_a/t?" + urllib.parse.urlencode(
+            {"client": "dict-chrome-ex", "sl": "en", "tl": "pt-BR", "q": pedaco})),
+    ]
+    motivos = []
+    for nome, url in consultas:
+        try:
+            d = http_json(url, tentativas=3)
+            if nome == "gtx":
+                t = "".join(p[0] for p in (d or [[[]]])[0] if p and p[0])
+            else:
+                t = "".join(x if isinstance(x, str) else "".join(x) for x in (d or []))
+            if t.strip():
+                return t
+            motivos.append(f"{nome}:vazio")
+        except Exception as e:
+            motivos.append(f"{nome}:{type(e).__name__}")
+    raise ValueError("Google " + ",".join(motivos))
+
+
 def traduzir_google(texto):
     partes = []
     for pedaco in _pedacos(texto, 1500):
-        url = "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
-            {"client": "gtx", "sl": "en", "tl": "pt-BR", "dt": "t", "q": pedaco})
-        d = http_json(url, tentativas=2)
-        partes.append("".join(p[0] for p in (d or [[[]]])[0] if p and p[0]))
-        time.sleep(0.2)
+        partes.append(_google_um_pedaco(pedaco))
     saida = " ".join(partes).strip()
     if not saida or parece_ingles(saida):
         raise ValueError("tradução vazia/ruim")
@@ -265,22 +322,33 @@ def traduzir_mymemory(texto):
         url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode(
             {"q": pedaco, "langpair": "en|pt-BR"})
         d = http_json(url, tentativas=2) or {}
+        if d.get("quotaFinished") or str(d.get("responseStatus")) not in ("200", "None"):
+            raise ValueError("MyMemory sem cota")
         t = ((d.get("responseData") or {}).get("translatedText") or "").strip()
+        if "MYMEMORY WARNING" in t.upper() or "QUOTA" in t.upper():
+            raise ValueError("MyMemory sem cota")
         if not t or parece_ingles(t):
             raise ValueError("MyMemory sem resposta útil")
         partes.append(t)
-        time.sleep(0.3)
     return " ".join(partes).strip()
 
 
 def traduzir(texto):
+    motivos = []
     for funcao in (traduzir_google, traduzir_mymemory):
         try:
             t = funcao(texto)
             if t:
+                FALHAS["ok:" + funcao.__name__] += 1
                 return limpar(t, glossario=True)
+            motivos.append(f"{funcao.__name__}:vazio")
         except Exception as e:
-            log(f"    ! {funcao.__name__}: {type(e).__name__}")
+            motivos.append(f"{funcao.__name__}:{type(e).__name__}")
+    FALHAS["falhou"] += 1
+    for motivo in motivos:
+        FALHAS[motivo] += 1
+    if FALHAS["falhou"] <= 5:          # não repete o mesmo erro milhares de vezes
+        log(f"    ! tradução falhou: {', '.join(motivos)}")
     return ""
 
 
@@ -461,12 +529,16 @@ def main():
                 continue
             tipo_res = res[0]
             conta[tipo_res] = conta.get(tipo_res, 0) + 1
-            if tipo_res in ("falhou", "sem_original"):
+            if tipo_res in ("falhou", "sem_original") and conta[tipo_res] <= 15:
                 log(f"  ! {res[1]}: {tipo_res}")
             if i % 50 == 0:
                 log(f"  {i}/{len(alvos)} | {conta} | {time.time() - inicio:.0f}s")
 
     log(f"resumo: {conta} | {time.time() - inicio:.0f}s")
+    if FALHAS:
+        # agrupado: o mesmo erro em milhares de fichas vira uma linha só
+        log("motivos das falhas: " + " | ".join(
+            f"{k}={v}" for k, v in FALHAS.most_common(12)))
     return 0
 
 
