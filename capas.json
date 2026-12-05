@@ -37446,7 +37446,7 @@
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Night of the Living Deb",
-    "poster": "https://image.tmdb.org/t/p/w500/a7vz8oqTL90aHZcvGGIpUZEIQIm.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/tM2cjGghcFX0tYrHsIXGxEPI3uz.jpg",
     "tmdb_id": 343284
   },
   "343668": {
@@ -39854,7 +39854,7 @@
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Os Estranhos: Caçada Noturna",
-    "poster": "https://image.tmdb.org/t/p/w500/w81oy2uftuBwGb1Ncx0V4OOO27G.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/xm2MrF2OFqLMpIDxX76t0OTuX09.jpg",
     "tmdb_id": 371608
   },
   "371645": {
@@ -63241,7 +63241,7 @@
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Useless Humans",
-    "poster": "https://image.tmdb.org/t/p/w500/ukzAwb2beKkwGzDPC1czbCHzYkC.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/lRIhl621qYeNpDftdiylKym7ysc.jpg",
     "tmdb_id": 723270
   },
   "7233": {
@@ -86512,6 +86512,7 @@
       "5x9": "https://image.tmdb.org/t/p/w300/1e89N4RCruzz20dFeYdwcSLvfG2.jpg",
       "6x1": "https://image.tmdb.org/t/p/w300/vdqcYzPC3rfN3zFveS37hgfwMIz.jpg",
       "6x10": "https://image.tmdb.org/t/p/w300/nnY0TJJ6OPugjrrjrcPgHNATJq7.jpg",
+      "6x11": "https://image.tmdb.org/t/p/w300/Asm7iUYXCeMpF6YRCSZioMXM5qI.jpg",
       "6x12": "https://image.tmdb.org/t/p/w300/rTes9sbmctDlGTpa8rOH0QN0HYd.jpg",
       "6x2": "https://image.tmdb.org/t/p/w300/59MObrf5mEgG8nWS0xjGOR6q1Fr.jpg",
       "6x3": "https://image.tmdb.org/t/p/w300/6v2IqUKLScOjMqcvnQIKPXILKm7.jpg",
@@ -144949,21 +144950,21 @@
     "nome": "ER: Plantão Médico",
     "poster": "https://image.tmdb.org/t/p/w500/iTiZNSLY3Yghecg8ejqjbQ3LNoX.jpg",
     "temporadas": {
-      "1": "https://image.tmdb.org/t/p/w500/IWue3725yCdRVuycm8l1xKboyP.jpg",
-      "10": "https://image.tmdb.org/t/p/w500/3JsMwpiHxiZQwcadtySPgnGI67g.jpg",
-      "11": "https://image.tmdb.org/t/p/w500/5Hpj4gSEiQuX70iBGJqZP5IHoNN.jpg",
-      "12": "https://image.tmdb.org/t/p/w500/gfwnp0MkyDhBqsNhfcwSg9YOQfL.jpg",
-      "13": "https://image.tmdb.org/t/p/w500/4wRKHWGSLtXBYYERiDfnYk3OruB.jpg",
-      "14": "https://image.tmdb.org/t/p/w500/fNwO7Dv9Ce4O5RDDn2ORYHN392W.jpg",
-      "15": "https://image.tmdb.org/t/p/w500/kGXfvWqUGWpfpZTXlow7mwxp5RC.jpg",
-      "2": "https://image.tmdb.org/t/p/w500/qg8gkH8Y1tJJEOTAcs2gJpQ6DfJ.jpg",
-      "3": "https://image.tmdb.org/t/p/w500/fSZyZKRZTXK85ux7qEKELkGyhyo.jpg",
-      "4": "https://image.tmdb.org/t/p/w500/lzDnTSj90DdvZpq9rQPhr4xQTil.jpg",
-      "5": "https://image.tmdb.org/t/p/w500/pQ8GJhsuDsGA9N8HyZd4WuS6v6x.jpg",
-      "6": "https://image.tmdb.org/t/p/w500/rGSRM0wwbHZjq54MRXmq6MrHzrw.jpg",
-      "7": "https://image.tmdb.org/t/p/w500/maJBl6VtoReKeU3sb3J5JSD6mO8.jpg",
-      "8": "https://image.tmdb.org/t/p/w500/q2P7eMeJkkyfmNeb2QQIrNPm8mX.jpg",
-      "9": "https://image.tmdb.org/t/p/w500/c7ZGcCEW34inTGttxkxckjPnQtZ.jpg"
+      "1": "https://image.tmdb.org/t/p/w500/2wW9zqjnixeidYelBLC88XghP8j.jpg",
+      "10": "https://image.tmdb.org/t/p/w500/znu7CXPfog0cKNnbRUPyVpW1TOm.jpg",
+      "11": "https://image.tmdb.org/t/p/w500/pDOfADWNG6W2KmNXtH29vXPtzCH.jpg",
+      "12": "https://image.tmdb.org/t/p/w500/vAnC75PXVAgTi12vhyz2dHSrAZd.jpg",
+      "13": "https://image.tmdb.org/t/p/w500/zjnOmWXJsp9f2Ia32WqUyFkE1zB.jpg",
+      "14": "https://image.tmdb.org/t/p/w500/ohX937u0J6euVh1y0XpmJRhJiLK.jpg",
+      "15": "https://image.tmdb.org/t/p/w500/vuD3Zsvy3XeonNTWnGrwbdzsly7.jpg",
+      "2": "https://image.tmdb.org/t/p/w500/c8qlY6sLfXCyQuXVDFTcSWjukcn.jpg",
+      "3": "https://image.tmdb.org/t/p/w500/8Eiv437wdPjMp62r1cXew9q4Zjn.jpg",
+      "4": "https://image.tmdb.org/t/p/w500/3UncS415wteK6siSEhhrkR5qRUc.jpg",
+      "5": "https://image.tmdb.org/t/p/w500/2MHXneYJvXdAqHrf5cgMtHAY9D6.jpg",
+      "6": "https://image.tmdb.org/t/p/w500/hjNDcAzRkYuS6HrRRi3Jjzdjvzb.jpg",
+      "7": "https://image.tmdb.org/t/p/w500/zm5RLBc41SX6SVYGX3An1P11Gh0.jpg",
+      "8": "https://image.tmdb.org/t/p/w500/2OGCeQ5JEfehD8VTbOX3TaWuCLj.jpg",
+      "9": "https://image.tmdb.org/t/p/w500/hlXXflzb5jiyWyXmdZ50j4uLLNQ.jpg"
     },
     "tmdb_id": 4588
   },
@@ -146590,7 +146591,7 @@
       "2": "https://image.tmdb.org/t/p/w500/31gK9EI1o65n9zMuXWFXcnHSzFB.jpg",
       "20": "https://image.tmdb.org/t/p/w500/on5cerOcqQsSTsy3iaJ8rAEJgyy.jpg",
       "21": "https://image.tmdb.org/t/p/w500/zUHSosuxi8HQJT9Rnb6bZOGatK2.jpg",
-      "22": "https://image.tmdb.org/t/p/w500/3KwjSGkWDngg5eo0ylTUgtzpJCU.jpg",
+      "22": "https://image.tmdb.org/t/p/w500/wqD5SOeVpAiOb5lqMt7YIaXyitj.jpg",
       "23": "https://image.tmdb.org/t/p/w500/tUgA3SSYS2eX1bUEhAFl5Brbtww.jpg",
       "24": "https://image.tmdb.org/t/p/w500/oy8CuB0chcBmnAuzJZA5pB1yEc1.jpg",
       "3": "https://image.tmdb.org/t/p/w500/c5UWCKgBwSA5nbQtJR9QW5uLvXv.jpg",
@@ -196556,6 +196557,16 @@
     "det_v": 2,
     "ep_v": 1,
     "episodios": {
+      "10x1": "https://image.tmdb.org/t/p/w300/gKBth8TqDMkpdP4UazHFLlDLBY9.jpg",
+      "10x10": "https://image.tmdb.org/t/p/w300/bP6v2gc3FDhriFIecTjsoOcCAVW.jpg",
+      "10x2": "https://image.tmdb.org/t/p/w300/sLSRXZgW2wm2jxdEIm3U37WNMIY.jpg",
+      "10x3": "https://image.tmdb.org/t/p/w300/abJ2REH4XXFq40l1CJ0mesmq8vG.jpg",
+      "10x4": "https://image.tmdb.org/t/p/w300/op7XxK3n4NgNirgYaZmy6mn2LDn.jpg",
+      "10x5": "https://image.tmdb.org/t/p/w300/vCjWKcXOAgesbErC2q7m7AFnQLI.jpg",
+      "10x6": "https://image.tmdb.org/t/p/w300/68F5K1pn33IUTILQQZE3wNG4XZ8.jpg",
+      "10x7": "https://image.tmdb.org/t/p/w300/iI0Vm0Y135YURebVubOEPgmwSr.jpg",
+      "10x8": "https://image.tmdb.org/t/p/w300/tmvjXMOIfu2PvjJUdjEfsuHcqvI.jpg",
+      "10x9": "https://image.tmdb.org/t/p/w300/eQ5LLqKiCPCvTcrmC68FJfodxaw.jpg",
       "1x1": "https://image.tmdb.org/t/p/w300/t7vpysP9mZ5Tbc1URj6a8V1uDbg.jpg",
       "1x2": "https://image.tmdb.org/t/p/w300/aTN6RDVYedAiK4VYk7uo3JEjGWV.jpg",
       "1x3": "https://image.tmdb.org/t/p/w300/sDd336dlJJzlhoWyvzFGiFoMbst.jpg",
@@ -243143,7 +243154,7 @@
     "fonte": "tmdb",
     "imdb_id": "tt1285009",
     "nome": "Os Estranhos: Caçada Noturna",
-    "poster": "https://image.tmdb.org/t/p/w500/w81oy2uftuBwGb1Ncx0V4OOO27G.jpg",
+    "poster": "https://image.tmdb.org/t/p/w500/xm2MrF2OFqLMpIDxX76t0OTuX09.jpg",
     "tmdb_id": 371608
   },
   "tt1285016": {
@@ -267462,7 +267473,7 @@
     "fonte": "nao_achou",
     "id_buscado": "tt5686622",
     "nome": "tt5686622",
-    "tentativas": 2,
+    "tentativas": 3,
     "v": 2
   },
   "tt5687270": {
