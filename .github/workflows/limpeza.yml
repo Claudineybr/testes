@@ -24,7 +24,7 @@ jobs:
           #  - páginas, player, service worker e PWA
           #  - assets/ e icones/ (CSS, JS, favicons e imagem social)
           #  - robots.txt, sitemap.xml, _headers e _redirects
-          #  - gerar_home.py e audio_ptbr.py (scripts do repositório)
+          #  - gerar_home.py (usado pelo catalogo.yml)
           # HTMLs de títulos, catalogo/, classificacao*.json, detalhes/ e
           # capas.json são recriados por sync, catalogo, classificar e capas.
           find . -maxdepth 1 -mindepth 1 \
@@ -34,14 +34,14 @@ jobs:
             ! -name 'favicon.ico' ! -name 'robots.txt' ! -name 'sitemap.xml' \
             ! -name '_headers' ! -name '_redirects' \
             ! -name 'assets' ! -name 'icones' \
-            ! -name 'gerar_home.py' ! -name 'audio_ptbr.py' \
+            ! -name 'gerar_home.py' \
             -exec rm -rf {} +
 
           echo "Limpeza concluída! Verificando se os arquivos essenciais sobreviveram..."
           faltando=0
           for f in index.html serie.html 404.html player.js sw.js \
                    manifest.webmanifest favicon.ico robots.txt sitemap.xml \
-                   _headers _redirects assets icones gerar_home.py audio_ptbr.py; do
+                   _headers _redirects assets icones gerar_home.py; do
             if [ ! -e "$f" ]; then
               echo "[ERRO] arquivo essencial ausente após a limpeza: $f"
               faltando=1

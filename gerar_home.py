@@ -194,17 +194,20 @@ def escrever_notas():
     os cartões ficavam sem nota.
     """
     notas = {}
-    for nome in sorted(os.listdir("detalhes")):
-        if not nome.endswith(".json"):
-            continue
-        try:
-            with open(os.path.join("detalhes", nome), encoding="utf-8") as f:
-                d = json.load(f)
-        except (OSError, ValueError):
-            continue
-        n = d.get("nota")
-        if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0:
-            notas[nome[:-5]] = round(float(n), 1)
+    if not os.path.isdir("detalhes"):
+        print("⚠️  detalhes/ não encontrado — seguindo sem notas.")
+    else:
+        for nome in sorted(os.listdir("detalhes")):
+            if not nome.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join("detalhes", nome), encoding="utf-8") as f:
+                    d = json.load(f)
+            except (OSError, ValueError):
+                continue
+            n = d.get("nota")
+            if isinstance(n, (int, float)) and not isinstance(n, bool) and n > 0:
+                notas[nome[:-5]] = round(float(n), 1)
     os.makedirs(PASTA, exist_ok=True)
     with open(NOTAS, "w", encoding="utf-8") as f:
         json.dump(notas, f, ensure_ascii=False, separators=(",", ":"))
