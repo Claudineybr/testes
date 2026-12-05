@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Corrige os HTMLs copiados do repo rede antes do commit do sync.
+"""Deixa os HTMLs importados do repo rede com a autoria/SEO do site próprio.
 
 O repo rede entrega páginas com canonical/hreflang para redetoons.cards, o
 beacon da Cloudflare de outra conta e links "voltar" para fora do site. Este
-script troca o canonical pelo domínio próprio, remove o rastreamento de
-terceiros, aponta o "voltar" para "/" e completa rel/alt que faltam.
+script:
+  - garante um canonical próprio em TODA página (cria se não existir e troca
+    qualquer canonical externo pelo domínio do site);
+  - remove hreflang para redetoons.cards e o beacon da Cloudflare;
+  - aponta o link "voltar" (class="back") e qualquer href para redetoons.cards
+    para a raiz do site;
+  - completa rel="noopener noreferrer" em target="_blank" e alt que faltam.
 
 Uso: python3 .github/scripts/corrigir_htmls.py --aplicar
 """
@@ -15,13 +20,19 @@ from pathlib import Path
 SITE = "https://testes-f1t.pages.dev"
 IGNORAR = {"index.html", "serie.html", "404.html"}
 
-RE_CANON = re.compile(r'<link\s+rel="canonical"\s+href="https://redetoons\.cards[^"]*"\s*/?>', re.I)
-RE_HREF = re.compile(r'[ \t]*<link\s+rel="alternate"\s+hreflang="[^"]+"\s+href="https://redetoons\.cards[^"]*"\s*/?>\s*\n?', re.I)
+# Qualquer <link rel="canonical" ...> (atributos em qualquer ordem).
+RE_CANON_ANY = re.compile(r'<link\b[^>]*\brel\s*=\s*["\']canonical["\'][^>]*>', re.I)
+RE_HREFLANG = re.compile(
+    r'[ \t]*<link\b[^>]*\brel\s*=\s*["\']alternate["\'][^>]*\bhreflang\s*=\s*["\'][^"\']+["\'][^>]*>\s*\n?',
+    re.I,
+)
 RE_CF = re.compile(r'[ \t]*<script[^>]*static\.cloudflareinsights\.com[^>]*>\s*</script>\s*\n?', re.I)
-RE_BACK = re.compile(r'<a class="back" href="https://redetoons\.cards/[^"]*"', re.I)
+RE_BACK_A = re.compile(r'<a\b[^>]*\bclass\s*=\s*["\'][^"\']*\bback\b[^"\']*["\'][^>]*>', re.I)
+RE_HREF_RED = re.compile(r'(<a\b[^>]*\bhref\s*=\s*)["\']https://redetoons\.cards[^"\']*["\']', re.I)
 RE_A = re.compile(r'<a\b[^>]*>', re.I)
 RE_IMG = re.compile(r'<img\b[^>]*>', re.I)
 RE_LD_NAME = re.compile(r'"name"\s*:\s*"((?:[^"\\]|\\.)*)"')
+RE_HEAD_END = re.compile(r'</head>', re.I)
 
 
 def limpar_nome(raw):
@@ -31,17 +42,37 @@ def limpar_nome(raw):
     return nome.strip() or "Capa do título"
 
 
+def canonico(stem):
+    return f'<link rel="canonical" href="{SITE}/{stem}">'
+
+
 def processar(p):
     texto = p.read_text(encoding="utf-8", errors="replace")
     original = texto
     stem = p.stem
     stats = {"canon": 0, "hreflang": 0, "cf": 0, "back": 0, "rel": 0, "alt": 0}
+    link = canonico(stem)
 
-    texto, n = RE_CANON.subn(lambda m: f'<link rel="canonical" href="{SITE}/{stem}">', texto)
-    stats["canon"] += n
-    texto, n = RE_HREF.subn("", texto); stats["hreflang"] += n
+    if RE_CANON_ANY.search(texto):
+        texto, n = RE_CANON_ANY.subn(link, texto)
+        stats["canon"] += n
+    elif RE_HEAD_END.search(texto):
+        texto = RE_HEAD_END.sub(link + "\n</head>", texto, count=1)
+        stats["canon"] += 1
+
+    texto, n = RE_HREFLANG.subn("", texto); stats["hreflang"] += n
     texto, n = RE_CF.subn("", texto); stats["cf"] += n
-    texto, n = RE_BACK.subn('<a class="back" href="/"', texto); stats["back"] += n
+
+    def ajustar_back(m):
+        tag = m.group(0)
+        novo = re.sub(r'(\bhref\s*=\s*)["\'][^"\']*["\']', r'\1"/"', tag, count=1, flags=re.I)
+        if novo == tag:
+            novo = tag[:-1].rstrip() + ' href="/">'
+        stats["back"] += 1
+        return novo
+
+    texto = RE_BACK_A.sub(ajustar_back, texto)
+    texto, n = RE_HREF_RED.subn(r'\1"/"', texto); stats["back"] += n
 
     def ajustar_a(m):
         tag = m.group(0)
