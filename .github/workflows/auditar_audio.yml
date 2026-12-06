@@ -1,0 +1,63 @@
+name: Auditar áudio dos vídeos
+
+# Lê o índice (moov) de cada .mp4 e classifica o áudio em pt / original /
+# indefinido / erro. Não apaga nada: só grava _auditoria_cnvods.json.
+# Rode em lotes (limite) até o cache cobrir todos os títulos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Host a auditar"
+        default: "play-1.cnvods.com"
+      limite:
+        description: "Quantos títulos nesta rodada (0 = todos)"
+        default: "2000"
+      workers:
+        description: "Requisições paralelas"
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auditar-audio
+  cancel-in-progress: false
+
+jobs:
+  auditar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Auditar áudio
+        run: |
+          python3 .github/scripts/auditar_audio.py \
+            --host "${{ inputs.host }}" \
+            --workers "${{ inputs.workers }}" \
+            --limite "${{ inputs.limite }}"
+
+      - name: Commitar relatório
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add _auditoria_cnvods.json
+          if git diff --cached --quiet; then
+            echo "Sem mudanças — nada a commitar."
+            exit 0
+          fi
+          git commit -m "chore: auditoria de áudio [skip ci]"
+          for i in 1 2 3; do
+            if git pull origin "$GITHUB_REF_NAME" -X ours --no-rebase && git push; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
