@@ -3,7 +3,8 @@
 
 Como funciona:
   * lê os .html da raiz e pega o `contentUrl` (o .mp4);
-  * baixa só o átomo `moov` do MP4 (o índice, ~7 MB) via HTTP Range;
+  * via HTTP Range, lê só o cabeçalho do MP4 e o começo de cada `trak`
+    (~100 KB por título, não os ~7 MB do `moov` inteiro);
   * lê a tag de idioma (`mdhd`) de cada faixa de áudio;
   * grava um JSON retomável com o status de cada título.
 
@@ -15,13 +16,12 @@ Status:
   erro        não foi possível baixar/ler o índice
 
 Uso:
-  python3 .github/scripts/auditar_audio.py --host play-1.cnvods.com --workers 8
-  python3 .github/scripts/auditar_audio.py --limite 500          # em lotes
-  python3 .github/scripts/auditar_audio.py --amostra 50          # teste rápido
-  python3 .github/scripts/auditar_audio.py --refazer             # ignora o cache
+  python3 .github/scripts/auditar_audio.py --host play-1.cnvods.com --workers 16
+  python3 .github/scripts/auditar_audio.py --limite 2000       # em lotes
+  python3 .github/scripts/auditar_audio.py --amostra 50        # teste rápido
+  python3 .github/scripts/auditar_audio.py --refazer           # ignora o cache
 
 O cache é `_auditoria_cnvods.json`: rodar de novo continua de onde parou.
-Depois de auditar, apague só os `.html` com status `original`.
 """
 
 import argparse
@@ -34,8 +34,6 @@ import struct
 import sys
 import threading
 import time
-import urllib.error
-import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -43,20 +41,54 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 RX_VIDEO = re.compile(r'"contentUrl"\s*:\s*"([^"]+)"', re.I)
 RX_DATASRC = re.compile(r'data-src="([^"]+)"', re.I)
 SAIDA = "_auditoria_cnvods.json"
-CACHE_VAZIO = {}
 TRAVA = threading.Lock()
 
 
-def atomos(data, start, end):
+def baixar(url, inicio, fim, tentativas=3):
+    """Baixa [inicio, fim] (inclusive), nunca mais que o pedido."""
+    limite = fim - inicio + 1
+    for i in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA,
+                "Range": f"bytes={inicio}-{fim}",
+                "Accept": "*/*",
+            })
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return r.read(limite)
+        except Exception:
+            if i == tentativas - 1:
+                raise
+            time.sleep(1.0 * (i + 1))
+    return b""
+
+
+def ler_cabecalho(url, off):
+    """(size, type, hdr) do átomo que começa em off."""
+    b = baixar(url, off, off + 15)
+    if len(b) < 8:
+        return None, None, 8
+    size = struct.unpack(">I", b[0:4])[0]
+    typ = b[4:8]
+    hdr = 8
+    if size == 1:
+        if len(b) < 16:
+            return None, typ, 16
+        size = struct.unpack(">Q", b[8:16])[0]
+        hdr = 16
+    return size, typ, hdr
+
+
+def atomos(dados, start, end):
     off = start
     while off + 8 <= end:
-        size = struct.unpack(">I", data[off:off + 4])[0]
-        typ = data[off + 4:off + 8]
+        size = struct.unpack(">I", dados[off:off + 4])[0]
+        typ = dados[off + 4:off + 8]
         hdr = 8
         if size == 1:
             if off + 16 > end:
                 break
-            size = struct.unpack(">Q", data[off + 8:off + 16])[0]
+            size = struct.unpack(">Q", dados[off + 8:off + 16])[0]
             hdr = 16
         elif size == 0:
             size = end - off
@@ -66,78 +98,78 @@ def atomos(data, start, end):
         off += size
 
 
-def ler_moov(moov_bytes):
-    """Lista as faixas do moov: [{'tipo': 'vide'|'soun', 'lang': 'por'}]."""
-    streams = []
-    for off, size, typ, hdr in atomos(moov_bytes, 8, len(moov_bytes)):
-        if typ != b"trak":
+def ler_mdhd(dados, off, hdr):
+    p = off + hdr
+    ver = dados[p]
+    lp = p + (4 + 8 + 8 + 4 + 8 if ver == 1 else 4 + 4 + 4 + 4 + 4)
+    if lp + 2 > len(dados):
+        return None
+    v = struct.unpack(">H", dados[lp:lp + 2])[0]
+    return "".join(chr(((v >> s) & 0x1F) + 0x60) for s in (10, 5, 0))
+
+
+def ler_trak(url, off, size):
+    """Tipo (vide/soun) e idioma de um trak, lendo só o começo dele."""
+    fim = min(off + size - 1, off + 32767)
+    dados = baixar(url, off, fim)
+    tipo = lang = None
+    for o, s, t, h in atomos(dados, 8, len(dados)):
+        if t != b"mdia":
             continue
-        tipo = None
-        lang = None
-        for o2, s2, t2, h2 in atomos(moov_bytes, off + hdr, off + size):
-            if t2 != b"mdia":
-                continue
-            for o3, s3, t3, h3 in atomos(moov_bytes, o2 + h2, o2 + s2):
-                if t3 == b"hdlr":
-                    tipo = moov_bytes[o3 + h3 + 8:o3 + h3 + 12].decode("latin1", "ignore")
-                elif t3 == b"mdhd":
-                    p = o3 + h3
-                    ver = moov_bytes[p]
-                    lp = p + (4 + 8 + 8 + 4 + 8 if ver == 1 else 4 + 4 + 4 + 4 + 4)
-                    v = struct.unpack(">H", moov_bytes[lp:lp + 2])[0]
-                    lang = "".join(chr(((v >> s) & 0x1F) + 0x60) for s in (10, 5, 0))
-        streams.append({"tipo": tipo, "lang": lang})
-    return streams
+        for o2, s2, t2, h2 in atomos(dados, o + h, min(o + s, len(dados))):
+            if t2 == b"hdlr":
+                tipo = dados[o2 + h2 + 8:o2 + h2 + 12].decode("latin1", "ignore")
+            elif t2 == b"mdhd":
+                lang = ler_mdhd(dados, o2, h2)
+    return tipo, lang
 
 
-def baixar(url, inicio, fim, tentativas=3):
-    """Baixa o intervalo [inicio, fim] (inclusive). Devolve bytes."""
-    for i in range(tentativas):
-        try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA,
-                "Range": f"bytes={inicio}-{fim}",
-                "Accept": "*/*",
-            })
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
-        except Exception:
-            if i == tentativas - 1:
-                raise
-            time.sleep(1.5 * (i + 1))
-    return b""
+def tamanho(url):
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            n = int(r.headers.get("Content-Length") or 0)
+            if n:
+                return n
+    except Exception:
+        pass
+    return 0
 
 
 def achar_moov(url):
-    """Devolve (offset, tamanho) do átomo moov lendo só o começo do arquivo."""
-    cab = baixar(url, 0, 65535)
+    """(offset, tamanho, header) do moov, pulando átomos grandes (mdat)."""
+    total = tamanho(url)
     off = 0
-    while off + 8 <= len(cab):
-        size = struct.unpack(">I", cab[off:off + 4])[0]
-        typ = cab[off + 4:off + 8]
-        hdr = 8
-        if size == 1:
-            size = struct.unpack(">Q", cab[off + 8:off + 16])[0]
-            hdr = 16
-        if size < hdr:
+    for _ in range(40):
+        if total and off >= total:
+            break
+        size, typ, hdr = ler_cabecalho(url, off)
+        if not size or typ is None:
             break
         if typ == b"moov":
-            return off, size
+            return off, size, hdr
         off += size
     return None
 
 
 def auditar(url):
     try:
-        achado = achar_moov(url)
-        if not achado:
+        moov = achar_moov(url)
+        if not moov:
             return {"status": "erro", "motivo": "moov não encontrado"}
-        off, size = achado
-        dados = baixar(url, off, off + size - 1)
-        if len(dados) < 16:
-            return {"status": "erro", "motivo": "moov vazio"}
-        streams = ler_moov(dados)
-        langs = [s["lang"] for s in streams if s["tipo"] == "soun"]
+        moff, msize, mhdr = moov
+        streams = []
+        off = moff + mhdr
+        fim_moov = moff + (msize or len(cab))
+        while off + 8 <= fim_moov:
+            size, typ, hdr = ler_cabecalho(url, off)
+            if not size or typ is None:
+                break
+            if typ == b"trak":
+                streams.append(ler_trak(url, off, size))
+            off += size
+
+        langs = [lang for tipo, lang in streams if tipo == "soun"]
         if not langs:
             return {"status": "sem_audio", "langs": []}
         if any(l in ("por", "pt", "ptb", "pob") for l in langs):
@@ -161,7 +193,7 @@ def url_do_html(caminho):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="play-1.cnvods.com", help="host do vídeo a auditar")
-    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limite", type=int, default=0, help="processa no máximo N títulos")
     ap.add_argument("--amostra", type=int, default=0, help="audita N títulos aleatórios")
     ap.add_argument("--saida", default=SAIDA)
@@ -183,7 +215,7 @@ def main():
         if not url or args.host.lower() not in url.lower():
             continue
         chave = f[:-5]
-        if not args.refazer and chave in cache and cache[chave].get("status") not in ("erro",):
+        if not args.refazer and chave in cache and cache[chave].get("status") != "erro":
             continue
         alvos.append((chave, url))
 
@@ -207,7 +239,7 @@ def main():
             with TRAVA:
                 cache[chave] = res
                 conta[res["status"]] = conta.get(res["status"], 0) + 1
-            if i % 50 == 0:
+            if i % 200 == 0:
                 with TRAVA:
                     json.dump(cache, open(args.saida, "w", encoding="utf-8"),
                               ensure_ascii=False, indent=0, sort_keys=True)
