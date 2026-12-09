@@ -98916,9 +98916,9 @@
     "titulo": "15487"
   },
   "15495": {
-    "fonte": "ia",
+    "fonte": "manual",
     "original": "15495",
-    "titulo": "15495"
+    "titulo": "The Hamiltons (2006)"
   },
   "1550": {
     "fonte": "ia",
@@ -114866,9 +114866,9 @@
     "titulo": "16214"
   },
   "162145": {
-    "fonte": "ia",
+    "fonte": "manual",
     "original": "162145",
-    "titulo": "162145"
+    "titulo": "The Liability (2012)"
   },
   "1621552": {
     "fonte": "ia",
@@ -200749,5 +200749,80 @@
     "fonte": "ia",
     "original": "262727s01e13",
     "titulo": "262727s01e13"
+  },
+  "447076": {
+    "fonte": "manual",
+    "original": "447076",
+    "titulo": "Perdidos (2017)"
+  },
+  "serie:34388": {
+    "fonte": "manual",
+    "original": "serie:34388",
+    "titulo": "Borgia (2011)"
+  },
+  "tt0091338": {
+    "fonte": "manual",
+    "original": "tt0091338",
+    "titulo": "Killer Party (1986)"
+  },
+  "tt0467628": {
+    "fonte": "manual",
+    "original": "tt0467628",
+    "titulo": "Hell (2005)"
+  },
+  "tt1043726": {
+    "fonte": "manual",
+    "original": "tt1043726",
+    "titulo": "A Lenda de Hércules (2014)"
+  },
+  "tt1650060": {
+    "fonte": "manual",
+    "original": "tt1650060",
+    "titulo": "SGT. Will Gardner (2019)"
+  },
+  "tt1793239": {
+    "fonte": "manual",
+    "original": "tt1793239",
+    "titulo": "O Assalto (2011)"
+  },
+  "tt3659284": {
+    "fonte": "manual",
+    "original": "tt3659284",
+    "titulo": "The Blackout Experiment (2021)"
+  },
+  "tt4633690": {
+    "fonte": "manual",
+    "original": "tt4633690",
+    "titulo": "Shot Caller (2017)"
+  },
+  "tt5034474": {
+    "fonte": "manual",
+    "original": "tt5034474",
+    "titulo": "The Assignment (2016)"
+  },
+  "tt5698320": {
+    "fonte": "manual",
+    "original": "tt5698320",
+    "titulo": "Euphoria (2018)"
+  },
+  "tt6446550": {
+    "fonte": "manual",
+    "original": "tt6446550",
+    "titulo": "The Parting Glass (2018)"
+  },
+  "tt7650198": {
+    "fonte": "manual",
+    "original": "tt7650198",
+    "titulo": "This Old Machine (2017)"
+  },
+  "tt8717446": {
+    "fonte": "manual",
+    "original": "tt8717446",
+    "titulo": "Blackbird (2019)"
+  },
+  "tt9345754": {
+    "fonte": "manual",
+    "original": "tt9345754",
+    "titulo": "O Ocupante (2020)"
   }
 }
