@@ -101,17 +101,23 @@
     function iniciarNeve() {
       if (reduzirMovimento) return;
       const container = $('snow-container');
-      const simbolos = ['❅', '❆', '❄', '✧'];
+      // Flocos brancos e enfeites de Natal caindo (laços, corações, pirulitos, doces, brilhos).
+      const flocos = ['❅', '❆', '❄', '✧'];
+      const enfeites = ['✨', '🎀', '💖', '💗', '🍭', '🍬'];
 
       setInterval(() => {
         if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
         const floco = document.createElement('div');
-        floco.className = 'snowflake';
-        floco.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        const ehEnfeite = Math.random() < 0.6;
+        floco.className = ehEnfeite ? 'snowflake enfeite' : 'snowflake';
+        floco.textContent = ehEnfeite
+          ? enfeites[Math.floor(Math.random() * enfeites.length)]
+          : flocos[Math.floor(Math.random() * flocos.length)];
         floco.style.left = Math.random() * 100 + 'vw';
-        floco.style.fontSize = Math.random() * 15 + 10 + 'px';
-        floco.style.opacity = Math.random() * 0.5 + 0.3;
-        floco.style.animationDuration = Math.random() * 5 + 3 + 's';
+        floco.style.fontSize = (ehEnfeite ? Math.random() * 12 + 14 : Math.random() * 15 + 10) + 'px';
+        floco.style.opacity = Math.random() * 0.5 + 0.45;
+        floco.style.animationDuration = Math.random() * 6 + 5 + 's';
+        floco.style.setProperty('--deriva', Math.random() * 60 - 30 + 'px');
         floco.addEventListener('animationend', () => floco.remove(), { once: true });
         container.appendChild(floco);
       }, CONFIG.NEVE_INTERVALO_MS);

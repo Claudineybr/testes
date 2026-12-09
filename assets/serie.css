@@ -37,7 +37,9 @@
 
     #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
     .snowflake { position: absolute; top: -10px; color: #fff; font-family: Arial, sans-serif; user-select: none; pointer-events: none; animation: fall linear forwards; text-shadow: 0 0 6px rgba(255, 255, 255, 0.85); }
+    .snowflake.enfeite { text-shadow: none; filter: drop-shadow(0 0 5px rgba(255, 190, 210, 0.7)); animation-name: cairEnfeite; }
     @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+    @keyframes cairEnfeite { to { transform: translateY(105vh) translateX(var(--deriva, 0px)) rotate(25deg); } }
 
     .luzes { position: absolute; left: 0; right: 0; bottom: -10px; height: 16px; display: flex; justify-content: space-around; pointer-events: none; }
     .luzes::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 255, 255, 0.12); }

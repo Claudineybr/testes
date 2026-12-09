@@ -34,7 +34,7 @@
     <!-- Marca a aba antes do primeiro paint (hash liberado na CSP): fora da home o HTML
        não pinta o hero nem o trilho de Natal, que o JS remove depois e faria a página pular. -->
   <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}try{var h=JSON.parse(localStorage.getItem('clauFlix_historico_v1')||'null');if(Array.isArray(h)&&h.some(function(x){return x&&x.k&&x.titulo}))document.documentElement.dataset.continuar='1'}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/app.css?v=35">
+  <link rel="stylesheet" href="/assets/app.css?v=36">
 </head>
 <body>
 
@@ -116,6 +116,6 @@
   </div>
 
   <script src="/player.js?v=30"></script>
-    <script src="/assets/home.js?v=36"></script>
+    <script src="/assets/home.js?v=37"></script>
 </body>
 </html>
