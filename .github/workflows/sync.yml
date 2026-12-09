@@ -44,6 +44,15 @@ jobs:
             echo "Removidos $(wc -l < cnvods_remover.txt) títulos não pt-BR."
           fi
 
+      - name: Remover títulos duplicados (cartão numérico + cartão TMDB)
+        run: |
+          # cnvods_duplicados.txt lista os cartões numéricos que repetem o mesmo
+          # filme de um cartão TMDB. Sem isso, a recópia do repo rede os traria de volta.
+          if [ -f cnvods_duplicados.txt ]; then
+            xargs -a cnvods_duplicados.txt -r rm -f
+            echo "Removidos $(wc -l < cnvods_duplicados.txt) títulos duplicados."
+          fi
+
       - name: Corrigir canonical, analytics e acessibilidade
         run: python3 .github/scripts/corrigir_htmls.py --aplicar
 

@@ -36,13 +36,14 @@ jobs:
             ! -name 'assets' ! -name 'icones' \
             ! -name 'gerar_home.py' \
             ! -name 'cnvods_remover.txt' \
+            ! -name 'cnvods_duplicados.txt' \
             -exec rm -rf {} +
 
           echo "Limpeza concluída! Verificando se os arquivos essenciais sobreviveram..."
           faltando=0
           for f in index.html serie.html 404.html player.js sw.js \
                    manifest.webmanifest favicon.ico robots.txt sitemap.xml \
-                   _headers _redirects assets icones gerar_home.py cnvods_remover.txt; do
+                   _headers _redirects assets icones gerar_home.py cnvods_remover.txt cnvods_duplicados.txt; do
             if [ ! -e "$f" ]; then
               echo "[ERRO] arquivo essencial ausente após a limpeza: $f"
               faltando=1
