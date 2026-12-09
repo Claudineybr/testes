@@ -35,6 +35,15 @@ jobs:
           # Limpa a pasta temporária
           rm -rf temp_rede
 
+      - name: Remover títulos sem áudio pt-BR (whisper)
+        run: |
+          # cnvods_remover.txt lista os títulos que a classificação por whisper
+          # marcou como não pt-BR. Sem isso, a recópia do repo rede os traria de volta.
+          if [ -f cnvods_remover.txt ]; then
+            xargs -a cnvods_remover.txt -r rm -f
+            echo "Removidos $(wc -l < cnvods_remover.txt) títulos não pt-BR."
+          fi
+
       - name: Corrigir canonical, analytics e acessibilidade
         run: python3 .github/scripts/corrigir_htmls.py --aplicar
 
