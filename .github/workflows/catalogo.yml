@@ -159,7 +159,11 @@ jobs:
                   tit = json.load(open("titulos.json", encoding="utf-8"))
               except (OSError, ValueError):
                   tit = {}
-              corrigido = lambda k: (tit.get(k) or {}).get("titulo")
+              def titulo_util(v):
+                  """Nome manual só serve se não for o próprio número do arquivo (entradas 'ia' antigas)."""
+                  v = (v or "").strip()
+                  return None if (not v or v.isdigit()) else v
+              corrigido = lambda k: titulo_util((tit.get(k) or {}).get("titulo"))
               try:
                   capas = json.load(open("capas.json", encoding="utf-8"))   # nomes do TMDB guardados pelo capas.yml
               except (OSError, ValueError):
