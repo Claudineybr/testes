@@ -360,7 +360,7 @@
         <div class="cp-topo">
           <button type="button" class="cp-voltar" aria-label="Voltar">${svg('voltar')}</button>
           <div class="cp-meta"><span class="cp-titulo"></span><span class="cp-sub"></span></div>
-          <div class="cp-marca"><img src="/icones/logo.svg" alt="" onerror="this.remove()"><span>Clau Flix</span></div>
+          <div class="cp-marca"><img src="/icones/logo.svg" alt=""><span>Clau Flix</span></div>
         </div>
         <div class="cp-baixo">
           <div class="cp-linha"><button type="button" class="cp-prox">${svg('proximo', 18)}<span>Próximo Episódio</span></button></div>
@@ -391,6 +391,10 @@
       <div class="cp-toast"></div>`;
 
     document.body.append(el.escolha, raiz);
+
+    // A logo do player não pode usar onerror inline (a CSP bloqueia): o listener faz o mesmo.
+    const marcaImg = raiz.querySelector('.cp-marca img');
+    if (marcaImg) marcaImg.addEventListener('error', () => marcaImg.remove(), { once: true });
 
     const q = (s) => raiz.querySelector(s);
     video = q('.cp-video'); iframe = q('.cp-iframe'); ov = q('.cp-ov');
@@ -606,6 +610,16 @@
       if (acao === 'interno') abrir(o);
       else if (acao === 'rave') { if (o.aoIniciar) o.aoIniciar(); window.location.href = destinoRave(o); }
     });
+
+    // Focus trap do diálogo de escolha: o Tab circula entre os botões enquanto ele está aberto.
+    el.escolha.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focaveis = [...el.escolha.querySelectorAll('button:not([disabled]), a[href]')];
+      if (!focaveis.length) return;
+      const primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    });
   }
 
   let pendente = null;
@@ -633,8 +647,20 @@
     if (!/\.html?$/i.test(decodeURIComponent(nome))) return o.link || o.videoUrl;
     return (o.raveBase || baseRave()) + nome;
   }
+  // Diálogo de escolha: o resto da página fica inerte enquanto ele está aberto (leitor de
+  // tela e Tab não alcançam o conteúdo atrás do fundo).
+  let elementosInertos = [];
+  function travarFundo() {
+    elementosInertos = [...document.body.children].filter((n) => n !== el.escolha && n !== raiz && n.tagName !== 'SCRIPT');
+    elementosInertos.forEach((n) => n.setAttribute('inert', ''));
+  }
+  function destravarFundo() {
+    elementosInertos.forEach((n) => n.removeAttribute('inert'));
+    elementosInertos = [];
+  }
   function fecharEscolha() {
     el.escolha.classList.remove('on');
+    destravarFundo();
     if (focoAnterior && focoAnterior.focus && !raiz.classList.contains('on')) focoAnterior.focus();
   }
 
@@ -650,6 +676,7 @@
     focoAnterior = document.activeElement;
     el.escolha.querySelector('#cpEscNome').textContent = o.titulo + (o.subtitulo ? ` · ${o.subtitulo}` : '');
     el.escolha.classList.add('on');
+    travarFundo();
     el.escolha.querySelector('[data-op="interno"]').focus();
   }
 

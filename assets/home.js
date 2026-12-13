@@ -35,11 +35,11 @@
     };
 
     const FUNDOS = [
-      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1280&q=70&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1280&q=70&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1280&q=70&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1280&q=70&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1280&q=70&auto=format&fm=webp&fit=crop'
+      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1200&q=55&auto=format&fm=webp&fit=crop'
     ];
 
     const LS = {
@@ -131,14 +131,15 @@
       setInterval(() => {
         if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
         const floco = document.createElement('div');
-        const ehEnfeite = Math.random() < 0.6;
+        const ehEnfeite = Math.random() < 0.22;
         floco.className = ehEnfeite ? 'snowflake enfeite' : 'snowflake';
         floco.textContent = ehEnfeite
           ? enfeites[Math.floor(Math.random() * enfeites.length)]
           : flocos[Math.floor(Math.random() * flocos.length)];
         floco.style.left = Math.random() * 100 + 'vw';
-        floco.style.fontSize = (ehEnfeite ? Math.random() * 12 + 14 : Math.random() * 15 + 10) + 'px';
-        floco.style.opacity = Math.random() * 0.5 + 0.45;
+        floco.style.fontSize = (ehEnfeite ? Math.random() * 8 + 10 : Math.random() * 15 + 10) + 'px';
+        // Enfeites ficam discretos: emoji grande em cima do texto do hero atrapalhava a leitura.
+        floco.style.opacity = ehEnfeite ? Math.random() * 0.16 + 0.14 : Math.random() * 0.5 + 0.45;
         floco.style.animationDuration = Math.random() * 6 + 5 + 's';
         floco.style.setProperty('--deriva', Math.random() * 60 - 30 + 'px');
         floco.addEventListener('animationend', () => floco.remove(), { once: true });
@@ -653,6 +654,10 @@
     }
 
     const urlDetalheFilme = (link) => `serie.html?filme=${encodeURIComponent(link)}`;
+    // Navegação do card e do hero: as páginas .html de título não são publicadas (dão 404
+    // no Pages), então o href aponta para a ficha interna. O link cru continua em data-link,
+    // que é a chave usada no histórico e no videos.json.
+    const urlDoItem = (item) => (item.isAgrupado ? item.link : urlDetalheFilme(item.link));
 
     function salvarSessao() {
       storage.gravar(sessionStorage, SS.VIEW, estado.view);
@@ -740,7 +745,7 @@
 
       return `
         <article class="card">
-          <a href="${esc(item.link)}" class="card-link${item.isAgrupado ? '' : ' filme-card'}"
+          <a href="${esc(urlDoItem(item))}" class="card-link${item.isAgrupado ? '' : ' filme-card'}"
              data-url="${esc(item.videoUrl || '')}" data-inicio="${Number(item._inicio) || 0}" data-titulo="${titulo}" data-link="${esc(item.link)}"
              aria-label="${item.isAgrupado ? 'Ver episódios de' : 'Assistir'} ${titulo}">
             <div class="card-media">
@@ -769,7 +774,7 @@
       }
       const p = lerProgressoPlayer()[k];
       if (!p || !(p.time > 10) || !item.videoUrl) return null;
-      return { href: item.link, filme: true, url: item.videoUrl, inicio: Math.round(p.time), rotulo: 'Retomar' };
+      return { href: urlDoItem(item), filme: true, url: item.videoUrl, inicio: Math.round(p.time), rotulo: 'Retomar' };
     }
 
     function renderizarHero() {
@@ -800,7 +805,7 @@
             <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}</p>
             ${generos.length ? `<div class="hero-generos">${generos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
             <div class="hero-acoes">
-              <a href="${esc(item.link)}" class="btn btn-primary${item.isAgrupado ? '' : ' filme-card'}"
+              <a href="${esc(urlDoItem(item))}" class="btn btn-primary${item.isAgrupado ? '' : ' filme-card'}"
                  data-url="${esc(item.videoUrl || '')}" data-titulo="${titulo}" data-link="${esc(item.link)}"
                  aria-label="${item.isAgrupado ? 'Ver episódios de' : 'Assistir'} ${titulo}">${item.isAgrupado ? '▶ Ver episódios' : '▶ Assistir agora'}</a>
               ${retomar ? (retomar.filme

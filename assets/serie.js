@@ -22,11 +22,11 @@
     };
 
     const FUNDOS = [
-      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1920&q=80&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1920&q=80&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1280&q=60&auto=format&fit=crop'
     ];
 
     const LS_FAVORITOS = 'clauFlix_favoritos_v1';
@@ -108,14 +108,15 @@
       setInterval(() => {
         if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
         const floco = document.createElement('div');
-        const ehEnfeite = Math.random() < 0.6;
+        const ehEnfeite = Math.random() < 0.22;
         floco.className = ehEnfeite ? 'snowflake enfeite' : 'snowflake';
         floco.textContent = ehEnfeite
           ? enfeites[Math.floor(Math.random() * enfeites.length)]
           : flocos[Math.floor(Math.random() * flocos.length)];
         floco.style.left = Math.random() * 100 + 'vw';
-        floco.style.fontSize = (ehEnfeite ? Math.random() * 12 + 14 : Math.random() * 15 + 10) + 'px';
-        floco.style.opacity = Math.random() * 0.5 + 0.45;
+        floco.style.fontSize = (ehEnfeite ? Math.random() * 8 + 10 : Math.random() * 15 + 10) + 'px';
+        // Enfeites ficam discretos: emoji grande em cima do texto atrapalhava a leitura.
+        floco.style.opacity = ehEnfeite ? Math.random() * 0.16 + 0.14 : Math.random() * 0.5 + 0.45;
         floco.style.animationDuration = Math.random() * 6 + 5 + 's';
         floco.style.setProperty('--deriva', Math.random() * 60 - 30 + 'px');
         floco.addEventListener('animationend', () => floco.remove(), { once: true });
@@ -302,6 +303,11 @@
 
     function lerProgresso() { try { const v = JSON.parse(localStorage.getItem('clauFlix_progresso_v1')); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
     const chaveProgresso = (ep) => (ehFilme ? ep.link : `${chaveSerie()}:t${ep._temp}e${ep._ep}`);
+    // Link navegável (Ctrl+clique, nova aba): a própria ficha aberta no episódio. Os arquivos
+    // .html de episódio não são publicados no Pages e respondem 404.
+    const linkDoEp = (ep) => (ehFilme
+      ? `?filme=${encodeURIComponent(serieAtual.link)}&ver=1`
+      : `?nome=${encodeURIComponent(serieAtual.nome)}&t=${ep._temp}&e=${ep._ep}&ver=1`);
     const progressoDe = (ep) => (ep ? lerProgresso()[chaveProgresso(ep)] || null : null);
     function fmtTempo(s) {
       s = Math.max(0, Math.floor(s || 0));
@@ -335,6 +341,23 @@
       const ingles = (t.match(/\b(the|and|of|with|his|her|their|from|into|after|when|while|who|this|that|was|has)\b/g) || []).length;
       const portugues = /[áâãàéêíóôõúç]/i.test(texto) || /\b(que|com|para|uma|dos|das|não|seu|sua|ele|ela|quando|depois|sobre|entre)\b/.test(t);
       return !portugues && ingles >= 2;
+    }
+
+    // Título e descrição acompanham o título aberto: a ficha nasce com a descrição genérica
+    // do serie.html e precisa de uma própria para quem compartilha o link.
+    function atualizarMeta() {
+      if (!serieAtual) return;
+      const nome = serieAtual.exibicao || serieAtual.nome || 'Título';
+      const tipo = ehFilme ? 'Filme' : 'Série';
+      const sinopse = detalhes && detalhes.sinopse ? String(detalhes.sinopse).replace(/\s+/g, ' ').trim() : '';
+      const desc = sinopse
+        ? (sinopse.length > 155 ? sinopse.slice(0, 152).trimEnd() + '...' : sinopse)
+        : `${tipo} ${nome} na Clau Flix: sinopse, nota, temporadas e episódios com player direto no navegador.`;
+      const set = (sel, valor) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', valor); };
+      set('meta[name="description"]', desc);
+      set('meta[property="og:description"]', desc);
+      set('meta[property="og:title"]', `${nome} - Clau Flix`);
+      document.title = `🎄 ${nome} - Clau Flix`;
     }
 
     function renderizarHero() {
@@ -384,8 +407,8 @@
             ${sinopse}
             ${barra}
             <div class="acoes">
-              <a href="${esc(alvo.link)}" class="btn btn-play" data-i="${alvoI}" aria-label="${rotuloBtn} ${esc(serieAtual.exibicao || nome)}${rotuloEp}">▶ ${rotuloBtn}${rotuloEp}</a>
-              ${proxI >= 0 ? `<a href="${esc(episodios[proxI].link)}" class="btn btn-vidro" data-i="${proxI}">Próximo · T${episodios[proxI]._temp} E${pad2(episodios[proxI]._ep)}</a>` : ''}
+              <a href="${esc(linkDoEp(alvo))}" class="btn btn-play" data-i="${alvoI}" aria-label="${rotuloBtn} ${esc(serieAtual.exibicao || nome)}${rotuloEp}">▶ ${rotuloBtn}${rotuloEp}</a>
+              ${proxI >= 0 ? `<a href="${esc(linkDoEp(episodios[proxI]))}" class="btn btn-vidro" data-i="${proxI}">Próximo · T${episodios[proxI]._temp} E${pad2(episodios[proxI]._ep)}</a>` : ''}
               ${d.trailer ? '<button type="button" class="btn btn-vidro" data-acao="ver-trailer">🎬 Trailer</button>' : ''}
               <button type="button" class="btn btn-vidro" id="btnFavSerie" aria-pressed="false"></button>
             </div>
@@ -393,6 +416,7 @@
         </div>`;
       atualizarBotaoFavorito();
       pintarGeneros();
+      atualizarMeta();
     }
 
     function pintarGeneros() {
@@ -498,7 +522,7 @@
         if (ep._temp !== temporadaAtiva) return;
         const limpo = esc(tituloLimpo(ep, nome));
         html += `
-          <a href="${esc(ep.link)}" class="ep-item${i === vistoI ? ' visto' : ''}" data-i="${i}" style="animation-delay:${Math.min(atraso++, 12) * 30}ms"
+          <a href="${esc(linkDoEp(ep))}" class="ep-item${i === vistoI ? ' visto' : ''}" data-i="${i}" style="animation-delay:${Math.min(atraso++, 12) * 30}ms"
              aria-label="Assistir episódio ${ep._ep}: ${limpo}">
             <div class="ep-info">
               <span class="ep-numero">E${pad2(ep._ep)}</span>
@@ -657,9 +681,25 @@
       }
     }
 
+    // ver=1 é de uso único: sai da URL para recarregar ou voltar não reabrirem o player.
+    function removerParametroVer() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('ver');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      } catch { /* sem history: abre o player mesmo assim */ }
+    }
+
     // Link ?t=&e= (do card "Continuar assistindo"): vai ao episódio e, com ver=1, já abre o player no segundo salvo.
     function abrirEpisodioDoLink() {
-      if (ehFilme || (!tempParam && !epParam)) return;
+      if (ehFilme) {
+        // Link do filme com ver=1 (ex.: Ctrl+clique no botão Assistir) já abre o player.
+        if (!verParam) return;
+        removerParametroVer();
+        tocarEpisodio(0, true, (progressoDe(episodios[0]) || {}).time || 0);
+        return;
+      }
+      if (!tempParam && !epParam) return;
       const i = episodios.findIndex((ep) => (!tempParam || ep._temp === tempParam) && (!epParam || ep._ep === epParam));
       if (i < 0) return;
       const ep = episodios[i];
@@ -668,11 +708,7 @@
       if (item) item.scrollIntoView({ block: 'center', behavior: reduzirMovimento ? 'auto' : 'smooth' });
       if (!verParam) return;
       // ver=1 é de uso único: sai da URL para recarregar ou voltar não reabrirem o player.
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.delete('ver');
-        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-      } catch { /* sem history: abre o player mesmo assim */ }
+      removerParametroVer();
       tocarEpisodio(i, true, (progressoDe(ep) || {}).time || 0);
     }
 
