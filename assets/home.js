@@ -1382,17 +1382,24 @@
     // Aquece o cache HTTP de cartoes.json quando o navegador fica ocioso: o download (~1 MB
     // comprimido, segundos num 4G fraco) já aconteceu quando a pessoa clica em Filmes/Séries.
     // Pulado em economia de dados e em 2G/3G, onde os bytes extras custariam caro.
-    function preaquecerLista() {
+        function preaquecerLista() {
       if (estado.completo) return;
       const conexao = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const lenta = /(^|-)2g$|^3g$/.test(String((conexao && conexao.effectiveType) || ''));
+      const lenta = /(^|- )2g$|^3g$/.test(String((conexao && conexao.effectiveType) || ''));
       if (conexao && (conexao.saveData || lenta)) return;
       const ocioso = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
-      ocioso(() => {
-        fetch(comVersao(CONFIG.CARTOES_URL), { priority: 'low' })
-          .then((r) => (r.ok ? r.arrayBuffer() : null))
-          .catch(() => {});
-      }, { timeout: 3000 });
+      // Só baixa o cartoes.json quando a pessoa começa a usar a página (rolar, tocar ou
+      // clicar), nunca ao abrir a home: quem só quer buscar usa o índice leve (busca.json).
+      const disparar = () => {
+        if (estado.completo || estado.busca || document.activeElement === searchInput) return;
+        ocioso(() => {
+          if (estado.completo || estado.busca || document.activeElement === searchInput) return;
+          fetch(comVersao(CONFIG.CARTOES_URL), { priority: 'low' })
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .catch(() => {});
+        }, { timeout: 3000 });
+      };
+      ['pointerdown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, disparar, { once: true, passive: true }));
     }
 
     // Busca sozinha na home: não precisa do cartoes.json, só do índice leve de títulos.
