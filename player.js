@@ -351,7 +351,7 @@
     raiz.setAttribute('aria-label', 'Player de vídeo');
     raiz.tabIndex = -1;
     raiz.innerHTML = `
-      <video class="cp-video" playsinline preload="auto"></video>
+      <video class="cp-video" playsinline preload="metadata"></video>
       <iframe class="cp-iframe" allowfullscreen allow="autoplay; encrypted-media" style="display:none" title="Player"></iframe>
       <div class="cp-centro"><div class="cp-spin"></div></div>
       <div class="cp-hud" aria-live="polite"></div>
@@ -721,6 +721,18 @@
     el.tempo.parentElement.style.display = ''; raiz.querySelector('.cp-bar').style.display = '';
     // vídeos http:// são bloqueados em páginas https: passam pelo Worker
     const tocar = url.startsWith('http://') && o.workerUrl && location.protocol === 'https:' ? `${o.workerUrl}?url=${encodeURIComponent(url)}` : url;
+    // Economia de dados (navegador em modo poupar dados ou rede 2G/3G): nada do vídeo é
+    // baixado até a pessoa tocar em reproduzir. Nos demais casos baixa só os metadados e toca.
+    const conexao = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const economizar = !!(conexao && (conexao.saveData || /(^|-)2g$|^3g$/.test(String(conexao.effectiveType || ''))));
+    video.preload = economizar ? 'none' : 'metadata';
+    if (economizar) {
+      video.src = tocar;
+      el.pp.innerHTML = svg('play');
+      el.spin.style.display = 'none';
+      toast('Economia de dados: toque em ▶ para carregar o vídeo');
+      return;
+    }
     el.spin.style.display = 'block';
     video.src = tocar;
     video.play().catch(() => { el.pp.innerHTML = svg('play'); el.spin.style.display = 'none'; });

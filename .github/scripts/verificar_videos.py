@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Confere os links de vídeo do catálogo (catalogo/videos.json).
+
+Testa cada URL com um GET parcial (Range: bytes=0-1023) e grava um relatório JSON com
+os links que falharam. Sai com código 1 quando algum vídeo está quebrado.
+
+Uso: python3 .github/scripts/verificar_videos.py [--limite N] [--workers N] [--json arquivo]
+"""
+import argparse
+import concurrent.futures
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+VIDEOS = "catalogo/videos.json"
+UA = "Mozilla/5.0 (compatible; ClauFlixVideoCheck/1.0)"
+TIMEOUT = 15
+
+
+def verificar(url):
+    """Devolve (ok, motivo). Tenta duas vezes em falha de rede."""
+    motivo = "falhou"
+    for tentativa in range(2):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": UA,
+            "Range": "bytes=0-1023",
+            "Referer": "https://testes-f1t.pages.dev/",
+        }, method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                tipo = (r.headers.get("Content-Type") or "").lower()
+                if r.status in (200, 206) and "text/html" not in tipo:
+                    return True, ""
+                return False, f"{r.status} {tipo or 'sem tipo'}"
+        except urllib.error.HTTPError as erro:
+            motivo = f"HTTP {erro.code}"
+            if erro.code in (403, 429) and tentativa == 0:
+                time.sleep(2)
+                continue
+            return False, motivo
+        except Exception as erro:  # timeout, DNS, conexão recusada...
+            motivo = type(erro).__name__
+            if tentativa == 0:
+                time.sleep(2)
+    return False, motivo
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limite", type=int, default=0, help="0 = todos")
+    ap.add_argument("--workers", type=int, default=24)
+    ap.add_argument("--json", default="videos_quebrados.json")
+    ap.add_argument("--md", default="videos_quebrados.md")
+    args = ap.parse_args()
+
+    with open(VIDEOS, encoding="utf-8") as f:
+        dados = json.load(f)
+    itens = list(dados.items())
+    if args.limite > 0:
+        itens = itens[:args.limite]
+
+    # Uma URL pode servir vários títulos: testa cada URL uma vez só.
+    por_url = {}
+    for link, url in itens:
+        por_url.setdefault(url, []).append(link)
+
+    resultados = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futuros = {pool.submit(verificar, url): url for url in por_url}
+        for n, fut in enumerate(concurrent.futures.as_completed(futuros), 1):
+            url = futuros[fut]
+            ok, motivo = fut.result()
+            if not ok:
+                resultados[url] = motivo
+            if n % 500 == 0:
+                print(f"{n}/{len(por_url)} conferidos, {len(resultados)} URLs com problema", flush=True)
+
+    quebrados = {}
+    for url, motivo in resultados.items():
+        for link in por_url[url]:
+            quebrados[link] = {"url": url, "motivo": motivo}
+
+    relatorio = {
+        "quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "total": len(itens),
+        "urls": len(por_url),
+        "quebrados": len(quebrados),
+        "itens": quebrados,
+    }
+    with open(args.json, "w", encoding="utf-8") as f:
+        json.dump(relatorio, f, ensure_ascii=False, indent=1)
+
+    linhas = [
+        f"## Vídeos quebrados: {len(quebrados)} de {len(itens)}",
+        "",
+        f"Conferido em {relatorio['quando']} ({len(por_url)} URLs distintas, GET parcial de 1 KB).",
+        "",
+    ]
+    if quebrados:
+        linhas += ["| Título (link) | Motivo | URL |", "|---|---|---|"]
+        for link, info in list(quebrados.items())[:200]:
+            linhas.append(f"| `{link}` | {info['motivo']} | {info['url']} |")
+        if len(quebrados) > 200:
+            linhas.append("")
+            linhas.append(f"… e mais {len(quebrados) - 200} títulos (veja o arquivo JSON do run).")
+    else:
+        linhas.append("Todos os links responderam corretamente. ✅")
+    md = "\n".join(linhas) + "\n"
+    with open(args.md, "w", encoding="utf-8") as f:
+        f.write(md)
+
+    resumo = f"Vídeos quebrados: {len(quebrados)} de {len(itens)}."
+    print(resumo)
+    if quebrados:
+        for link, info in list(quebrados.items())[:20]:
+            print(f"::warning title=Vídeo quebrado::{link} — {info['motivo']}")
+    passo = os.environ.get("GITHUB_STEP_SUMMARY")
+    if passo:
+        with open(passo, "a", encoding="utf-8") as f:
+            f.write(md)
+    return 1 if quebrados else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

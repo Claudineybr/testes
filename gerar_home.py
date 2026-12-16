@@ -30,6 +30,7 @@ PASTA = "catalogo"
 SAIDA = os.path.join(PASTA, "home.json")
 SAIDA_CARTOES = os.path.join(PASTA, "cartoes.json")
 SAIDA_VIDEOS = os.path.join(PASTA, "videos.json")
+SAIDA_BUSCA = os.path.join(PASTA, "busca.json")
 SAIDA_VERSAO = os.path.join(PASTA, "versao.json")
 NOTAS = os.path.join(PASTA, "notas.json")
 CLASSIFICACAO = "classificacao_1.json"
@@ -335,6 +336,12 @@ def main():
     with open(SAIDA_CARTOES, "w", encoding="utf-8") as f:
         json.dump(cartoes, f, ensure_ascii=False, separators=(",", ":"))
 
+    # Índice leve de busca: só título, link, ano e tipo (série/filme). Sem capa, gênero
+    # nem nota: ~270 KB comprimido contra ~780 KB do cartoes.json, para a busca no celular.
+    busca = [[c["t"], c["l"], c["a"], c["s"]] for c in cartoes]
+    with open(SAIDA_BUSCA, "w", encoding="utf-8") as f:
+        json.dump(busca, f, ensure_ascii=False, separators=(",", ":"))
+
     # Vídeo do filme só é preciso na hora de tocar: arquivo separado para não pesar ao navegar.
     videos = {}
     for filme in filmes:
@@ -357,7 +364,7 @@ def main():
     # dos arquivos de catalogo/, então quando um filme novo entra o hash muda e o
     # navegador descarta o cache antigo sozinho (sem esperar o max-age expirar).
     h = hashlib.sha1()
-    for caminho in [SAIDA, SAIDA_CARTOES, SAIDA_VIDEOS] + [SAIDA_EPS.format(i) for i in range(SHARDS)]:
+    for caminho in [SAIDA, SAIDA_CARTOES, SAIDA_BUSCA, SAIDA_VIDEOS] + [SAIDA_EPS.format(i) for i in range(SHARDS)]:
         with open(caminho, "rb") as f:
             h.update(f.read())
     versao = h.hexdigest()[:12]
@@ -370,6 +377,7 @@ def main():
           f"({len(filmes)} filmes, {len(series)} séries), {len(destaques)} destaques, "
           f"{len(natal)} no especial de Natal, {len(generos)} gêneros, {len(decadas)} décadas")
     print(f"{SAIDA_CARTOES}: {kb(SAIDA_CARTOES):.1f} KB — {len(cartoes)} cartões")
+    print(f"{SAIDA_BUSCA}: {kb(SAIDA_BUSCA):.1f} KB — {len(busca)} títulos para busca")
     print(f"{SAIDA_VIDEOS}: {kb(SAIDA_VIDEOS):.1f} KB — {len(videos)} filmes com vídeo")
     print(f"{SAIDA_EPS.format(0)} … {SHARDS} pedaços: {bytes_eps / 1024:.0f} KB no total "
           f"({len(series)} séries, {len(filmes)} filmes; o maior pedaço: "

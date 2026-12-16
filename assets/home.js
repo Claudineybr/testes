@@ -27,6 +27,7 @@
       VERSAO_URL: 'catalogo/versao.json',
       VERSAO_TIMEOUT_MS: 3000,
       HOME_URL: 'catalogo/home.json',
+      BUSCA_URL: 'catalogo/busca.json',
       HOME_TIMEOUT_MS: 8000,
       CARTOES_URL: 'catalogo/cartoes.json',
       VIDEOS_URL: 'catalogo/videos.json',
@@ -187,6 +188,7 @@
       decadas: [],
       totalTitulos: 0,
       videos: null,
+      indiceBusca: null,
     };
 
     let favoritos = storage.lerArray(localStorage, LS.FAVORITOS);
@@ -421,6 +423,41 @@
       estado.porChave.clear();
       estado.todos.forEach((c) => estado.porChave.set(chave(c), c));
       estado.completo = true;
+    }
+
+    // Índice leve de busca (catalogo/busca.json): título, link, ano e tipo, sem capa nem
+    // gênero. Deixa a busca rápida no celular sem baixar o cartoes.json (~780 KB comprimido).
+    let promessaIndiceBusca = null;
+    function carregarIndiceBusca() {
+      if (estado.indiceBusca) return Promise.resolve(estado.indiceBusca);
+      if (!promessaIndiceBusca) {
+        promessaIndiceBusca = buscarJson(CONFIG.BUSCA_URL, CONFIG.FETCH_TIMEOUT_MS)
+          .then((dados) => {
+            if (!Array.isArray(dados)) throw new Error('busca.json inválido');
+            estado.indiceBusca = dados.map((c) => {
+              const agrupado = !!c[3];
+              const titulo = String(c[0] || '').trim();
+              return {
+                titulo,
+                serie: agrupado ? titulo : '',
+                link: c[1] || '',
+                thumbnailUrl: '',
+                videoUrl: '',
+                isAgrupado: agrupado,
+                _ehSerie: agrupado,
+                _leve: true,
+                _generos: [],
+                _ano: Number(c[2]) || 0,
+                _nota: 0,
+                _busca: normalizar(titulo),
+                _eps: [],
+              };
+            }).filter((c) => c.titulo && c.link);
+            return estado.indiceBusca;
+          })
+          .finally(() => { promessaIndiceBusca = null; });
+      }
+      return promessaIndiceBusca;
     }
 
     // URLs dos vídeos ficam fora do índice (1,6 MB): só carregam quando algo vai tocar.
@@ -754,6 +791,7 @@
 
     function legendaCard(item) {
       const generos = (item._generos || []).slice(0, CONFIG.MAX_GENEROS_CARD).join(' · ');
+      if (!generos && item._leve) return item.isAgrupado ? 'Série' : 'Filme';
       return generos || (item.isAgrupado ? 'Ver Episódios' : 'Assistir');
     }
 
@@ -970,7 +1008,8 @@
     }
 
     function renderizarChips() {
-      if (!estado.generos.size) { filtroGeneros.hidden = true; filtroGeneros.innerHTML = ''; return; }
+      // Na busca leve (sem cartoes.json) não há gêneros: esconde os chips.
+      if ((estado.busca && !estado.completo) || !estado.generos.size) { filtroGeneros.hidden = true; filtroGeneros.innerHTML = ''; return; }
 
       const rolagem = filtroGeneros.scrollLeft;
       const focado = filtroGeneros.contains(document.activeElement) ? document.activeElement.dataset.genero : null;
@@ -1016,6 +1055,15 @@
 
     function recalcular({ resetPagina = false } = {}) {
       if (!estado.completo) {
+        // Busca no modo leve: usa o índice de títulos (busca.json) sem baixar o cartoes.json.
+        if (estado.busca && estado.indiceBusca) {
+          renderizarOrdem([], estado.decadas);
+          renderizarChips();
+          estado.itens = aplicarOrdemEDecada(casarBusca(estado.indiceBusca, normalizar(estado.busca)));
+          if (resetPagina) estado.pagina = 1;
+          renderizar();
+          return;
+        }
         // Home leve: chips, décadas e destaques já vêm prontos do home.json.
         renderizarOrdem([], estado.decadas);
         renderizarChips();
@@ -1077,7 +1125,15 @@
       const texto = searchInput.value.trim();
       if (!normalizar(texto)) { mudarView(estado.view); return; }
       estado.busca = texto;
-      if (!(await garantirLista())) return;
+      if (!estado.completo) {
+        // Busca leve: baixa só o índice de títulos; o cartoes.json fica para as abas.
+        try {
+          await carregarIndiceBusca();
+        } catch (erro) {
+          console.warn('[Clau Flix] busca.json indisponível; usando o cartões completo.', erro);
+          if (!(await garantirLista())) return;
+        }
+      }
       recalcular({ resetPagina: true });
     }
     const buscar = debounce(executarBusca, CONFIG.DEBOUNCE_MS);
@@ -1339,6 +1395,9 @@
       }, { timeout: 3000 });
     }
 
+    // Busca sozinha na home: não precisa do cartoes.json, só do índice leve de títulos.
+    const EstadoSoBusca = () => !!estado.busca && !estado.genero && !estado.ordem && !estado.decada && estado.view === 'home';
+
     // O que as abas, a busca, os filtros e Minha Lista precisam: um cartão por título, não o catálogo inteiro.
     let carregandoLista = null;
     function garantirLista() {
@@ -1435,8 +1494,17 @@
       }
 
       restaurarSessao();
-      if (precisaLista() && !(await garantirLista())) return;
-      if (!estado.completo) preaquecerLista();
+      // Sessão só com busca na home: basta o índice leve (busca.json).
+      const soBusca = EstadoSoBusca();
+      if (soBusca && !estado.completo) {
+        try {
+          await carregarIndiceBusca();
+        } catch (erro) {
+          console.warn('[Clau Flix] busca.json indisponível; usando o cartões completo.', erro);
+          if (!(await garantirLista())) return;
+        }
+      } else if (precisaLista() && !(await garantirLista())) return;
+      if (!estado.completo && !estado.busca) preaquecerLista();
       recalcular();
     }
 
