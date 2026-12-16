@@ -16,6 +16,8 @@
       // Índice leve: 16 pedaços em catalogo/ (gerados por gerar_home.py), um por faixa de títulos.
       EPS_URL: 'catalogo/eps-',
       EPS_SHARDS: 16,
+      VERSAO_URL: 'catalogo/versao.json',
+      VERSAO_TIMEOUT_MS: 3000,
       CARTOES_URL: 'catalogo/cartoes.json',
       CARTOES_TIMEOUT_MS: 25000,
       DETALHES_GRACA_MS: 1500,
@@ -216,11 +218,31 @@
         </div>`;
     }
 
+    // Versão do catálogo (catalogo/versao.json): vai como ?v= nas URLs de catalogo/,
+    // então um filme novo entra na hora, sem depender do cache antigo do navegador.
+    let CATALOGO_V = '';
+    const comVersao = (url) => {
+      if (!CATALOGO_V || !/^catalogo\/(?!notas\.json|versao\.json)/.test(url)) return url;
+      return url + (url.includes('?') ? '&' : '?') + 'v=' + CATALOGO_V;
+    };
+    async function carregarVersao() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CONFIG.VERSAO_TIMEOUT_MS);
+      try {
+        const resposta = await fetch(CONFIG.VERSAO_URL, { signal: controller.signal, cache: 'no-store' });
+        if (!resposta.ok) return;
+        const dados = await resposta.json();
+        CATALOGO_V = String((dados && dados.v) || '');
+      } catch { /* segue sem versão: os arquivos revalidam pelo ETag */ } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function buscarJson(url, limiteMs) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), limiteMs);
       try {
-        const resposta = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+        const resposta = await fetch(comVersao(url), { signal: controller.signal, cache: 'no-cache' });
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
         return await resposta.json();
       } finally {
@@ -595,6 +617,7 @@
     async function carregarEpisodios() {
       mostrarSkeleton();
       try {
+        await carregarVersao();
         const chave = ehFilme ? chaveDeFilme(modoFilme) : chaveDeSerie(nomeSerieParam);
         const dados = await carregarShard(chave, CONFIG.FETCH_TIMEOUT_MS);
         let item;

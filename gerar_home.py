@@ -30,6 +30,7 @@ PASTA = "catalogo"
 SAIDA = os.path.join(PASTA, "home.json")
 SAIDA_CARTOES = os.path.join(PASTA, "cartoes.json")
 SAIDA_VIDEOS = os.path.join(PASTA, "videos.json")
+SAIDA_VERSAO = os.path.join(PASTA, "versao.json")
 NOTAS = os.path.join(PASTA, "notas.json")
 CLASSIFICACAO = "classificacao_1.json"
 
@@ -352,7 +353,19 @@ def main():
             json.dump(balde, f, ensure_ascii=False, separators=(",", ":"))
         bytes_eps += os.path.getsize(caminho)
 
+    # Versão do catálogo: um hash do conteúdo gerado. O site põe ?v=<hash> nas URLs
+    # dos arquivos de catalogo/, então quando um filme novo entra o hash muda e o
+    # navegador descarta o cache antigo sozinho (sem esperar o max-age expirar).
+    h = hashlib.sha1()
+    for caminho in [SAIDA, SAIDA_CARTOES, SAIDA_VIDEOS] + [SAIDA_EPS.format(i) for i in range(SHARDS)]:
+        with open(caminho, "rb") as f:
+            h.update(f.read())
+    versao = h.hexdigest()[:12]
+    with open(SAIDA_VERSAO, "w", encoding="utf-8") as f:
+        json.dump({"v": versao}, f, separators=(",", ":"))
+
     kb = lambda p: os.path.getsize(p) / 1024
+    print(f"{SAIDA_VERSAO}: v={versao}")
     print(f"{SAIDA}: {kb(SAIDA):.1f} KB — {len(titulos)} títulos "
           f"({len(filmes)} filmes, {len(series)} séries), {len(destaques)} destaques, "
           f"{len(natal)} no especial de Natal, {len(generos)} gêneros, {len(decadas)} décadas")

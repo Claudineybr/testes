@@ -24,6 +24,8 @@
       CLASSIFICACAO_GRACA_MS: 1500,
       NOTAS_URL: 'catalogo/notas.json',
       NOTAS_TIMEOUT_MS: 15000,
+      VERSAO_URL: 'catalogo/versao.json',
+      VERSAO_TIMEOUT_MS: 3000,
       HOME_URL: 'catalogo/home.json',
       HOME_TIMEOUT_MS: 8000,
       CARTOES_URL: 'catalogo/cartoes.json',
@@ -460,11 +462,32 @@
       storage.gravar(localStorage, LS.TIMESTAMP, String(agora));
     }
 
+    // Versão do catálogo (catalogo/versao.json): muda a cada mudança nos dados. Vai como
+    // ?v= nas URLs de catalogo/, então o navegador e o service worker nunca reaproveitam
+    // uma lista antiga quando entra um filme novo.
+    let CATALOGO_V = '';
+    const comVersao = (url) => {
+      if (!CATALOGO_V || !/^catalogo\/(?!notas\.json|versao\.json)/.test(url)) return url;
+      return url + (url.includes('?') ? '&' : '?') + 'v=' + CATALOGO_V;
+    };
+    async function carregarVersao() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CONFIG.VERSAO_TIMEOUT_MS);
+      try {
+        const resposta = await fetch(CONFIG.VERSAO_URL, { signal: controller.signal, cache: 'no-store' });
+        if (!resposta.ok) return;
+        const dados = await resposta.json();
+        CATALOGO_V = String((dados && dados.v) || '');
+      } catch { /* segue sem versão: os arquivos revalidam pelo ETag */ } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function buscarJson(url, limiteMs) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), limiteMs);
       try {
-        const resposta = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
+        const resposta = await fetch(comVersao(url), { signal: controller.signal, cache: 'no-cache' });
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
         return await resposta.json();
       } finally {
@@ -1310,7 +1333,7 @@
       if (conexao && (conexao.saveData || lenta)) return;
       const ocioso = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
       ocioso(() => {
-        fetch(CONFIG.CARTOES_URL, { priority: 'low' })
+        fetch(comVersao(CONFIG.CARTOES_URL), { priority: 'low' })
           .then((r) => (r.ok ? r.arrayBuffer() : null))
           .catch(() => {});
       }, { timeout: 3000 });
@@ -1399,6 +1422,7 @@
     async function iniciar() {
       mostrarSkeleton();
       if (rotaDesconhecida()) { paginaNaoEncontrada(); return; }
+      await carregarVersao();
       const home = await carregarHome();
       if (!home) { await iniciarCatalogoCompleto(); return; }
 

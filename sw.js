@@ -4,7 +4,7 @@
    Demais arquivos do mesmo domínio: cache primeiro com revalidação em segundo plano.
    Respostas redirecionadas (308 do Pages em /index.html) são recriadas, senão a navegação falha. Mude VERSAO ao alterar os arquivos. */
 
-const VERSAO = 'clauflix-v41';
+const VERSAO = 'clauflix-v42';
 
 const CACHE_ESTATICOS = `${VERSAO}-estaticos`;
 const CACHE_DADOS = `${VERSAO}-dados`;
@@ -90,7 +90,9 @@ async function redePrimeiroPagina(req) {
 
 async function cachePrimeiro(event, req) {
   const alvo = canonica(req.url);
-  const chave = new URL(alvo).pathname;
+  const u = new URL(alvo);
+  // A query faz parte da chave: /assets/home.js?v=41 não pode ser servido no lugar de v=42.
+  const chave = u.pathname + u.search;
   const cache = await caches.open(CACHE_ESTATICOS);
   const salvo = await cache.match(chave);
 

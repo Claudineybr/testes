@@ -44,6 +44,12 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# Número da versão do catálogo (hash do conteúdo): sempre fresco, é ele que troca as
+# URLs com ?v= quando entra um filme novo.
+/catalogo/versao.json
+  ! Cache-Control
+  Cache-Control: no-cache
+
 /classificacao.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
