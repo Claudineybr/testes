@@ -464,7 +464,7 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), limiteMs);
       try {
-        const resposta = await fetch(url, { signal: controller.signal });
+        const resposta = await fetch(url, { signal: controller.signal, cache: 'no-cache' });
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status} em ${url}`);
         return await resposta.json();
       } finally {
