@@ -1,24 +1,8 @@
-103 | O Túnel do Tempo -> TMDB 103 | O Túnel do Tempo (1966) | 1 temp. no TMDB, 1 no txt
-131142 | Love Story -> TMDB 131142 | História de Amor: John F. Kennedy Jr. e Carolyn Bessette (2026) | 1 temp. no TMDB, 1 no txt
-16169 | Esmeralda -> TMDB 16169 | Esmeralda (1996) | 1 temp. no TMDB, 1 no txt
-212907 | La Promesa -> TMDB 212907 | A Promessa (2023) | 5 temp. no TMDB, 1 no txt
-221079 | The Last Frontier -> TMDB 221079 | A Última Fronteira (2025) | 1 temp. no TMDB, 1 no txt
-2274 | Filmes Caseiros -> TMDB 2274 | Filmes Caseiros (1999) | 4 temp. no TMDB, 4 no txt
-243316 | The Four Seasons -> TMDB 243316 | As Quatro Estações do Ano (2025) | 2 temp. no TMDB, 2 no txt
-250203 | Brothers -> TMDB 250203 | Brothers (2026) | 1 temp. no TMDB, 1 no txt
-255055 | Doc -> TMDB 255055 | Doc (2025) | 3 temp. no TMDB, 3 no txt
-258742 | All's Fair -> TMDB 258742 | Tudo é Justo (2025) | 2 temp. no TMDB, 2 no txt
-259731 | His & Hers -> TMDB 259731 | Dele & Dela (2026) | 1 temp. no TMDB, 1 no txt
-2675 | A Pequena Sereia -> TMDB 2675 | A Pequena Sereia (1992) | 3 temp. no TMDB, 3 no txt
-284605 | The Survivors -> TMDB 284605 | Sobreviventes (2025) | 1 temp. no TMDB, 1 no txt
-285711 | Vitória -> TMDB 285711 | Vitória (2025) | 3 temp. no TMDB, 1 no txt
-287450 | Secret Service -> TMDB 287450 | Segurança Nacional (2026) | 1 temp. no TMDB, 1 no txt
-294607 | Trinity -> TMDB 294607 | Trinity (2026) | 1 temp. no TMDB, 1 no txt
-313298 | The Dinosaurs! -> TMDB 313298 | Os Dinossauros (2026) | 1 temp. no TMDB, 1 no txt
-31867 | O Besouro Verde -> TMDB 31867 | O Besouro Verde (1966) | 1 temp. no TMDB, 1 no txt
-338215 | Bunt -> TMDB 338215 | Rebelião (2026) | 1 temp. no TMDB, 1 no txt
-4346 | A Hora do Pesadelo: O Terror de Freddy Krueger -> TMDB 4346 | A Hora do Pesadelo: O Terror de Freddy Krueger (1988) | 2 temp. no TMDB, 1 no txt
-4455 | Agente 86 -> TMDB 4455 | Agente 86 (1965) | 5 temp. no TMDB, 1 no txt
-4564 | Over There -> TMDB 4564 | Over There (2005) | 1 temp. no TMDB, 1 no txt
-9262 | Pingu -> TMDB 9262 | Pingu (1986) | 6 temp. no TMDB, 6 no txt
-94495 | Gêmeos -> TMDB 94495 | Identidade Roubada (2019) | 1 temp. no TMDB, 1 no txt
+10097 | Dick Vigarista & Muttley: Máquinas Voadoras -> TMDB 10097 | Dick Vigarista e Muttley (1969) | 1 temp. no TMDB, 1 no txt
+1068 | Os Novos Filmes de Scooby-Doo -> TMDB 1068 | Os Novos Filmes do Scooby-Doo (1972) | 2 temp. no TMDB, 2 no txt
+22172 | A Formiga Atômica -> TMDB 22172 | A Formiga Atômica (1965) | 1 temp. no TMDB, 1 no txt
+3382 | As Panteras -> TMDB 3382 | As Panteras (1976) | 5 temp. no TMDB, 5 no txt
+61511 | Padre Brown -> TMDB 61511 | Padre Brown (2013) | 13 temp. no TMDB, 6 no txt
+888 | Homem-Aranha -> TMDB 888 | Homem-Aranha: A Série Animada (1994) | 5 temp. no TMDB, 5 no txt
+926 | Scooby-Doo, Cadê Você? -> TMDB 926 | Scooby-Doo, Cadê Você? (1969) | 3 temp. no TMDB, 2 no txt
+99070 | The First Lady -> TMDB 99070 | A Primeira-dama (2022) | 1 temp. no TMDB, 1 no txt
