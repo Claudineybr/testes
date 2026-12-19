@@ -1,8 +1,47 @@
-10097 | Dick Vigarista & Muttley: Máquinas Voadoras -> TMDB 10097 | Dick Vigarista e Muttley (1969) | 1 temp. no TMDB, 1 no txt
-1068 | Os Novos Filmes de Scooby-Doo -> TMDB 1068 | Os Novos Filmes do Scooby-Doo (1972) | 2 temp. no TMDB, 2 no txt
-22172 | A Formiga Atômica -> TMDB 22172 | A Formiga Atômica (1965) | 1 temp. no TMDB, 1 no txt
-3382 | As Panteras -> TMDB 3382 | As Panteras (1976) | 5 temp. no TMDB, 5 no txt
-61511 | Padre Brown -> TMDB 61511 | Padre Brown (2013) | 13 temp. no TMDB, 6 no txt
-888 | Homem-Aranha -> TMDB 888 | Homem-Aranha: A Série Animada (1994) | 5 temp. no TMDB, 5 no txt
-926 | Scooby-Doo, Cadê Você? -> TMDB 926 | Scooby-Doo, Cadê Você? (1969) | 3 temp. no TMDB, 2 no txt
-99070 | The First Lady -> TMDB 99070 | A Primeira-dama (2022) | 1 temp. no TMDB, 1 no txt
+1069 | Os 13 Fantasmas de Scooby-Doo -> TMDB 1069 | Os 13 Fantasmas do Scooby-Doo (1985) | 1 temp. no TMDB, 1 no txt
+118642 | Mr. & Mrs. Smith -> TMDB 118642 | Sr. & Sra. Smith (2024) | 2 temp. no TMDB, 1 no txt
+119925 | Amazing Grace -> TMDB 119925 | Amazing Grace (2021) | 1 temp. no TMDB, 1 no txt
+123854 | Now and Then -> TMDB 123854 | Now and Then - O Segredo Que Nos Une (2022) | 1 temp. no TMDB, 1 no txt
+127162 | Maggie -> TMDB 127162 | Maggie: A Vidente (2022) | 1 temp. no TMDB, 1 no txt
+12782 | Marimar -> TMDB 12782 | Marimar (1994) | 1 temp. no TMDB, 1 no txt
+12926 | Teresa -> TMDB 12926 | Teresa (2010) | 1 temp. no TMDB, 1 no txt
+132178 | Polícias e Ladrões -> TMDB 132178 | Players (2022) | 1 temp. no TMDB, 1 no txt
+136741 | Amor e Liberdade -> TMDB 136741 | Rugido (2022) | 1 temp. no TMDB, 1 no txt
+14929 | Heartland -> TMDB 14929 | Heartland (2007) | 20 temp. no TMDB, 18 no txt
+1516 | Esquadrão Classe A -> TMDB 1516 | Esquadrão Classe A (1983) | 5 temp. no TMDB, 2 no txt
+1615 | Tico e Teco: Defensores da Lei -> TMDB 1615 | Tico e Teco: Defensores da Lei (1989) | 3 temp. no TMDB, 2 no txt
+1716 | Edição de Amanhã -> TMDB 1716 | Edição de Amanhã (1996) | 4 temp. no TMDB, 4 no txt
+1908 | Miami Vice -> TMDB 1908 | Miami Vice (1984) | 5 temp. no TMDB, 4 no txt
+194 | Nova York Contra o Crime -> TMDB 194 | Nova York Contra o Crime (1993) | 12 temp. no TMDB, 9 no txt
+2122 | O Rei do Pedaço -> TMDB 2122 | O Rei do Pedaço (1997) | 15 temp. no TMDB, 11 no txt
+21762 | Parenthood -> TMDB 21762 | Parenthood - Minha Família (2010) | 6 temp. no TMDB, 6 no txt
+222117 | Wolf -> TMDB 222117 | Wolf (2023) | 1 temp. no TMDB, 1 no txt
+2235 | A Turma do Pateta -> TMDB 2235 | A Turma do Pateta (1992) | 2 temp. no TMDB, 2 no txt
+2352 | The Nanny -> TMDB 2352 | The Nanny (1993) | 6 temp. no TMDB, 6 no txt
+2405 | Johnny Bravo -> TMDB 2405 | Johnny Bravo (1997) | 4 temp. no TMDB, 4 no txt
+2410 | Arnold -> TMDB 2410 | Arnold (1978) | 8 temp. no TMDB, 8 no txt
+2720 | Esquadrilha Parafuso -> TMDB 2720 | Esquadrilha Parafuso (1990) | 1 temp. no TMDB, 1 no txt
+2745 | Aladdin: A Série Animada -> TMDB 2745 | Aladdin: A Série Animada (1994) | 3 temp. no TMDB, 3 no txt
+2898 | Super Vicky -> TMDB 2898 | Super Vicky (1985) | 4 temp. no TMDB, 2 no txt
+3022 | Rugrats: Os Anjinhos -> TMDB 3022 | Rugrats: Os Anjinhos (1991) | 9 temp. no TMDB, 9 no txt
+3137 | Babylon 5 -> TMDB 3137 | Babylon 5 (1994) | 5 temp. no TMDB, 5 no txt
+325 | Galaxy Rangers: As Aventuras dos Cavaleiros da Galáxia -> TMDB 325 | Galaxy Rangers (1986) | 1 temp. no TMDB, 1 no txt
+341 | Brothers and Sisters -> TMDB 341 | Irmãos e Irmãs (2006) | 5 temp. no TMDB, 5 no txt
+3611 | A Vaca e o Frango -> TMDB 3611 | A Vaca e o Frango (1997) | 4 temp. no TMDB, 4 no txt
+39775 | Ilha da Fantasia -> TMDB 39775 | A Ilha da Fantasia (1978) | 7 temp. no TMDB, 1 no txt
+418 | O Pequeno Scooby-Doo -> TMDB 418 | O Pequeno Scooby-Doo (1988) | 4 temp. no TMDB, 4 no txt
+4229 | O Laboratório de Dexter -> TMDB 4229 | O Laboratório de Dexter (1996) | 4 temp. no TMDB, 4 no txt
+4303 | Superman: A Série Animada -> TMDB 4303 | Superman: A Série Animada (1996) | 3 temp. no TMDB, 3 no txt
+4327 | Mr. Bean -> TMDB 4327 | Mr. Bean (1990) | 1 temp. no TMDB, 1 no txt
+4330 | Millennium -> TMDB 4330 | Millennium (1996) | 3 temp. no TMDB, 3 no txt
+4334 | Freakazóide! -> TMDB 4334 | Freakazoid: Alto Forte e Maluco (1995) | 2 temp. no TMDB, 2 no txt
+44931 | SuperBook -> TMDB 44931 | Super Livro (2011) | 5 temp. no TMDB, 2 no txt
+4515 | Lois & Clark: As Novas Aventuras do Superman -> TMDB 4515 | Lois & Clark: As Novas Aventuras do Superman (1993) | 4 temp. no TMDB, 4 no txt
+4545 | Blossom -> TMDB 4545 | Blossom (1990) | 5 temp. no TMDB, 4 no txt
+478 | Capitão Planeta -> TMDB 478 | Capitão Planeta (1990) | 6 temp. no TMDB, 3 no txt
+50035 | Clarence -> TMDB 50035 | Clarêncio, O Otimista (2014) | 3 temp. no TMDB, 1 no txt
+590 | Swat Kats: O Esquadrão Radical -> TMDB 590 | Swat Kats: O Esquadrão Radical (1993) | 2 temp. no TMDB, 2 no txt
+60726 | Forever -> TMDB 60726 | Forever: Uma Vida Eterna (2014) | 1 temp. no TMDB, 1 no txt
+648 | O Incrível Hulk -> TMDB 648 | O Incrível Hulk (1977) | 5 temp. no TMDB, 5 no txt
+74916 | Corrida Maluca -> TMDB 74916 | A Corrida Maluca (2017) | 2 temp. no TMDB, 2 no txt
+96567 | Cobra -> TMDB 96567 | COBRA (2020) | 3 temp. no TMDB, 1 no txt
