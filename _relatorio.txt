@@ -1,47 +1,848 @@
-1069 | Os 13 Fantasmas de Scooby-Doo -> TMDB 1069 | Os 13 Fantasmas do Scooby-Doo (1985) | 1 temp. no TMDB, 1 no txt
-118642 | Mr. & Mrs. Smith -> TMDB 118642 | Sr. & Sra. Smith (2024) | 2 temp. no TMDB, 1 no txt
-119925 | Amazing Grace -> TMDB 119925 | Amazing Grace (2021) | 1 temp. no TMDB, 1 no txt
-123854 | Now and Then -> TMDB 123854 | Now and Then - O Segredo Que Nos Une (2022) | 1 temp. no TMDB, 1 no txt
-127162 | Maggie -> TMDB 127162 | Maggie: A Vidente (2022) | 1 temp. no TMDB, 1 no txt
-12782 | Marimar -> TMDB 12782 | Marimar (1994) | 1 temp. no TMDB, 1 no txt
-12926 | Teresa -> TMDB 12926 | Teresa (2010) | 1 temp. no TMDB, 1 no txt
-132178 | Polícias e Ladrões -> TMDB 132178 | Players (2022) | 1 temp. no TMDB, 1 no txt
-136741 | Amor e Liberdade -> TMDB 136741 | Rugido (2022) | 1 temp. no TMDB, 1 no txt
-14929 | Heartland -> TMDB 14929 | Heartland (2007) | 20 temp. no TMDB, 18 no txt
-1516 | Esquadrão Classe A -> TMDB 1516 | Esquadrão Classe A (1983) | 5 temp. no TMDB, 2 no txt
-1615 | Tico e Teco: Defensores da Lei -> TMDB 1615 | Tico e Teco: Defensores da Lei (1989) | 3 temp. no TMDB, 2 no txt
-1716 | Edição de Amanhã -> TMDB 1716 | Edição de Amanhã (1996) | 4 temp. no TMDB, 4 no txt
-1908 | Miami Vice -> TMDB 1908 | Miami Vice (1984) | 5 temp. no TMDB, 4 no txt
-194 | Nova York Contra o Crime -> TMDB 194 | Nova York Contra o Crime (1993) | 12 temp. no TMDB, 9 no txt
-2122 | O Rei do Pedaço -> TMDB 2122 | O Rei do Pedaço (1997) | 15 temp. no TMDB, 11 no txt
-21762 | Parenthood -> TMDB 21762 | Parenthood - Minha Família (2010) | 6 temp. no TMDB, 6 no txt
-222117 | Wolf -> TMDB 222117 | Wolf (2023) | 1 temp. no TMDB, 1 no txt
-2235 | A Turma do Pateta -> TMDB 2235 | A Turma do Pateta (1992) | 2 temp. no TMDB, 2 no txt
-2352 | The Nanny -> TMDB 2352 | The Nanny (1993) | 6 temp. no TMDB, 6 no txt
-2405 | Johnny Bravo -> TMDB 2405 | Johnny Bravo (1997) | 4 temp. no TMDB, 4 no txt
-2410 | Arnold -> TMDB 2410 | Arnold (1978) | 8 temp. no TMDB, 8 no txt
-2720 | Esquadrilha Parafuso -> TMDB 2720 | Esquadrilha Parafuso (1990) | 1 temp. no TMDB, 1 no txt
-2745 | Aladdin: A Série Animada -> TMDB 2745 | Aladdin: A Série Animada (1994) | 3 temp. no TMDB, 3 no txt
-2898 | Super Vicky -> TMDB 2898 | Super Vicky (1985) | 4 temp. no TMDB, 2 no txt
-3022 | Rugrats: Os Anjinhos -> TMDB 3022 | Rugrats: Os Anjinhos (1991) | 9 temp. no TMDB, 9 no txt
-3137 | Babylon 5 -> TMDB 3137 | Babylon 5 (1994) | 5 temp. no TMDB, 5 no txt
-325 | Galaxy Rangers: As Aventuras dos Cavaleiros da Galáxia -> TMDB 325 | Galaxy Rangers (1986) | 1 temp. no TMDB, 1 no txt
-341 | Brothers and Sisters -> TMDB 341 | Irmãos e Irmãs (2006) | 5 temp. no TMDB, 5 no txt
-3611 | A Vaca e o Frango -> TMDB 3611 | A Vaca e o Frango (1997) | 4 temp. no TMDB, 4 no txt
-39775 | Ilha da Fantasia -> TMDB 39775 | A Ilha da Fantasia (1978) | 7 temp. no TMDB, 1 no txt
-418 | O Pequeno Scooby-Doo -> TMDB 418 | O Pequeno Scooby-Doo (1988) | 4 temp. no TMDB, 4 no txt
-4229 | O Laboratório de Dexter -> TMDB 4229 | O Laboratório de Dexter (1996) | 4 temp. no TMDB, 4 no txt
-4303 | Superman: A Série Animada -> TMDB 4303 | Superman: A Série Animada (1996) | 3 temp. no TMDB, 3 no txt
-4327 | Mr. Bean -> TMDB 4327 | Mr. Bean (1990) | 1 temp. no TMDB, 1 no txt
-4330 | Millennium -> TMDB 4330 | Millennium (1996) | 3 temp. no TMDB, 3 no txt
-4334 | Freakazóide! -> TMDB 4334 | Freakazoid: Alto Forte e Maluco (1995) | 2 temp. no TMDB, 2 no txt
-44931 | SuperBook -> TMDB 44931 | Super Livro (2011) | 5 temp. no TMDB, 2 no txt
-4515 | Lois & Clark: As Novas Aventuras do Superman -> TMDB 4515 | Lois & Clark: As Novas Aventuras do Superman (1993) | 4 temp. no TMDB, 4 no txt
-4545 | Blossom -> TMDB 4545 | Blossom (1990) | 5 temp. no TMDB, 4 no txt
-478 | Capitão Planeta -> TMDB 478 | Capitão Planeta (1990) | 6 temp. no TMDB, 3 no txt
-50035 | Clarence -> TMDB 50035 | Clarêncio, O Otimista (2014) | 3 temp. no TMDB, 1 no txt
-590 | Swat Kats: O Esquadrão Radical -> TMDB 590 | Swat Kats: O Esquadrão Radical (1993) | 2 temp. no TMDB, 2 no txt
-60726 | Forever -> TMDB 60726 | Forever: Uma Vida Eterna (2014) | 1 temp. no TMDB, 1 no txt
-648 | O Incrível Hulk -> TMDB 648 | O Incrível Hulk (1977) | 5 temp. no TMDB, 5 no txt
-74916 | Corrida Maluca -> TMDB 74916 | A Corrida Maluca (2017) | 2 temp. no TMDB, 2 no txt
-96567 | Cobra -> TMDB 96567 | COBRA (2020) | 3 temp. no TMDB, 1 no txt
+100349 | Mulligan -> TMDB 100349 | Mulligan (2023) | 1 temp. no TMDB, 2 no txt
+10079 | Homem-Aranha: Ação Sem Limites -> TMDB 10079 | Homem-Aranha: Ação Sem Limites  (1999) | 1 temp. no TMDB, 1 no txt
+101149 | Malory Towers -> TMDB 101149 | Malory Towers: Escola Para Meninas (2020) | 7 temp. no TMDB, 1 no txt
+101359 | O Segredo do Rancho Skinwalker -> TMDB 101359 | O Segredo do Rancho Skinwalker (2020) | 8 temp. no TMDB, 6 no txt
+103516 | Star Trek: Strange New Worlds -> TMDB 103516 | Star Trek: Strange New Worlds (2022) | 5 temp. no TMDB, 4 no txt
+103540 | Percy Jackson e os Olimpianos -> TMDB 103540 | Percy Jackson e os Olimpianos (2023) | 3 temp. no TMDB, 3 no txt
+103786 | Cuphead: A Série -> TMDB 103786 | Cuphead: A Série (2022) | 3 temp. no TMDB, 3 no txt
+104699 | Shaman King -> TMDB 104699 | Shaman King (2021) | 1 temp. no TMDB, 1 no txt
+105169 | Sou de Virgem -> TMDB 105169 | Sou de Virgem (2023) | 1 temp. no TMDB, 1 no txt
+105306 | Disque Prazer -> TMDB 105306 | Disque Prazer (2022) | 1 temp. no TMDB, 1 no txt
+105689 | Casamento à Indiana -> TMDB 105689 | Casamento à Indiana (2020) | 3 temp. no TMDB, 3 no txt
+105849 | Caminantes: A Trilha do Medo -> TMDB 105849 | Caminantes: A Trilha do Medo (2020) | 1 temp. no TMDB, 1 no txt
+106388 | Iluminadas -> TMDB 106388 | Iluminadas (2022) | 1 temp. no TMDB, 1 no txt
+106431 | Paper Girls -> TMDB 106431 | Paper Girls (2022) | 1 temp. no TMDB, 1 no txt
+106454 | Depois da Festa -> TMDB 106454 | Depois da Festa (2022) | 2 temp. no TMDB, 2 no txt
+106674 | La Fortuna -> TMDB 106674 | La Fortuna (2021) | 1 temp. no TMDB, 1 no txt
+107365 | Bel-Air -> TMDB 107365 | Bel-Air (2022) | 4 temp. no TMDB, 4 no txt
+108268 | The Home Edit - A Arte de Organizar -> TMDB 108268 | The Home Edit: A Arte de Organizar (2020) | 2 temp. no TMDB, 2 no txt
+108291 | Snowdrop -> TMDB 108291 | Snowdrop (2021) | 1 temp. no TMDB, 1 no txt
+108296 | Resident Evil: A Série -> TMDB 108296 | Resident Evil: A Série (2022) | 1 temp. no TMDB, 1 no txt
+108978 | Reacher -> TMDB 108978 | Reacher (2022) | 4 temp. no TMDB, 4 no txt
+109377 | George & Tammy -> TMDB 109377 | George & Tammy (2022) | 1 temp. no TMDB, 1 no txt
+109804 | Fair Trade: Jogo Sujo -> TMDB 109804 | Fair Trade: Jogo Sujo (2021) | 2 temp. no TMDB, 1 no txt
+109939 | Nossa Bandeira É a Morte -> TMDB 109939 | Nossa Bandeira é a Morte (2022) | 2 temp. no TMDB, 1 no txt
+110126 | Agente Elvis -> TMDB 110126 | Agente Elvis (2023) | 1 temp. no TMDB, 1 no txt
+110382 | Pachinko -> TMDB 110382 | Pachinko (2022) | 2 temp. no TMDB, 2 no txt
+110492 | Peacemaker -> TMDB 110492 | Pacificador (2022) | 2 temp. no TMDB, 1 no txt
+110935 | A Bênção -> TMDB 110935 | A Bênção (2020) | 1 temp. no TMDB, 1 no txt
+111110 | One Piece -> TMDB 111110 | ONE PIECE: A Série (2023) | 3 temp. no TMDB, 2 no txt
+11144 | Família Drácula -> TMDB 11144 | A Família Drácula (1980) | 1 temp. no TMDB, 1 no txt
+111483 | Meu Cunhado -> TMDB 111483 | Meu Cunhado (2004) | 3 temp. no TMDB, 1 no txt
+111616 | Primeira Morte -> TMDB 111616 | Primeira Morte (2022) | 1 temp. no TMDB, 1 no txt
+111800 | The Old Man -> TMDB 111800 | The Old Man (2022) | 2 temp. no TMDB, 2 no txt
+111894 | Anos-luz -> TMDB 111894 | Anos-luz (2022) | 1 temp. no TMDB, 1 no txt
+11190 | Os Cavaleiros da Arábia -> TMDB 11190 | Os Cavaleiros da Arábia (1968) | 1 temp. no TMDB, 1 no txt
+112162 | Círculo de Fogo: The Black -> TMDB 112162 | Círculo de Fogo: The Black (2021) | 2 temp. no TMDB, 2 no txt
+112211 | Platonic -> TMDB 112211 | Amor Platônico (2023) | 3 temp. no TMDB, 2 no txt
+112314 | Arquivo 81 -> TMDB 112314 | Arquivo 81 (2022) | 1 temp. no TMDB, 1 no txt
+112581 | Mistério no Mar -> TMDB 112581 | Mistério no Mar (2023) | 2 temp. no TMDB, 1 no txt
+1130 | Surfista Prateado -> TMDB 1130 | O Surfista Prateado (1998) | 1 temp. no TMDB, 1 no txt
+113224 | Catalendas -> TMDB 113224 | Catalendas | 1 temp. no TMDB, 1 no txt
+113888 | Mercado Ilegal com Mariana van Zeller -> TMDB 113888 | Mercado Ilegal com Mariana van Zeller (2020) | 4 temp. no TMDB, 3 no txt
+113962 | Operação Lioness -> TMDB 113962 | Lioness (2023) | 3 temp. no TMDB, 3 no txt
+113963 | Brasil Imperial -> TMDB 113963 | Brasil Imperial (2020) | 1 temp. no TMDB, 1 no txt
+113985 | Além da Margem -> TMDB 113985 | Além da Margem (2022) | 2 temp. no TMDB, 2 no txt
+114198 | RPG -> TMDB 114198 | Full Dive: This Ultimate Next-Gen Full Dive RPG Is Even Shittier than Real Life! (2021) | 1 temp. no TMDB, 1 no txt
+114201 | O Idiota Favorito de Deus -> TMDB 114201 | O Idiota Favorito de Deus (2022) | 1 temp. no TMDB, 1 no txt
+114461 | Ahsoka -> TMDB 114461 | Ahsoka (2023) | 2 temp. no TMDB, 1 no txt
+114899 | O Clube -> TMDB 114899 | O Clube (2020) | 7 temp. no TMDB, 3 no txt
+114922 | Citadel -> TMDB 114922 | Citadel (2023) | 2 temp. no TMDB, 2 no txt
+114992 | Vida de Madereiro -> TMDB 114992 | Vida de Madeireiro (2020) | 3 temp. no TMDB, 2 no txt
+115074 | Família Imperial -> TMDB 115074 | Família Imperial (2012) | 1 temp. no TMDB, 1 no txt
+115316 | A Mentira -> TMDB 115316 | A Mentira (1998) | 1 temp. no TMDB, 1 no txt
+115521 | Alba -> TMDB 115521 | Alba (2021) | 1 temp. no TMDB, 1 no txt
+115639 | Bump! -> TMDB 115639 | Bump (2021) | 5 temp. no TMDB, 1 no txt
+115915 | O Bebê -> TMDB 115915 | O Bebê (2022) | 1 temp. no TMDB, 1 no txt
+116135 | Vikings: Valhalla -> TMDB 116135 | Vikings: Valhalla (2022) | 3 temp. no TMDB, 3 no txt
+116250 | Império da Ostentação -> TMDB 116250 | Império da Ostentação (2021) | 3 temp. no TMDB, 3 no txt
+116600 | Everyone Is Doing Great -> TMDB 116600 | Everyone Is Doing Great (2021) | 2 temp. no TMDB, 2 no txt
+116793 | Deserto Selvagem -> TMDB 116793 | Deserto Selvagem (2023) | 1 temp. no TMDB, 1 no txt
+116799 | O Poder e a Lei -> TMDB 116799 | O Poder e a Lei (2022) | 5 temp. no TMDB, 4 no txt
+116887 | Exterminadores do Além -> TMDB 116887 | Exterminadores do Além (2021) | 1 temp. no TMDB, 1 no txt
+117584 | Sigo Te Amando -> TMDB 117584 | Sigo te Amando (1996) | 1 temp. no TMDB, 1 no txt
+117678 | A Ilha da Caveira -> TMDB 117678 | A Ilha da Caveira (2023) | 1 temp. no TMDB, 1 no txt
+11823 | Alegrifes e Rabujos -> TMDB 11823 | Alegrifes e Rabujos (2003) | 1 temp. no TMDB, 1 no txt
+118303 | Minx: Uma Para Elas -> TMDB 118303 | Minx: Uma Para Elas (2022) | 2 temp. no TMDB, 1 no txt
+118610 | Blue Reflection Ray -> TMDB 118610 | Blue Reflection Ray (2021) | 1 temp. no TMDB, 1 no txt
+118663 | The Man Who Fell to Earth -> TMDB 118663 | The Man Who Fell to Earth (2022) | 1 temp. no TMDB, 1 no txt
+118958 | Um de Nós Está Mentindo -> TMDB 118958 | Um de Nós Está Mentindo (2021) | 2 temp. no TMDB, 2 no txt
+119 | Cory na Casa Branca -> TMDB 119 | Cory na Casa Branca (2007) | 2 temp. no TMDB, 2 no txt
+119032 | Belaventura -> TMDB 119032 | Belaventura (2017) | 1 temp. no TMDB, 1 no txt
+119064 | Mães da Mafia -> TMDB 119064 | Mães da Máfia (2023) | 1 temp. no TMDB, 1 no txt
+119845 | Power Book IV: Force -> TMDB 119845 | Power Book IV: Force (2022) | 3 temp. no TMDB, 3 no txt
+120911 | A Lista Terminal -> TMDB 120911 | A Lista Terminal (2022) | 2 temp. no TMDB, 2 no txt
+120998 | Poker Face -> TMDB 120998 | Poker Face (2023) | 2 temp. no TMDB, 2 no txt
+121183 | Crossover -> TMDB 121183 | Crossover (2023) | 1 temp. no TMDB, 1 no txt
+1215 | Californication -> TMDB 1215 | Californication (2007) | 7 temp. no TMDB, 7 no txt
+121567 | Koala Man -> TMDB 121567 | Koala Man (2023) | 1 temp. no TMDB, 1 no txt
+121787 | Takt Op. Destiny -> TMDB 121787 | takt op.Destiny (2021) | 1 temp. no TMDB, 1 no txt
+122196 | The Staircase -> TMDB 122196 | A Escada (2022) | 1 temp. no TMDB, 1 no txt
+122226 | Echo -> TMDB 122226 | Eco (2024) | 1 temp. no TMDB, 1 no txt
+122235 | Joe Pickett -> TMDB 122235 | Joe Pickett (2021) | 2 temp. no TMDB, 2 no txt
+122486 | Birdgirl -> TMDB 122486 | Birdgirl (2021) | 2 temp. no TMDB, 1 no txt
+123084 | Run the World -> TMDB 123084 | Run the World (2021) | 2 temp. no TMDB, 1 no txt
+123277 | Reyes de la noche -> TMDB 123277 | Os Reis da Noite (2021) | 1 temp. no TMDB, 1 no txt
+123548 | Castlevania: Noturno -> TMDB 123548 | Castlevania: Noturno (2023) | 2 temp. no TMDB, 2 no txt
+123856 | Florida Man -> TMDB 123856 | Um Homem da Flórida (2023) | 1 temp. no TMDB, 1 no txt
+123925 | Anna -> TMDB 123925 | Anna (2021) | 1 temp. no TMDB, 1 no txt
+124010 | How I Met Your Father -> TMDB 124010 | How I Met Your Father (2022) | 2 temp. no TMDB, 2 no txt
+124031 | Hype House -> TMDB 124031 | Mansão Hype (2022) | 1 temp. no TMDB, 1 no txt
+124067 | Lakers: Hora de Vencer -> TMDB 124067 | Lakers: Hora de Vencer (2022) | 2 temp. no TMDB, 1 no txt
+124278 | HouseBroken -> TMDB 124278 | HouseBroken (2021) | 2 temp. no TMDB, 2 no txt
+124477 | The Rising -> TMDB 124477 | The Rising: Buscando Meu Assassino (2022) | 1 temp. no TMDB, 1 no txt
+124834 | Heartstopper -> TMDB 124834 | Heartstopper (2022) | 3 temp. no TMDB, 3 no txt
+124890 | A Pequena Sonhadora -> TMDB 124890 | Pícara Sonhadora (2001) | 1 temp. no TMDB, 1 no txt
+125000 | Olá, Amanhã! -> TMDB 125000 | Olá, Amanhã! (2023) | 1 temp. no TMDB, 1 no txt
+125282 | A Faxineira -> TMDB 125282 | A Faxineira (2022) | 4 temp. no TMDB, 4 no txt
+125398 | Moonhaven -> TMDB 125398 | Moonhaven (2022) | 1 temp. no TMDB, 1 no txt
+125438 | A Família Radical: Maior e Melhor -> TMDB 125438 | A Família Radical: Maior e Melhor (2022) | 4 temp. no TMDB, 2 no txt
+125474 | Naomi -> TMDB 125474 | Naomi (2022) | 1 temp. no TMDB, 1 no txt
+125713 | Monarch -> TMDB 125713 | Monarch: O Legado do Country (2022) | 1 temp. no TMDB, 1 no txt
+125816 | As Flores Perdidas de Alice Hart -> TMDB 125816 | As Flores Perdidas de Alice Hart (2023) | 1 temp. no TMDB, 1 no txt
+125935 | Abbott Elementary -> TMDB 125935 | Abbott Elementary (2021) | 6 temp. no TMDB, 2 no txt
+125988 | Silo -> TMDB 125988 | Silo (2023) | 4 temp. no TMDB, 3 no txt
+126501 | How to Be a Carioca -> TMDB 126501 | How To Be a Carioca (2023) | 1 temp. no TMDB, 1 no txt
+126506 | Smiling Friends -> TMDB 126506 | Smiling Friends (2020) | 3 temp. no TMDB, 3 no txt
+126660 | Professor T -> TMDB 126660 | Professor T (2021) | 5 temp. no TMDB, 1 no txt
+126787 | Si nos dejan -> TMDB 126787 | Se Nos Deixam (2021) | 1 temp. no TMDB, 1 no txt
+126914 | With Love -> TMDB 126914 | Com Amor (2021) | 2 temp. no TMDB, 2 no txt
+126929 | Bem-vindos ao Wrexham -> TMDB 126929 | Bem-vindos ao Wrexham (2022) | 5 temp. no TMDB, 1 no txt
+127161 | The Big Leap: O Grande Salto -> TMDB 127161 | The Big Leap (2021) | 1 temp. no TMDB, 1 no txt
+12727 | Cúmplices de um Resgate -> TMDB 12727 | Cúmplices de um Resgate (2002) | 1 temp. no TMDB, 1 no txt
+127366 | Splinter Cell: Deathwatch -> TMDB 127366 | Splinter Cell: Deathwatch (2025) | 2 temp. no TMDB, 1 no txt
+127428 | Fanático -> TMDB 127428 | Fanático (2022) | 1 temp. no TMDB, 1 no txt
+127621 | Feridas do Passado -> TMDB 127621 | Feridas do Passado (2022) | 1 temp. no TMDB, 1 no txt
+127641 | Águas Profundas -> TMDB 127641 | Superfície (2022) | 2 temp. no TMDB, 2 no txt
+127942 | Terapia Alternativa -> TMDB 127942 | Terapia Alternativa (2021) | 2 temp. no TMDB, 1 no txt
+128032 | Sin límites -> TMDB 128032 | Sem Limites (2022) | 1 temp. no TMDB, 1 no txt
+128066 | Conexões -> TMDB 128066 | Conexões (2023) | 1 temp. no TMDB, 1 no txt
+12813 | Camila -> TMDB 12813 | Camila (1998) | 1 temp. no TMDB, 1 no txt
+128266 | A Queda Argentina -> TMDB 128266 | A Queda Argentina (2021) | 1 temp. no TMDB, 1 no txt
+128500 | Mito e Magnata: John DeLorean -> TMDB 128500 | Mito e Magnata: John Delorean (2021) | 1 temp. no TMDB, 1 no txt
+12859 | Ambição -> TMDB 12859 | Ambição (1986) | 1 temp. no TMDB, 1 no txt
+128591 | Our Kind of People -> TMDB 128591 | Our Kind of People (2021) | 1 temp. no TMDB, 1 no txt
+12861 | Amigas e Rivais -> TMDB 12861 | Amigas e Rivais (2001) | 1 temp. no TMDB, 1 no txt
+128904 | Dark Winds -> TMDB 128904 | Dark Winds (2022) | 5 temp. no TMDB, 4 no txt
+129141 | Turbulências de Verão -> TMDB 129141 | Turbulências de Verão (2022) | 2 temp. no TMDB, 2 no txt
+129501 | Pivoting -> TMDB 129501 | Pivoting: Rodando Na Vida (2022) | 1 temp. no TMDB, 1 no txt
+129552 | O Agente Noturno -> TMDB 129552 | O Agente Noturno (2023) | 4 temp. no TMDB, 3 no txt
+12956 | Duelo de pasiones -> TMDB 12956 | Duelo de Pasiones (2006) | 1 temp. no TMDB, 1 no txt
+12961 | Rubi -> TMDB 12961 | Rubí (2004) | 1 temp. no TMDB, 1 no txt
+129642 | Hunting Atlantis -> TMDB 129642 | Em Busca de Atlântida (2021) | 1 temp. no TMDB, 1 no txt
+129674 | Esquadrão de Confeiteiros -> TMDB 129674 | Esquadrão de Confeiteiros (2021) | 2 temp. no TMDB, 2 no txt
+129959 | Kung Fu Panda: O Cavaleiro Dragão -> TMDB 129959 | Kung Fu Panda: O Cavaleiro Dragão (2022) | 3 temp. no TMDB, 3 no txt
+130 | Rugrats Crescidos -> TMDB 130 | Rugrats Crescidos (2003) | 5 temp. no TMDB, 5 no txt
+130125 | Girlsquad -> TMDB 130125 | Girlsquad (2021) | 1 temp. no TMDB, 1 no txt
+130845 | Novela -> TMDB 130845 | Novela (2023) | 1 temp. no TMDB, 1 no txt
+130987 | Dead Ringers -> TMDB 130987 | Gêmeas: Mórbida Semelhança (2023) | 1 temp. no TMDB, 1 no txt
+131719 | Dough -> TMDB 131719 | Dough: O Ganha-Pão (2021) | 1 temp. no TMDB, 1 no txt
+131992 | The Changeling - Sombras de Nova York -> TMDB 131992 | The Changeling - Sombras de Nova York (2023) | 1 temp. no TMDB, 1 no txt
+1323 | Mega Man -> TMDB 1323 | Megaman (1994) | 2 temp. no TMDB, 2 no txt
+132380 | Tom Swift -> TMDB 132380 | Tom Swift (2022) | 1 temp. no TMDB, 1 no txt
+132559 | A Árvore Familiar dos Croods -> TMDB 132559 | A Árvore Familiar dos Croods (2021) | 8 temp. no TMDB, 2 no txt
+133277 | A Maldição dos Chippendales -> TMDB 133277 | A Maldição dos Chippendales (2021) | 1 temp. no TMDB, 1 no txt
+133813 | A Morte Entre Outros Mistérios -> TMDB 133813 | A Morte Entre Outros Mistérios (2024) | 1 temp. no TMDB, 1 no txt
+134375 | The Endgame - Um Jogo de Vingança -> TMDB 134375 | The Endgame: Um Conto de Vingança (2022) | 1 temp. no TMDB, 1 no txt
+134865 | Wolf Pack -> TMDB 134865 | Wolf Pack (2023) | 1 temp. no TMDB, 1 no txt
+134955 | Condo Ladies -> TMDB 134955 | Maldivas (2022) | 1 temp. no TMDB, 1 no txt
+135023 | A Neta Escolhida -> TMDB 135023 | A Neta Escolhida (2021) | 1 temp. no TMDB, 1 no txt
+135037 | That Girl Lay Lay -> TMDB 135037 | That Girl Lay Lay (2021) | 2 temp. no TMDB, 2 no txt
+135134 | Férias Mortais: O Assassinato Selvagem -> TMDB 135134 | Férias Mortais: O Assassino Selvagem (2021) | 3 temp. no TMDB, 1 no txt
+135292 | Tribe Nine -> TMDB 135292 | Tribe Nine (2022) | 1 temp. no TMDB, 1 no txt
+135350 | La Entrega -> TMDB 135350 | A Entrega (2018) | 1 temp. no TMDB, 1 no txt
+135386 | Red Election -> TMDB 135386 | Red Election (2021) | 1 temp. no TMDB, 1 no txt
+135389 | Revelação -> TMDB 135389 | Revelação (2008) | 1 temp. no TMDB, 1 no txt
+135934 | A Lenda de Vox Machina -> TMDB 135934 | A Lenda de Vox Machina (2022) | 4 temp. no TMDB, 4 no txt
+135959 | That '90s Show -> TMDB 135959 | That '90s Show (2023) | 2 temp. no TMDB, 3 no txt
+13605 | Jakers! As Aventuras de Piggley Winks -> TMDB 13605 | Jakers! As Aventuras de Piggley Winks (2003) | 3 temp. no TMDB, 2 no txt
+136192 | Vizinhos -> TMDB 136192 | Vizinhos (2015) | 1 temp. no TMDB, 1 no txt
+136248 | Tales of the Walking Dead -> TMDB 136248 | Contos de The Walking Dead (2022) | 1 temp. no TMDB, 1 no txt
+136311 | Falando a Real -> TMDB 136311 | Falando a Real (2023) | 3 temp. no TMDB, 3 no txt
+136315 | O Urso -> TMDB 136315 | O Urso (2022) | 5 temp. no TMDB, 5 no txt
+136365 | Blackout -> TMDB 136365 | Blackout: Tarde Demais (2021) | 1 temp. no TMDB, 1 no txt
+136394 | Freeridge -> TMDB 136394 | Freeridge (2023) | 1 temp. no TMDB, 1 no txt
+136506 | Destan -> TMDB 136506 | A Princesa Guerreira (2021) | 1 temp. no TMDB, 1 no txt
+136738 | Um Lobo Como Eu -> TMDB 136738 | Um Lobo como Eu (2022) | 2 temp. no TMDB, 1 no txt
+136739 | Põe-te na Linha, Sam -> TMDB 136739 | Single Drunk Female (2022) | 2 temp. no TMDB, 1 no txt
+136745 | Shining Vale -> TMDB 136745 | Shining Vale (2022) | 2 temp. no TMDB, 1 no txt
+136998 | Express -> TMDB 136998 | Express (2022) | 2 temp. no TMDB, 2 no txt
+137 | W.I.T.C.H. -> TMDB 137 | W.I.T.C.H. (2004) | 2 temp. no TMDB, 2 no txt
+137164 | As Fabulosas Aventuras dos Freak Brothers -> TMDB 137164 | As Fabulosas Aventuras dos Freak Brothers (2021) | 3 temp. no TMDB, 2 no txt
+137527 | Undercover Underage -> TMDB 137527 | A Caçadora de Pedófilos (2021) | 2 temp. no TMDB, 2 no txt
+13780 | The Thorn Birds -> TMDB 13780 | Os Pássaros Feridos (1983) | 1 temp. no TMDB, 1 no txt
+138561 | Kindred -> TMDB 138561 | Kindred: Segredos e Raízes (2022) | 1 temp. no TMDB, 1 no txt
+138971 | Billy the Kid -> TMDB 138971 | Billy the Kid (2022) | 3 temp. no TMDB, 3 no txt
+139061 | Theodosia -> TMDB 139061 | Theodosia (2022) | 2 temp. no TMDB, 1 no txt
+139348 | A Bíblia -> TMDB 139348 | A Bíblia (2021) | 3 temp. no TMDB, 1 no txt
+139397 | Pelos Nossos Olhos -> TMDB 139397 | Nosso Jeito de Ser (2022) | 1 temp. no TMDB, 1 no txt
+139575 | Gil na Califórnia -> TMDB 139575 | Gil na Califórnia (2021) | 1 temp. no TMDB, 1 no txt
+139628 | Love Me -> TMDB 139628 | Love Me (2021) | 2 temp. no TMDB, 1 no txt
+139686 | Vocês Não Me Conhecem -> TMDB 139686 | Vocês Não Me Conhecem (2021) | 1 temp. no TMDB, 1 no txt
+1404 | Chuck -> TMDB 1404 | Chuck (2007) | 5 temp. no TMDB, 5 no txt
+1406 | Deadwood: Cidade sem Lei -> TMDB 1406 | Deadwood (2004) | 3 temp. no TMDB, 3 no txt
+1426 | Luther -> TMDB 1426 | Luther (2010) | 5 temp. no TMDB, 5 no txt
+1436 | Justificado -> TMDB 1436 | Justificado (2010) | 6 temp. no TMDB, 6 no txt
+1453 | Krypto, o Supercão -> TMDB 1453 | Krypto, o Supercão (2005) | 2 temp. no TMDB, 2 no txt
+146173 | À Tona -> TMDB 146173 | À Tona (2022) | 1 temp. no TMDB, 1 no txt
+146176 | Berlin -> TMDB 146176 | Berlim (2023) | 1 temp. no TMDB, 1 no txt
+14698 | A Turma do Zé Colmeia -> TMDB 14698 | A Turma do Zé Colmeia (1973) | 1 temp. no TMDB, 1 no txt
+15079 | Zack e Cody: Gêmeos à Bordo -> TMDB 15079 | Zack e Cody: Gêmeos a Bordo (2008) | 3 temp. no TMDB, 3 no txt
+153282 | Sisi -> TMDB 153282 | Sissi (2021) | 4 temp. no TMDB, 2 no txt
+153657 | Bosch: O Legado -> TMDB 153657 | Bosch: O Legado (2022) | 3 temp. no TMDB, 3 no txt
+153715 | Vilões de Valley View -> TMDB 153715 | Vilões de Valley View (2022) | 2 temp. no TMDB, 1 no txt
+153723 | All American: Homecoming -> TMDB 153723 | All American: Novos Começos (2022) | 3 temp. no TMDB, 3 no txt
+154117 | Cecilia -> TMDB 154117 | Cecilia (2021) | 1 temp. no TMDB, 1 no txt
+154385 | Treta -> TMDB 154385 | Treta (2023) | 2 temp. no TMDB, 2 no txt
+154521 | The Kardashians -> TMDB 154521 | The Kardashians (2022) | 8 temp. no TMDB, 8 no txt
+154910 | Lov3 -> TMDB 154910 | Lov3 (2022) | 1 temp. no TMDB, 1 no txt
+155493 | Os Últimos Dias de Ptolemy Grey -> TMDB 155493 | Os Últimos Dias de Ptolemy Grey (2022) | 1 temp. no TMDB, 1 no txt
+155534 | Cidade em Chamas -> TMDB 155534 | Cidade em Chamas (2023) | 1 temp. no TMDB, 1 no txt
+155594 | Murderville -> TMDB 155594 | Murderville (2022) | 1 temp. no TMDB, 1 no txt
+155623 | Hotel Portofino -> TMDB 155623 | Hotel Portofino (2022) | 3 temp. no TMDB, 1 no txt
+155645 | Señorita 89 -> TMDB 155645 | Señorita 89 (2022) | 2 temp. no TMDB, 1 no txt
+155973 | The Secret Life of Our Pets -> TMDB 155973 | A Incrível Vida dos Nossos Bichinhos (2022) | 1 temp. no TMDB, 1 no txt
+156085 | The Teacher -> TMDB 156085 | The Teacher (2022) | 3 temp. no TMDB, 1 no txt
+156441 | The Fame Game -> TMDB 156441 | O Jogo da Fama (2022) | 1 temp. no TMDB, 1 no txt
+156473 | The Calling -> TMDB 156473 | The Calling (2022) | 1 temp. no TMDB, 1 no txt
+156507 | Chloe -> TMDB 156507 | Chloe (2022) | 1 temp. no TMDB, 1 no txt
+156595 | Morador Indesejado -> TMDB 156595 | Morador Indesejado (2022) | 3 temp. no TMDB, 2 no txt
+156610 | Kizazi Moto: Geração Fogo -> TMDB 156610 | Kizazi Moto: Geração Fogo (2023) | 1 temp. no TMDB, 1 no txt
+156640 | O Mistério de Midwich -> TMDB 156640 | O Mistério de Midwich (2022) | 1 temp. no TMDB, 1 no txt
+156812 | Life & Beth -> TMDB 156812 | Life & Beth (2022) | 2 temp. no TMDB, 1 no txt
+156819 | Rabit Hole -> TMDB 156819 | Rabbit Hole: Jogo de Mentiras (2023) | 1 temp. no TMDB, 1 no txt
+156820 | Querido Edward -> TMDB 156820 | Querido Edward (2023) | 1 temp. no TMDB, 1 no txt
+156822 | Swimming with Sharks -> TMDB 156822 | Swimming with Sharks (2022) | 1 temp. no TMDB, 1 no txt
+1570 | As Aventuras de Tintim -> TMDB 1570 | As Aventuras de Tintim (1991) | 3 temp. no TMDB, 3 no txt
+157221 | O Meu Pai é um Caçador de Recompensas! -> TMDB 157221 | O Meu Pai é um Caçador de Recompensas! (2023) | 2 temp. no TMDB, 2 no txt
+157239 | Alien: Earth -> TMDB 157239 | Alien: Earth (2025) | 1 temp. no TMDB, 1 no txt
+157270 | Febre do Ouro: O Desafio de Parker -> TMDB 157270 | Febre do Ouro: O Desafio de Parker (2017) | 7 temp. no TMDB, 5 no txt
+157368 | The New Look -> TMDB 157368 | The New Look (2024) | 1 temp. no TMDB, 1 no txt
+157392 | O Clube das Crianças Feias -> TMDB 157392 | O Clube das Crianças Feias (2019) | 1 temp. no TMDB, 1 no txt
+157429 | Making Fun -> TMDB 157429 | Criadores de Diversão (2022) | 1 temp. no TMDB, 1 no txt
+157433 | Abominável e a Cidade Escondida -> TMDB 157433 | Abominável e a Cidade Escondida (2022) | 2 temp. no TMDB, 1 no txt
+157717 | Young, Famous & African -> TMDB 157717 | Young, Famous & African (2022) | 3 temp. no TMDB, 2 no txt
+157747 | Transformers: A Centelha da Terra -> TMDB 157747 | Transformers: A Centelha da Terra (2022) | 4 temp. no TMDB, 3 no txt
+15804 | Batman: Os Bravos e Destemidos -> TMDB 15804 | Batman: Os Bravos e Destemidos (2008) | 3 temp. no TMDB, 3 no txt
+158051 | The Lake -> TMDB 158051 | O Lago (2022) | 2 temp. no TMDB, 2 no txt
+158083 | Painkiller -> TMDB 158083 | Império da Dor (2023) | 1 temp. no TMDB, 1 no txt
+158138 | Os Grandiosos Irmãos Robôs -> TMDB 158138 | Os Grandiosos Irmãos Robôs (2022) | 1 temp. no TMDB, 1 no txt
+158139 | Guardiões da Mansão do Terror -> TMDB 158139 | Guardiões da Mansão do Terror (2022) | 2 temp. no TMDB, 2 no txt
+158305 | Amor e Revolução -> TMDB 158305 | Amor e Revolução (2011) | 1 temp. no TMDB, 1 no txt
+158308 | Cristal -> TMDB 158308 | Cristal (2006) | 1 temp. no TMDB, 1 no txt
+158336 | Amsterdam -> TMDB 158336 | Amsterdam (2022) | 1 temp. no TMDB, 1 no txt
+158373 | NieR: Automata Ver 1.1a -> TMDB 158373 | NieR:Automata Ver1.1a (2023) | 1 temp. no TMDB, 1 no txt
+158646 | Isso é um Bolo? -> TMDB 158646 | Isso é um Bolo? (2022) | 3 temp. no TMDB, 3 no txt
+158793 | Harina -> TMDB 158793 | Harina (2022) | 2 temp. no TMDB, 1 no txt
+1600 | Manual de Sobrevivência Escolar do Ned -> TMDB 1600 | Manual de Sobrevivência Escolar do Ned (2004) | 3 temp. no TMDB, 3 no txt
+16140 | Abigail -> TMDB 16140 | Abigail (1988) | 1 temp. no TMDB, 1 no txt
+16305 | A Outra -> TMDB 16305 | A Outra (2002) | 1 temp. no TMDB, 1 no txt
+1664 | Homem-Aranha - A Nova Série Animada -> TMDB 1664 | Homem-Aranha: A Nova Série Animada (2003) | 1 temp. no TMDB, 1 no txt
+16684 | Mariana da Noite -> TMDB 16684 | Mariana da Noite (2003) | 1 temp. no TMDB, 1 no txt
+16703 | Manancial -> TMDB 16703 | Manancial (2001) | 1 temp. no TMDB, 1 no txt
+169582 | Wreck -> TMDB 169582 | Wreck (2022) | 2 temp. no TMDB, 1 no txt
+169588 | O Ultimato: Ou Casa ou Vaza -> TMDB 169588 | O Ultimato: Ou Casa ou Vaza (2022) | 4 temp. no TMDB, 3 no txt
+169590 | O Último Ônibus do Mundo -> TMDB 169590 | O Último Ônibus do Mundo (2022) | 1 temp. no TMDB, 1 no txt
+16961 | Café com Aroma de Mulher -> TMDB 16961 | Café com Aroma de Mulher (1994) | 1 temp. no TMDB, 1 no txt
+1720 | A Mansão Foster para Amigos Imaginários -> TMDB 1720 | A Mansão Foster para Amigos Imaginários (2004) | 6 temp. no TMDB, 6 no txt
+17287 | Party Down -> TMDB 17287 | Party Down (2009) | 3 temp. no TMDB, 3 no txt
+17572 | Kick Buttowski: Um Projeto de Dublê -> TMDB 17572 | Kick Buttowski: Um Projeto de Dublê (2010) | 2 temp. no TMDB, 2 no txt
+1769 | Johnny Test -> TMDB 1769 | Johnny Test (2005) | 6 temp. no TMDB, 6 no txt
+18053 | Enfermeira Jackie -> TMDB 18053 | Nurse Jackie (2009) | 7 temp. no TMDB, 7 no txt
+18067 | Os Incríveis Espiões -> TMDB 18067 | Os Incríveis Espiões (2009) | 2 temp. no TMDB, 2 no txt
+18123 | Scooby-Doo! Mistério S/A -> TMDB 18123 | Scooby-Doo! Mistério S/A (2010) | 2 temp. no TMDB, 2 no txt
+18341 | Sortilégio -> TMDB 18341 | Sortilégio (2009) | 1 temp. no TMDB, 1 no txt
+18347 | Community -> TMDB 18347 | Community (2009) | 6 temp. no TMDB, 6 no txt
+18352 | O Show do Garfield -> TMDB 18352 | O Show do Garfield . (2009) | 5 temp. no TMDB, 2 no txt
+18520 | Sob Medida -> TMDB 18520 | Sob Medida (2009) | 6 temp. no TMDB, 6 no txt
+18594 | Isa TKM -> TMDB 18594 | Isa TKM (2008) | 1 temp. no TMDB, 1 no txt
+18689 | Camaleões -> TMDB 18689 | Camaleões (2009) | 1 temp. no TMDB, 1 no txt
+18779 | Royal Pains -> TMDB 18779 | Royal Pains (2009) | 8 temp. no TMDB, 8 no txt
+1878 | Os Backyardigans -> TMDB 1878 | Os Backyardigans (2004) | 4 temp. no TMDB, 4 no txt
+18856 | Hawthorne -> TMDB 18856 | Hawthorne (2009) | 3 temp. no TMDB, 3 no txt
+1940 | Entourage: Fama & Amizade -> TMDB 1940 | Entourage: Fama e Amizade (2004) | 8 temp. no TMDB, 8 no txt
+194567 | The Lazarus Project -> TMDB 194567 | Projeto Lázaro (2022) | 2 temp. no TMDB, 2 no txt
+194583 | The Walking Dead: Dead City -> TMDB 194583 | The Walking Dead: Dead City (2023) | 3 temp. no TMDB, 3 no txt
+194682 | Supercães -> TMDB 194682 | Supercães (2022) | 1 temp. no TMDB, 1 no txt
+194704 | A Máquina do Destino -> TMDB 194704 | A Máquina do Destino (2023) | 2 temp. no TMDB, 2 no txt
+194741 | Parish -> TMDB 194741 | Parish (2024) | 1 temp. no TMDB, 1 no txt
+194766 | O Verão que Mudou Minha Vida -> TMDB 194766 | O Verão Que Mudou Minha Vida (2022) | 3 temp. no TMDB, 3 no txt
+195670 | Com Carinho, Kitty -> TMDB 195670 | Com Carinho, Kitty (2023) | 3 temp. no TMDB, 3 no txt
+195780 | Casamento Arranjado -> TMDB 195780 | Casamento Arranjado (2022) | 2 temp. no TMDB, 1 no txt
+195819 | Agência -> TMDB 195819 | Agência (2022) | 1 temp. no TMDB, 1 no txt
+195841 | Wellmania -> TMDB 195841 | Wellmania (2023) | 1 temp. no TMDB, 1 no txt
+195868 | Gotham Knights -> TMDB 195868 | Gotham Knights: A Série (2023) | 1 temp. no TMDB, 1 no txt
+195916 | Febre do Ouro: Família Hoffman -> TMDB 195916 | Febre do Ouro: Família Hoffman (2022) | 3 temp. no TMDB, 1 no txt
+195930 | O Submarino -> TMDB 195930 | O Submarino (2022) | 1 temp. no TMDB, 1 no txt
+196214 | The Full Monty -> TMDB 196214 | Ou Tudo ou Nada de Novo (2023) | 1 temp. no TMDB, 1 no txt
+196511 | Ninguém Mandou Se Meter com a Gente -> TMDB 196511 | Ninguém Mandou Se Meter com a Gente (2022) | 1 temp. no TMDB, 1 no txt
+196556 | MaveriX -> TMDB 196556 | MaveriX (2022) | 1 temp. no TMDB, 1 no txt
+196574 | Primate -> TMDB 196574 | Primate (2022) | 2 temp. no TMDB, 1 no txt
+19673 | Vidas Opostas -> TMDB 19673 | Vidas Opostas (2006) | 1 temp. no TMDB, 1 no txt
+197097 | Ninis -> TMDB 197097 | NINIS (2022) | 1 temp. no TMDB, 1 no txt
+197125 | Constelação -> TMDB 197125 | Constelação (2024) | 1 temp. no TMDB, 1 no txt
+197427 | Beleza Impiedosa -> TMDB 197427 | Beleza Impiedosa (2022) | 2 temp. no TMDB, 2 no txt
+197428 | Blood Sisters -> TMDB 197428 | União de Sangue (2022) | 2 temp. no TMDB, 1 no txt
+197436 | Alphonse -> TMDB 197436 | Alphonse (2023) | 1 temp. no TMDB, 1 no txt
+197449 | Fortuna -> TMDB 197449 | Fortuna (2022) | 3 temp. no TMDB, 3 no txt
+198085 | Becoming Elizabeth -> TMDB 198085 | Becoming Elizabeth (2022) | 1 temp. no TMDB, 1 no txt
+198102 | Sequestro -> TMDB 198102 | Sequestro (2023) | 2 temp. no TMDB, 2 no txt
+198109 | Disney Gallery: Star Wars: O Livro de Boba Fett -> TMDB 198109 | Disney Gallery / Star Wars: O Livro de Boba Fett (2022) | 1 temp. no TMDB, 1 no txt
+198146 | Dias Melhores -> TMDB 198146 | Dias Melhores (2022) | 2 temp. no TMDB, 1 no txt
+198178 | Magnum -> TMDB 198178 | Magnum (2026) | 1 temp. no TMDB, 1 no txt
+199001 | Minha Vida com a Família Walter -> TMDB 199001 | Minha Vida com a Família Walter (2023) | 3 temp. no TMDB, 3 no txt
+199318 | Mal de Família -> TMDB 199318 | Mal de Família (2022) | 2 temp. no TMDB, 2 no txt
+200861 | The Vortex -> TMDB 200861 | Suzhal: Vórtice (2022) | 3 temp. no TMDB, 1 no txt
+20113 | Os Sete Monstrinhos -> TMDB 20113 | Os Sete Monstrinhos (2000) | 3 temp. no TMDB, 3 no txt
+201289 | A Última Coisa Que Ele Me Falou -> TMDB 201289 | A Última Coisa Que Ele Me Falou (2023) | 2 temp. no TMDB, 2 no txt
+201320 | PCC: Poder secreto -> TMDB 201320 | PCC, Poder Secreto (2022) | 1 temp. no TMDB, 1 no txt
+201331 | La noche más larga -> TMDB 201331 | Prisioneiro da Madrugada (2022) | 1 temp. no TMDB, 1 no txt
+201368 | Natureza Morta -> TMDB 201368 | Natureza Morta (2018) | 1 temp. no TMDB, 1 no txt
+201380 | Uncoupled -> TMDB 201380 | Uncoupled (2022) | 1 temp. no TMDB, 1 no txt
+201697 | El refugio -> TMDB 201697 | O Refúgio (2022) | 1 temp. no TMDB, 1 no txt
+201902 | Fora da Prisão -> TMDB 201902 | Fora da Prisão (2023) | 2 temp. no TMDB, 1 no txt
+202099 | A Verdade da Mentira: Uma Nova Missão -> TMDB 202099 | A Verdade da Mentira: Uma Nova Missão (2023) | 1 temp. no TMDB, 1 no txt
+202137 | Este Tonto -> TMDB 202137 | Este Tonto (2022) | 2 temp. no TMDB, 1 no txt
+202190 | Perseguindo Ondas -> TMDB 202190 | Perseguindo Ondas (2023) | 1 temp. no TMDB, 1 no txt
+2022 | O Batman -> TMDB 2022 | O Batman (2004) | 5 temp. no TMDB, 5 no txt
+202374 | Tagem -> TMDB 202374 | Todas as Garotas em Mim (2022) | 2 temp. no TMDB, 2 no txt
+202411 | Monarch: Legado de Monstros -> TMDB 202411 | Monarch - Legado de Monstros (2023) | 2 temp. no TMDB, 2 no txt
+202527 | Amores Que Enganam -> TMDB 202527 | Amores que Enganam (2022) | 2 temp. no TMDB, 2 no txt
+202662 | Perfeito Coração -> TMDB 202662 | Perfeito Coração (2009) | 1 temp. no TMDB, 1 no txt
+202864 | Farzar -> TMDB 202864 | Farzar (2022) | 1 temp. no TMDB, 1 no txt
+203123 | Down for Love -> TMDB 203123 | Down for Love (2022) | 3 temp. no TMDB, 1 no txt
+203178 | Não Estou Morta! -> TMDB 203178 | Não Estou Morta! (2023) | 2 temp. no TMDB, 2 no txt
+203572 | Senden Daha Güzel -> TMDB 203572 | Mais Linda Que Você (2022) | 1 temp. no TMDB, 1 no txt
+203688 | O Futuro -> TMDB 203688 | O Futuro (2022) | 1 temp. no TMDB, 1 no txt
+2038 | Drake & Josh -> TMDB 2038 | Drake e Josh (2004) | 4 temp. no TMDB, 4 no txt
+203822 | María Marta: El crimen del country -> TMDB 203822 | María Marta: O Assassinato no Country Clube (2022) | 1 temp. no TMDB, 1 no txt
+203857 | The Diplomat -> TMDB 203857 | A Diplomata (2023) | 4 temp. no TMDB, 4 no txt
+204082 | Round 6: O Desafio -> TMDB 204082 | Round 6: O Desafio (2023) | 2 temp. no TMDB, 1 no txt
+204136 | Zombies: A Série Reanimada -> TMDB 204136 | ZOMBIES: A Série Reanimada (2024) | 2 temp. no TMDB, 2 no txt
+204137 | OS DOOMIES -> TMDB 204137 | OS DOOMIES (2026) | 1 temp. no TMDB, 1 no txt
+204266 | Trigun Stampede -> TMDB 204266 | TRIGUN STAMPEDE (2023) | 2 temp. no TMDB, 1 no txt
+204276 | Turismo Selvagem -> TMDB 204276 | Turismo Selvagem (2023) | 1 temp. no TMDB, 1 no txt
+204284 | O Ensaio -> TMDB 204284 | O Ensaio (2022) | 2 temp. no TMDB, 1 no txt
+204358 | Planeta Estranho -> TMDB 204358 | Planeta Estranho (2023) | 1 temp. no TMDB, 1 no txt
+204416 | Adak: Ilha do Tesouro -> TMDB 204416 | Adak: Ilha do Tesouro (2022) | 1 temp. no TMDB, 1 no txt
+204418 | Geração Z no Perrengue -> TMDB 204418 | Geração Z no Perrengue (2022) | 1 temp. no TMDB, 1 no txt
+204490 | Histórico Criminal -> TMDB 204490 | Histórico Criminal (2024) | 2 temp. no TMDB, 2 no txt
+204777 | Como Criar um Quarto do Sexo -> TMDB 204777 | Como Criar um Quarto do Sexo (2022) | 1 temp. no TMDB, 1 no txt
+205070 | Super-Heroínas da Equipe 4 -> TMDB 205070 | Super-Heroínas da Equipe 4 (2023) | 2 temp. no TMDB, 2 no txt
+205166 | Glamorous -> TMDB 205166 | Glamorous (2023) | 1 temp. no TMDB, 1 no txt
+205214 | Os Cadetes Mech -> TMDB 205214 | Os Cadetes Mech (2023) | 1 temp. no TMDB, 1 no txt
+205440 | Olhos Atentos -> TMDB 205440 | Olhos Atentos (2023) | 1 temp. no TMDB, 1 no txt
+205788 | Que a Justiça Seja Feita -> TMDB 205788 | Que a Justiça Seja Feita (2022) | 1 temp. no TMDB, 1 no txt
+206075 | Reformas Inacreditáveis -> TMDB 206075 | Reformas Inacreditáveis (2022) | 1 temp. no TMDB, 1 no txt
+206285 | Nacho -> TMDB 206285 | Nacho (2023) | 1 temp. no TMDB, 1 no txt
+206492 | Eu Matei Meu Pai -> TMDB 206492 | Eu Matei Meu Pai (2022) | 1 temp. no TMDB, 1 no txt
+207318 | Todo Mundo Ainda Odeia o Chris -> TMDB 207318 | Todo Mundo Ainda Odeia o Chris (2024) | 1 temp. no TMDB, 1 no txt
+207374 | Turma de 2007 -> TMDB 207374 | Turma de 2007 (2023) | 1 temp. no TMDB, 1 no txt
+207484 | Outlander: Blood of My Blood -> TMDB 207484 | Outlander: Blood of My Blood (2025) | 2 temp. no TMDB, 2 no txt
+207863 | As Bruxas Mayfair -> TMDB 207863 | As Bruxas Mayfair de Anne Rice (2023) | 3 temp. no TMDB, 2 no txt
+207878 | Red Rose -> TMDB 207878 | Red Rose (2022) | 1 temp. no TMDB, 1 no txt
+208397 | School Spirits -> TMDB 208397 | Espíritos na Escola (2023) | 4 temp. no TMDB, 3 no txt
+208569 | Will Trent: Agente Especial -> TMDB 208569 | Will Trent: Agente Especial (2023) | 5 temp. no TMDB, 4 no txt
+209504 | Maestro -> TMDB 209504 | O Maestro e o Mar (2022) | 4 temp. no TMDB, 3 no txt
+20989 | Canavial de Paixões -> TMDB 20989 | Canavial de Paixões (2003) | 1 temp. no TMDB, 1 no txt
+209922 | A Mulher na Parede -> TMDB 209922 | A Mulher na Parede (2023) | 1 temp. no TMDB, 1 no txt
+210098 | House of Ninjas -> TMDB 210098 | House of Ninjas (2024) | 1 temp. no TMDB, 1 no txt
+210506 | Sangue Oculto -> TMDB 210506 | Sangue Oculto (2022) | 1 temp. no TMDB, 1 no txt
+210791 | Aldatmak -> TMDB 210791 | Aldatmak (2022) | 2 temp. no TMDB, 1 no txt
+211125 | Amanhecer -> TMDB 211125 | Amanhecer (2002) | 1 temp. no TMDB, 1 no txt
+211179 | Spector -> TMDB 211179 | Phil Spector (2022) | 1 temp. no TMDB, 1 no txt
+211564 | Sullivan's Crossing - Um Lugar Para Recomeçar -> TMDB 211564 | Sullivan's Crossing: Um Lugar para Recomeçar (2023) | 4 temp. no TMDB, 3 no txt
+211684 | The Walking Dead: Daryl Dixon -> TMDB 211684 | The Walking Dead: Daryl Dixon (2023) | 4 temp. no TMDB, 3 no txt
+211698 | Teto Para Dois -> TMDB 211698 | Teto Para Dois (2022) | 1 temp. no TMDB, 1 no txt
+211714 | Doce Veneno -> TMDB 211714 | Doce Veneno (2022) | 1 temp. no TMDB, 1 no txt
+212196 | A Ex-mulher -> TMDB 212196 | A Ex-mulher (2022) | 2 temp. no TMDB, 2 no txt
+212350 | A Infância de Romeu e Julieta -> TMDB 212350 | A Infância de Romeu e Julieta (2023) | 1 temp. no TMDB, 1 no txt
+212512 | Vida de Casal -> TMDB 212512 | Vida de Casal (2022) | 1 temp. no TMDB, 1 no txt
+213049 | Cabo: Amor e Desejo -> TMDB 213049 | Cabo: Amor e Desejo (2022) | 1 temp. no TMDB, 1 no txt
+213228 | As Ginastas -> TMDB 213228 | As Ginastas (2022) | 1 temp. no TMDB, 1 no txt
+213241 | Lockwood & Co. -> TMDB 213241 | Lockwood & Co. (2023) | 1 temp. no TMDB, 1 no txt
+213337 | Ainda Acordados -> TMDB 213337 | Ainda Acordados (2023) | 1 temp. no TMDB, 1 no txt
+213562 | Crystal Lake -> TMDB 213562 | Crystal Lake (2026) | 2 temp. no TMDB, 1 no txt
+214091 | A Ovelha Carateca -> TMDB 214091 | A Ovelha Carateca (2022) | 2 temp. no TMDB, 1 no txt
+214128 | Neon -> TMDB 214128 | Neon (2023) | 1 temp. no TMDB, 1 no txt
+214160 | Found -> TMDB 214160 | Encontrados (2023) | 2 temp. no TMDB, 2 no txt
+214646 | The Tetris Murders -> TMDB 214646 | Morte no Vale do Silício (2022) | 1 temp. no TMDB, 1 no txt
+21500 | Hot Wheels: Battle Force 5 -> TMDB 21500 | Hot Wheels Battle Force 5 (2009) | 2 temp. no TMDB, 2 no txt
+215232 | Contra las cuerdas -> TMDB 215232 | Na Luta (2023) | 1 temp. no TMDB, 1 no txt
+215522 | Mentirosos -> TMDB 215522 | Mentirosos (2025) | 1 temp. no TMDB, 1 no txt
+215995 | Cortina de Fumaça -> TMDB 215995 | Cortina de Fumaça (2025) | 1 temp. no TMDB, 1 no txt
+216 | Duck Dodgers -> TMDB 216 | Duck Dodgers (2003) | 3 temp. no TMDB, 3 no txt
+216133 | As Travessuras da Menina Má -> TMDB 216133 | As Travessuras da Menina Má (2022) | 2 temp. no TMDB, 1 no txt
+216228 | The Days -> TMDB 216228 | Três Dias que Mudaram Tudo (2023) | 1 temp. no TMDB, 1 no txt
+216276 | Drag Race Brasil -> TMDB 216276 | Drag Race Brasil (2023) | 2 temp. no TMDB, 1 no txt
+216386 | Break Point -> TMDB 216386 | Break Point (2023) | 2 temp. no TMDB, 2 no txt
+216811 | Triada -> TMDB 216811 | Três Vidas (2023) | 1 temp. no TMDB, 1 no txt
+217180 | The Chemistry of Death -> TMDB 217180 | A Química da Morte (2023) | 1 temp. no TMDB, 1 no txt
+217211 | Irracional: A Ciência do Crime -> TMDB 217211 | Irracional: A Ciência do Crime (2023) | 2 temp. no TMDB, 1 no txt
+217417 | Mansão das MILFs -> TMDB 217417 | Mansão das MILFs (2023) | 2 temp. no TMDB, 1 no txt
+217460 | Cidade do Caos -> TMDB 217460 | Cidade do Caos (2023) | 1 temp. no TMDB, 1 no txt
+217710 | Make My Day -> TMDB 217710 | Make My Day (2023) | 1 temp. no TMDB, 1 no txt
+21781 | Esquadrão de Heróis -> TMDB 21781 | Esquadrão de Heróis (2009) | 2 temp. no TMDB, 2 no txt
+217825 | Os Horrores de Dolores Roach -> TMDB 217825 | Os Horrores de Dolores Roach (2023) | 1 temp. no TMDB, 1 no txt
+218137 | Full Swing -> TMDB 218137 | Dias de Golfe (2023) | 4 temp. no TMDB, 2 no txt
+218194 | Saint X -> TMDB 218194 | Saint X (2023) | 1 temp. no TMDB, 1 no txt
+218268 | Amor Nas Alturas -> TMDB 218268 | Amor nas Alturas (2023) | 1 temp. no TMDB, 1 no txt
+218347 | Sweetpea -> TMDB 218347 | Sweetpea (2024) | 2 temp. no TMDB, 1 no txt
+218351 | The Gold -> TMDB 218351 | O Ouro (2023) | 2 temp. no TMDB, 1 no txt
+218475 | 19/20 -> TMDB 218475 | Finalmente Adultos (2023) | 1 temp. no TMDB, 1 no txt
+218521 | Perfect Match -> TMDB 218521 | Match Perfeito (2023) | 4 temp. no TMDB, 2 no txt
+218530 | Escândalos e Assassinatos na Família Murdaugh -> TMDB 218530 | Escândalos e Assassinatos na Família Murdaugh (2023) | 2 temp. no TMDB, 1 no txt
+218577 | Diário das Fadas -> TMDB 218577 | Diário das Fadas (2023) | 2 temp. no TMDB, 1 no txt
+219053 | Brincando com Fogo: Alemanha -> TMDB 219053 | Brincando com Fogo: Alemanha (2023) | 3 temp. no TMDB, 1 no txt
+219067 | Sem Filtro -> TMDB 219067 | Sem Filtro (2023) | 1 temp. no TMDB, 1 no txt
+219290 | Flores de Sangue -> TMDB 219290 | Flores de Sangue (2022) | 3 temp. no TMDB, 1 no txt
+219760 | A Lista Terminal: Lobo Negro -> TMDB 219760 | A Lista Terminal: Lobo Negro (2025) | 1 temp. no TMDB, 1 no txt
+219788 | Unstable -> TMDB 219788 | Instável (2023) | 2 temp. no TMDB, 2 no txt
+220030 | Bill Russell: Lenda da NBA -> TMDB 220030 | Bill Russell: Lenda da NBA (2023) | 1 temp. no TMDB, 1 no txt
+220115 | Sobreviventes -> TMDB 220115 | Sobreviventes (2023) | 2 temp. no TMDB, 2 no txt
+220116 | Enxame -> TMDB 220116 | Enxame (2023) | 1 temp. no TMDB, 1 no txt
+220597 | Poder M -> TMDB 220597 | PoderM (2023) | 1 temp. no TMDB, 1 no txt
+220932 | Unseen -> TMDB 220932 | Despercebida (2023) | 2 temp. no TMDB, 2 no txt
+220998 | Quarterback -> TMDB 220998 | Quarterback (2023) | 3 temp. no TMDB, 1 no txt
+221183 | Eternamente Apaixonados -> TMDB 221183 | Eternamente Apaixonados (2023) | 1 temp. no TMDB, 1 no txt
+221291 | El Silencio -> TMDB 221291 | Silêncio (2023) | 1 temp. no TMDB, 1 no txt
+221300 | Fubar -> TMDB 221300 | FUBAR (2023) | 2 temp. no TMDB, 2 no txt
+221522 | Emergência: Nova York -> TMDB 221522 | Emergência: Nova York (2023) | 1 temp. no TMDB, 1 no txt
+221573 | A Nova Vida de Ana -> TMDB 221573 | A Nova Vida de Ana (2023) | 1 temp. no TMDB, 1 no txt
+222024 | Erin & Aaron -> TMDB 222024 | Erin & Aaron (2023) | 1 temp. no TMDB, 1 no txt
+222236 | A Família Stallone -> TMDB 222236 | A Família Stallone (2023) | 2 temp. no TMDB, 2 no txt
+222266 | Penso Em Ti -> TMDB 222266 | Penso em Ti (2023) | 1 temp. no TMDB, 1 no txt
+222288 | Sem Escapatória -> TMDB 222288 | Sem Escapatória (2023) | 1 temp. no TMDB, 1 no txt
+222559 | Família em Primeiro Lugar -> TMDB 222559 | Família em Primeiro Lugar (2023) | 1 temp. no TMDB, 1 no txt
+222839 | Como Ficar Rico -> TMDB 222839 | Como Ficar Rico (2023) | 1 temp. no TMDB, 1 no txt
+223168 | O Roubo -> TMDB 223168 | O Roubo (2021) | 1 temp. no TMDB, 1 no txt
+223300 | Os Abandonados -> TMDB 223300 | Os Abandonados (2025) | 1 temp. no TMDB, 1 no txt
+223313 | Obsession -> TMDB 223313 | Desejo Obsessivo (2023) | 1 temp. no TMDB, 1 no txt
+223386 | Homem em Chamas -> TMDB 223386 | Homem em Chamas (2026) | 1 temp. no TMDB, 1 no txt
+223438 | O Casal da Casa ao Lado -> TMDB 223438 | O Casal da Casa ao Lado (2023) | 2 temp. no TMDB, 2 no txt
+223530 | Star Trek: Academia da Frota Estelar -> TMDB 223530 | Star Trek: Academia da Frota Estelar (2026) | 1 temp. no TMDB, 1 no txt
+223601 | Amor na Real -> TMDB 223601 | Amor na Real (2023) | 1 temp. no TMDB, 1 no txt
+223668 | Diamantes Brutos -> TMDB 223668 | Diamantes Brutos (2023) | 1 temp. no TMDB, 1 no txt
+224035 | Dance Brothers -> TMDB 224035 | Dance Brothers (2023) | 1 temp. no TMDB, 1 no txt
+224263 | Stranger Things: Histórias de 85 -> TMDB 224263 | Stranger Things: Histórias de 85 (2026) | 2 temp. no TMDB, 2 no txt
+224710 | O Ultimato: Queer Love -> TMDB 224710 | O Ultimato: Queer Love (2023) | 2 temp. no TMDB, 1 no txt
+224920 | Casamento à moda judaica -> TMDB 224920 | Casamento à Moda Judaica (2023) | 1 temp. no TMDB, 1 no txt
+224941 | The Boroughs -> TMDB 224941 | The Boroughs (2026) | 1 temp. no TMDB, 1 no txt
+224981 | Kitti Katz -> TMDB 224981 | Kitti Katz (2023) | 1 temp. no TMDB, 1 no txt
+225152 | Barracuda Queens -> TMDB 225152 | Barracuda Queens (2023) | 2 temp. no TMDB, 1 no txt
+225171 | Pluribus -> TMDB 225171 | Pluribus (2025) | 1 temp. no TMDB, 1 no txt
+225180 | Samurai de Olhos Azuis -> TMDB 225180 | Samurai de Olhos Azuis (2023) | 2 temp. no TMDB, 1 no txt
+225351 | Busca Imediata: Pessoas Desaparecidas -> TMDB 225351 | Busca Imediata: Pessoas Desaparecidas (2023) | 2 temp. no TMDB, 1 no txt
+225647 | Boots -> TMDB 225647 | Boots (2025) | 1 temp. no TMDB, 1 no txt
+225780 | Deadloch -> TMDB 225780 | Deadloch (2023) | 2 temp. no TMDB, 2 no txt
+226404 | Tex Mex Motors -> TMDB 226404 | Tex Mex Motors (2023) | 2 temp. no TMDB, 1 no txt
+227004 | Irmãos Sun -> TMDB 227004 | Irmãos Sun (2024) | 1 temp. no TMDB, 1 no txt
+227114 | Butterfly -> TMDB 227114 | Agente Butterfly (2025) | 1 temp. no TMDB, 1 no txt
+227139 | Sobrevivendo em Grande Estilo -> TMDB 227139 | Sobrevivendo em Grande Estilo (2023) | 3 temp. no TMDB, 1 no txt
+227975 | Desejo Fatal -> TMDB 227975 | Desejo Fatal (2023) | 3 temp. no TMDB, 1 no txt
+228421 | Average Joe -> TMDB 228421 | Joe, um Cara Comum (2023) | 2 temp. no TMDB, 2 no txt
+228739 | Minha Casa Repaginada -> TMDB 228739 | Minha Casa Repaginada (2023) | 1 temp. no TMDB, 1 no txt
+229153 | Capitão Fall -> TMDB 229153 | Capitão Fall (2023) | 1 temp. no TMDB, 1 no txt
+229183 | Todo Mundo Ama Diamantes -> TMDB 229183 | Todos Amam Diamantes (2023) | 1 temp. no TMDB, 1 no txt
+229236 | Caso Jean Charles: Um Brasileiro Morto por Engano -> TMDB 229236 | Caso Jean Charles: Um Brasileiro Morto por Engano (2025) | 1 temp. no TMDB, 1 no txt
+229435 | Suplicium -> TMDB 229435 | Suplicium (2023) | 1 temp. no TMDB, 1 no txt
+229544 | Among Us -> TMDB 229544 | Among Us (2026) | 1 temp. no TMDB, 1 no txt
+229854 | Champion -> TMDB 229854 | Champion (2023) | 1 temp. no TMDB, 1 no txt
+230225 | Doce Mistério -> TMDB 230225 | Doce Mistério (2023) | 1 temp. no TMDB, 1 no txt
+230815 | The Big Nailed It Baking Challenge -> TMDB 230815 | Mandou Bem: Desafio dos Confeiteiros (2023) | 1 temp. no TMDB, 1 no txt
+231001 | Carême -> TMDB 231001 | Carême - O Rebelde da Culinária (2025) | 1 temp. no TMDB, 1 no txt
+231003 | Lazarus -> TMDB 231003 | Lazarus (2025) | 1 temp. no TMDB, 1 no txt
+231340 | The Killing Kind -> TMDB 231340 | The Killing Kind (2023) | 1 temp. no TMDB, 1 no txt
+231380 | 69 -> TMDB 231380 | Apartamento 6/9 (2023) | 1 temp. no TMDB, 1 no txt
+232811 | Encounters -> TMDB 232811 | Encontros Extraterrestres (2023) | 1 temp. no TMDB, 1 no txt
+233343 | Miseducation -> TMDB 233343 | Fora da Bolha (2023) | 1 temp. no TMDB, 1 no txt
+233629 | Bodies -> TMDB 233629 | Corpos (2023) | 1 temp. no TMDB, 1 no txt
+234239 | Tudo para ontem -> TMDB 234239 | Tudo pra Ontem (2023) | 1 temp. no TMDB, 1 no txt
+234721 | Mestres do Universo: A Revolução -> TMDB 234721 | Mestres do Universo: A Revolução (2024) | 1 temp. no TMDB, 1 no txt
+235228 | Virei Vampira -> TMDB 235228 | Virei Vampira (2023) | 1 temp. no TMDB, 2 no txt
+235300 | Tore -> TMDB 235300 | Tore (2023) | 1 temp. no TMDB, 1 no txt
+235350 | Suburræterna -> TMDB 235350 | Suburra Eterna (2023) | 1 temp. no TMDB, 1 no txt
+235441 | Sobrevivendo ao Paraíso -> TMDB 235441 | Sobrevivendo ao Paraíso (2023) | 1 temp. no TMDB, 1 no txt
+237 | Mortal Kombat: A Conquista -> TMDB 237 | Mortal Kombat: A Conquista (1998) | 1 temp. no TMDB, 1 no txt
+237247 | Oxen -> TMDB 237247 | Oxen (2023) | 2 temp. no TMDB, 2 no txt
+238557 | Família Analógica -> TMDB 238557 | Família Analógica (2023) | 1 temp. no TMDB, 1 no txt
+239826 | Ballard: Crimes Sem Resposta -> TMDB 239826 | Ballard: Crimes Sem Resposta (2025) | 2 temp. no TMDB, 1 no txt
+240667 | One Day -> TMDB 240667 | Um Dia (2024) | 1 temp. no TMDB, 1 no txt
+240740 | Scarpetta: Médica Legista -> TMDB 240740 | Scarpetta: Médica Legista (2026) | 1 temp. no TMDB, 1 no txt
+241882 | Ride or Die -> TMDB 241882 | Parceiras no Crime (2026) | 1 temp. no TMDB, 1 no txt
+242073 | Kübra -> TMDB 242073 | Kübra (2024) | 2 temp. no TMDB, 2 no txt
+242845 | American Nightmare -> TMDB 242845 | Um Pesadelo Americano (2024) | 1 temp. no TMDB, 1 no txt
+243200 | Animal -> TMDB 243200 | Animal (2025) | 3 temp. no TMDB, 1 no txt
+243954 | Motorheads: Velozes e Apaixonados -> TMDB 243954 | Motorheads: Velozes e Apaixonados (2025) | 1 temp. no TMDB, 1 no txt
+244416 | Malice -> TMDB 244416 | Maldade (2025) | 1 temp. no TMDB, 1 no txt
+245703 | Dept. Q -> TMDB 245703 | Dept. Q (2025) | 2 temp. no TMDB, 1 no txt
+247619 | Muito Esforçado -> TMDB 247619 | Muito Esforçado (2025) | 2 temp. no TMDB, 1 no txt
+247662 | Hotel Costiera -> TMDB 247662 | Hotel Costiera (2025) | 1 temp. no TMDB, 1 no txt
+248852 | UNTAMED -> TMDB 248852 | Indomável (2025) | 1 temp. no TMDB, 1 no txt
+249023 | Ao Norte do Norte -> TMDB 249023 | Ao Norte do Norte (2025) | 2 temp. no TMDB, 1 no txt
+249565 | The Good Daughter -> TMDB 249565 | The Good Daughter (2026) | 1 temp. no TMDB, 1 no txt
+250988 | House of Guinness -> TMDB 250988 | House of Guinness (2025) | 1 temp. no TMDB, 1 no txt
+251941 | St. Denis Medical -> TMDB 251941 | St. Denis Medical (2024) | 3 temp. no TMDB, 2 no txt
+253372 | O Instituto -> TMDB 253372 | O Instituto (2025) | 2 temp. no TMDB, 2 no txt
+253376 | The Girlfriend -> TMDB 253376 | A Namorada Ideal (2025) | 1 temp. no TMDB, 1 no txt
+253941 | The Paper -> TMDB 253941 | The Paper (2025) | 2 temp. no TMDB, 1 no txt
+254420 | Elle: Legalmente Loira -> TMDB 254420 | Elle: Legalmente Loira (2026) | 2 temp. no TMDB, 1 no txt
+254528 | O Falcão do Golfe -> TMDB 254528 | O Falcão do Golfe (2026) | 1 temp. no TMDB, 1 no txt
+255 | Hi Hi Puffy AmiYumi -> TMDB 255 | Hi Hi Puffy AmiYumi (2004) | 3 temp. no TMDB, 3 no txt
+255661 | Young Sherlock -> TMDB 255661 | Jovem Sherlock (2026) | 2 temp. no TMDB, 1 no txt
+255834 | Garfield -> TMDB 255834 | Garfield (2026) | 1 temp. no TMDB, 1 no txt
+2567 | Hércules -> TMDB 2567 | Hércules (1998) | 1 temp. no TMDB, 1 no txt
+256711 | The Rainmaker -> TMDB 256711 | The Rainmaker (2025) | 2 temp. no TMDB, 1 no txt
+258165 | East of Eden -> TMDB 258165 | A Leste do Éden (2026) | 1 temp. no TMDB, 1 no txt
+258230 | Desaparecida -> TMDB 258230 | Desaparecida (2026) | 1 temp. no TMDB, 1 no txt
+258989 | The Greatest -> TMDB 258989 | Muhammad Ali: O Maior (2026) | 1 temp. no TMDB, 1 no txt
+260458 | Adultos -> TMDB 260458 | Adultos (2025) | 3 temp. no TMDB, 2 no txt
+260471 | Shifting Gears -> TMDB 260471 | Reparos em Família (2025) | 3 temp. no TMDB, 2 no txt
+2660 | KND: A Turma do Bairro -> TMDB 2660 | KND: A Turma do Bairro (2002) | 6 temp. no TMDB, 5 no txt
+271855 | Sandokan -> TMDB 271855 | Sandokan (2025) | 1 temp. no TMDB, 1 no txt
+273247 | The Lowdown -> TMDB 273247 | Verdade Oculta (2025) | 2 temp. no TMDB, 1 no txt
+275139 | Fingida -> TMDB 275139 | Fingida (2026) | 1 temp. no TMDB, 1 no txt
+276643 | Film Club -> TMDB 276643 | Cineclube do Amor (2025) | 1 temp. no TMDB, 1 no txt
+278624 | Lucky -> TMDB 278624 | Lucky (2026) | 1 temp. no TMDB, 1 no txt
+280110 | Illegals -> TMDB 280110 | My Hero Academia: Vigilantes (2025) | 1 temp. no TMDB, 2 no txt
+280822 | 1983 -> TMDB 280822 | O Sonho dos Anos Dourados (2026) | 1 temp. no TMDB, 1 no txt
+283228 | Clássico americano -> TMDB 283228 | Clássico Americano (2026) | 1 temp. no TMDB, 1 no txt
+284725 | Inapropriados para o trabalho -> TMDB 284725 | Inapropriados Para O Trabalho (2026) | 1 temp. no TMDB, 1 no txt
+2855 | Caçadora de Relíquias -> TMDB 2855 | Caçadora de Relíquias (1999) | 3 temp. no TMDB, 3 no txt
+285807 | Nemesis -> TMDB 285807 | Nêmesis (2026) | 2 temp. no TMDB, 1 no txt
+287527 | Os Testamentos: Das Filhas de Gilead -> TMDB 287527 | Os Testamentos: Das Filhas de Gilead (2026) | 2 temp. no TMDB, 1 no txt
+288 | Mucha Lucha -> TMDB 288 | Mucha Lucha (2002) | 3 temp. no TMDB, 2 no txt
+289892 | O Chefe Infernal -> TMDB 289892 | Helluva Boss (2020) | 3 temp. no TMDB, 2 no txt
+290295 | Mating Season -> TMDB 290295 | Mating Season (2026) | 1 temp. no TMDB, 1 no txt
+291212 | Murder Drones -> TMDB 291212 | Murder Drones (2021) | 1 temp. no TMDB, 1 no txt
+291507 | O Corpo -> TMDB 291507 | O Corpo (2026) | 1 temp. no TMDB, 1 no txt
+292741 | Nocturne -> TMDB 292741 | Noturno (2026) | 1 temp. no TMDB, 1 no txt
+293607 | 100% -> TMDB 293607 | 100 Dias de Mentiras (2026) | 1 temp. no TMDB, 1 no txt
+293610 | X -> TMDB 293610 | Doctor X: A Máfia do Jaleco Branco (2026) | 1 temp. no TMDB, 1 no txt
+293808 | Marked -> TMDB 293808 | Marcada (2025) | 1 temp. no TMDB, 1 no txt
+298168 | Estilhaços -> TMDB 298168 | Estilhaços (2026) | 1 temp. no TMDB, 1 no txt
+298425 | The Lady -> TMDB 298425 | A Dama (2026) | 1 temp. no TMDB, 1 no txt
+301626 | A Tale of Two Cities -> TMDB 301626 | Um Conto de Duas Cidades (2026) | 1 temp. no TMDB, 1 no txt
+3043 | O Rato Esponja -> TMDB 3043 | O Rato Esponja (2005) | 3 temp. no TMDB, 1 no txt
+307423 | Domenica Montero -> TMDB 307423 | Domênica Montero (2025) | 1 temp. no TMDB, 1 no txt
+308 | Morangos com Açúcar -> TMDB 308 | Morangos com Açúcar (2003) | 9 temp. no TMDB, 5 no txt
+30958 | Charlie e Lola -> TMDB 30958 | Charlie e Lola (2005) | 4 temp. no TMDB, 1 no txt
+31109 | Ben 10: Supremacia Alienígena -> TMDB 31109 | Ben 10: Supremacia Alienígena (2010) | 2 temp. no TMDB, 2 no txt
+31356 | Big Time Rush -> TMDB 31356 | Big Time Rush (2009) | 4 temp. no TMDB, 4 no txt
+31628 | Par de Reis -> TMDB 31628 | Par de Reis (2010) | 3 temp. no TMDB, 3 no txt
+3200 | Mano a Mana -> TMDB 3200 | Mano a Mana (2000) | 3 temp. no TMDB, 3 no txt
+32022 | Ser Humano -> TMDB 32022 | Being Human (2011) | 4 temp. no TMDB, 2 no txt
+321221 | Minimum Wage -> TMDB 321221 | Salário Mínimo (2026) | 1 temp. no TMDB, 1 no txt
+321958 | Line of Fire -> TMDB 321958 | Line of Fire (2026) | 1 temp. no TMDB, 1 no txt
+32200 | Criminal Minds: Suspect Behavior -> TMDB 32200 | Mentes Criminosas: Conduta Suspeita (2011) | 1 temp. no TMDB, 1 no txt
+32315 | Titã Simbiônico -> TMDB 32315 | Titã Simbiônico (2010) | 1 temp. no TMDB, 1 no txt
+32547 | Anjo da Guarda -> TMDB 32547 | Anjo da Guarda (2010) | 3 temp. no TMDB, 2 no txt
+32608 | Alienígenas do Passado -> TMDB 32608 | Alienígenas do Passado (2010) | 22 temp. no TMDB, 17 no txt
+32716 | Os Guerreiros Wasabi -> TMDB 32716 | Os Guerreiros Wasabi (2011) | 4 temp. no TMDB, 4 no txt
+32856 | Bela, a Feia -> TMDB 32856 | Bela, a Feia (2009) | 1 temp. no TMDB, 1 no txt
+32858 | Neighbors from Hell -> TMDB 32858 | Neighbors from Hell (2010) | 1 temp. no TMDB, 1 no txt
+32955 | A Mulher Perfeita -> TMDB 32955 | La mujer perfecta (2010) | 1 temp. no TMDB, 1 no txt
+32997 | Dual Survival -> TMDB 32997 | Desafio em Dose Dupla (2010) | 9 temp. no TMDB, 9 no txt
+333101 | Treasure Island -> TMDB 333101 | A Ilha do Tesouro (2026) | 1 temp. no TMDB, 1 no txt
+33623 | Os Vingadores: Os Super-Heróis Mais Poderosos da Terra -> TMDB 33623 | Os Vingadores: Os Super-Heróis Mais Poderosos da Terra (2010) | 2 temp. no TMDB, 2 no txt
+33907 | Downton Abbey -> TMDB 33907 | Downton Abbey (2010) | 6 temp. no TMDB, 6 no txt
+34415 | The Killing - Além de um Crime -> TMDB 34415 | The Killing - Além de um Crime (2011) | 4 temp. no TMDB, 4 no txt
+34634 | Gold Rush -> TMDB 34634 | Febre do Ouro (2010) | 17 temp. no TMDB, 14 no txt
+3470 | Mestres do Terror -> TMDB 3470 | Mestres do Terror (2005) | 2 temp. no TMDB, 1 no txt
+3500 | RBD: La Familia -> TMDB 3500 | RBD: A Família (2007) | 1 temp. no TMDB, 1 no txt
+35254 | Castelo Rá-Tim-Bum -> TMDB 35254 | Castelo Rá-Tim-Bum (1994) | 1 temp. no TMDB, 1 no txt
+35299 | Supah Ninjas -> TMDB 35299 | Supah Ninjas (2011) | 2 temp. no TMDB, 2 no txt
+35404 | Éramos Seis -> TMDB 35404 | Éramos Seis (1994) | 1 temp. no TMDB, 1 no txt
+37632 | Switched at Birth -> TMDB 37632 | Trocadas na Maternidade (2011) | 5 temp. no TMDB, 1 no txt
+3787 | Chaotic -> TMDB 3787 | Chaotic (2006) | 3 temp. no TMDB, 2 no txt
+3902 | Shaun, o Carneiro -> TMDB 3902 | Shaun, o Carneiro (2007) | 6 temp. no TMDB, 5 no txt
+39034 | How to Rock -> TMDB 39034 | How to Rock (2012) | 1 temp. no TMDB, 1 no txt
+39259 | Pan Am -> TMDB 39259 | Pan Am (2011) | 1 temp. no TMDB, 1 no txt
+39659 | Tiger & Bunny -> TMDB 39659 | TIGER & BUNNY (2011) | 2 temp. no TMDB, 2 no txt
+39898 | Kung Fu Panda: Lendas do Dragão Guerreiro -> TMDB 39898 | Kung Fu Panda: Lendas do Dragão Guerreiro (2011) | 3 temp. no TMDB, 3 no txt
+39957 | Perception: Truques da Mente -> TMDB 39957 | Perception: Truques da Mente (2012) | 3 temp. no TMDB, 3 no txt
+40064 | Black Dynamite -> TMDB 40064 | Black Dynamite (2012) | 2 temp. no TMDB, 2 no txt
+4028 | Legião dos Super-Heróis -> TMDB 4028 | Legião dos Super Heróis (2006) | 2 temp. no TMDB, 2 no txt
+40330 | Rosa Fogo -> TMDB 40330 | Rosa Fogo (2011) | 1 temp. no TMDB, 1 no txt
+40351 | Lanterna Verde: A Série Animada -> TMDB 40351 | Lanterna Verde: A Série Animada (2011) | 1 temp. no TMDB, 1 no txt
+40403 | Miss XV -> TMDB 40403 | Miss XV: BFF (2012) | 1 temp. no TMDB, 1 no txt
+41676 | A Sombra do Batman -> TMDB 41676 | A Sombra do Batman (2013) | 1 temp. no TMDB, 1 no txt
+4184 | A Usurpadora -> TMDB 4184 | A Usurpadora (1998) | 1 temp. no TMDB, 1 no txt
+42350 | Por Ela Sou Eva -> TMDB 42350 | Por Ela Sou Eva (2012) | 1 temp. no TMDB, 1 no txt
+42368 | Lilyhammer -> TMDB 42368 | Lilyhammer (2012) | 3 temp. no TMDB, 3 no txt
+42531 | Powers -> TMDB 42531 | Powers (2015) | 2 temp. no TMDB, 2 no txt
+4344 | Éden -> TMDB 4344 | Esquadrão Resgate (2004) | 7 temp. no TMDB, 7 no txt
+43856 | Mistresses -> TMDB 43856 | Amantes Revoltadas (2013) | 4 temp. no TMDB, 3 no txt
+43901 | Longmire: O Xerife -> TMDB 43901 | Longmire: O Xerife (2012) | 6 temp. no TMDB, 6 no txt
+4392 | Amor Imenso -> TMDB 4392 | Amor Imenso (2006) | 5 temp. no TMDB, 5 no txt
+44169 | Brickleberry -> TMDB 44169 | Brickleberry (2012) | 3 temp. no TMDB, 3 no txt
+44242 | Devious Maids -> TMDB 44242 | Criadas e Malvadas (2013) | 4 temp. no TMDB, 4 no txt
+44457 | Vegas -> TMDB 44457 | Vegas (2012) | 1 temp. no TMDB, 1 no txt
+446 | A Vida e Aventuras de Juniper Lee -> TMDB 446 | A Vida e Aventuras de Juniper Lee (2005) | 3 temp. no TMDB, 3 no txt
+4477 | Becker -> TMDB 4477 | Becker (1998) | 6 temp. no TMDB, 6 no txt
+44840 | Mob City -> TMDB 44840 | Mob City (2013) | 1 temp. no TMDB, 1 no txt
+44949 | Marido de Aluguel -> TMDB 44949 | Marido de Aluguel (2013) | 1 temp. no TMDB, 1 no txt
+44977 | Lynch -> TMDB 44977 | Lynch (2012) | 2 temp. no TMDB, 2 no txt
+4508 | Projeto Zeta -> TMDB 4508 | Projeto Zeta (2001) | 2 temp. no TMDB, 2 no txt
+45760 | Bicho do Mato -> TMDB 45760 | Bicho do Mato (2006) | 1 temp. no TMDB, 1 no txt
+46028 | Garota Conhece o Mundo -> TMDB 46028 | Garota Conhece o Mundo (2014) | 3 temp. no TMDB, 3 no txt
+4610 | Hannah Montana -> TMDB 4610 | Hannah Montana (2006) | 4 temp. no TMDB, 4 no txt
+4618 | Day Break -> TMDB 4618 | Day Break (2006) | 1 temp. no TMDB, 1 no txt
+4619 | Blade: A Série -> TMDB 4619 | Blade: A Série (2006) | 1 temp. no TMDB, 1 no txt
+4623 | A Nova Escola do Imperador -> TMDB 4623 | A Nova Escola do Imperador (2006) | 2 temp. no TMDB, 2 no txt
+46759 | Meu Amigãozão -> TMDB 46759 | Meu AmigãoZão (2010) | 2 temp. no TMDB, 2 no txt
+46928 | Princesinha Sofia -> TMDB 46928 | Princesinha Sofia (2013) | 4 temp. no TMDB, 4 no txt
+46974 | Max Steel -> TMDB 46974 | Max Steel (2013) | 2 temp. no TMDB, 2 no txt
+46994 | Slugterrâneo -> TMDB 46994 | Slugterrâneo (2012) | 4 temp. no TMDB, 5 no txt
+46995 | Motorcity -> TMDB 46995 | Motorcity (2012) | 1 temp. no TMDB, 1 no txt
+47141 | The Bridge -> TMDB 47141 | A Ponte (2013) | 2 temp. no TMDB, 2 no txt
+472 | Megas XLR -> TMDB 472 | Megas XLR (2004) | 2 temp. no TMDB, 2 no txt
+47663 | The Ark -> TMDB 47663 | A Arca (2023) | 3 temp. no TMDB, 2 no txt
+4784 | Mulher-Aranha -> TMDB 4784 | Mulher-Aranha (1979) | 1 temp. no TMDB, 1 no txt
+47907 | Extraordinary -> TMDB 47907 | Extraordinária (2023) | 2 temp. no TMDB, 2 no txt
+4900 | Segredos da Bruxinha Sabrina -> TMDB 4900 | Segredos da Bruxinha Sabrina (2003) | 1 temp. no TMDB, 1 no txt
+4920 | Damages -> TMDB 4920 | Damages (2007) | 5 temp. no TMDB, 5 no txt
+49933 | Ruhun Duymaz -> TMDB 49933 | Sua Alma Não Escuta (2023) | 1 temp. no TMDB, 1 no txt
+51370 | Resurrection -> TMDB 51370 | Ressurreição (2014) | 2 temp. no TMDB, 2 no txt
+51704 | Defiance -> TMDB 51704 | Defiance (2013) | 3 temp. no TMDB, 3 no txt
+52814 | Halo -> TMDB 52814 | Halo (2022) | 2 temp. no TMDB, 2 no txt
+54613 | Cachito do Céu -> TMDB 54613 | Cachito do Ceu (2012) | 1 temp. no TMDB, 1 no txt
+54653 | Siberia -> TMDB 54653 | Siberia (2013) | 1 temp. no TMDB, 1 no txt
+54671 | Penny Dreadful -> TMDB 54671 | Penny Dreadful (2014) | 3 temp. no TMDB, 3 no txt
+57311 | Preamar -> TMDB 57311 | Preamar (2012) | 1 temp. no TMDB, 1 no txt
+57478 | NASA's Unexplained Files -> TMDB 57478 | Segredos da NASA (2012) | 6 temp. no TMDB, 6 no txt
+58450 | O Que a Vida Me Roubou -> TMDB 58450 | O Que a Vida Me Roubou (2013) | 1 temp. no TMDB, 1 no txt
+58593 | Uma Alma, Duas Caras -> TMDB 58593 | Uma Alma, duas caras (2012) | 1 temp. no TMDB, 1 no txt
+58832 | Largados e Pelados -> TMDB 58832 | Largados e Pelados (2013) | 19 temp. no TMDB, 12 no txt
+58937 | Masters of Sex -> TMDB 58937 | Masters of Sex (2013) | 4 temp. no TMDB, 3 no txt
+59309 | Fudêncio e Seus Amigos -> TMDB 59309 | Fudêncio e Seus Amigos (2005) | 6 temp. no TMDB, 5 no txt
+59659 | Halt and Catch Fire -> TMDB 59659 | Halt and Catch Fire (2014) | 4 temp. no TMDB, 4 no txt
+6040 | Ben 10: Força Alienígena -> TMDB 6040 | Ben 10: Força Alienígena (2008) | 3 temp. no TMDB, 3 no txt
+60556 | Fome de Loba -> TMDB 60556 | Fome de Loba (2014) | 3 temp. no TMDB, 3 no txt
+60622 | Fargo -> TMDB 60622 | Fargo (2014) | 5 temp. no TMDB, 5 no txt
+60642 | Que Pobres Tão Ricos -> TMDB 60642 | Que Pobres tão Ricos (2013) | 1 temp. no TMDB, 1 no txt
+60655 | Derek -> TMDB 60655 | Derek (2013) | 2 temp. no TMDB, 3 no txt
+607 | As Meninas Superpoderosas -> TMDB 607 | As Meninas Superpoderosas (1998) | 6 temp. no TMDB, 6 no txt
+60789 | Monstros vs. Alienígenas -> TMDB 60789 | Monstros vs. Alienígenas (2013) | 1 temp. no TMDB, 1 no txt
+60839 | Broad City -> TMDB 60839 | Broad City (2014) | 5 temp. no TMDB, 5 no txt
+60998 | Jovens Bruxas -> TMDB 60998 | Every Witch Way (2014) | 4 temp. no TMDB, 4 no txt
+61367 | Os Mistérios de Laura -> TMDB 61367 | Os Mistérios de Laura (2014) | 2 temp. no TMDB, 2 no txt
+61593 | Mr. Pickles -> TMDB 61593 | Mr. Pickles (2014) | 4 temp. no TMDB, 3 no txt
+62017 | O Homem do Castelo Alto -> TMDB 62017 | O Homem do Castelo Alto (2015) | 4 temp. no TMDB, 4 no txt
+62187 | Guia Feminino do Divórcio -> TMDB 62187 | Guia Feminino do Divórcio (2014) | 5 temp. no TMDB, 5 no txt
+62211 | Sonic Boom -> TMDB 62211 | Sonic Boom (2014) | 2 temp. no TMDB, 2 no txt
+62391 | Chef's Table -> TMDB 62391 | Chef's Table (2015) | 7 temp. no TMDB, 6 no txt
+62413 | Agentes Espaciais -> TMDB 62413 | Killjoys (2015) | 5 temp. no TMDB, 3 no txt
+62417 | Emerald City -> TMDB 62417 | Cidade das Esmeraldas (2017) | 1 temp. no TMDB, 1 no txt
+62668 | Lovesick -> TMDB 62668 | Lovesick (2014) | 3 temp. no TMDB, 3 no txt
+62689 | Império de Sangue -> TMDB 62689 | Império de Sangue (2015) | 1 temp. no TMDB, 1 no txt
+62822 | Humans -> TMDB 62822 | Humans (2015) | 3 temp. no TMDB, 2 no txt
+62858 | Colony -> TMDB 62858 | Colony (2016) | 3 temp. no TMDB, 3 no txt
+62904 | Uma Pitada de Magia -> TMDB 62904 | Uma Pitada de Magia (2016) | 3 temp. no TMDB, 3 no txt
+63007 | Guia de um Gamer para Quase Tudo -> TMDB 63007 | Guia de um Gamer Para Quase Tudo (2015) | 2 temp. no TMDB, 1 no txt
+63038 | 100 Coisas para Fazer Antes do High School -> TMDB 63038 | 100 Coisas Para Fazer Antes do High School (2014) | 1 temp. no TMDB, 1 no txt
+63054 | Perdidos em Oz -> TMDB 63054 | Perdidos em Oz (2015) | 1 temp. no TMDB, 2 no txt
+63161 | Crazy Ex-Girlfriend -> TMDB 63161 | Crazy Ex-Girlfriend (2015) | 4 temp. no TMDB, 4 no txt
+63401 | Ursos Sem Curso -> TMDB 63401 | Ursos Sem Curso (2015) | 4 temp. no TMDB, 4 no txt
+63407 | Meu Coração é Teu -> TMDB 63407 | Meu Coração é Teu (2014) | 2 temp. no TMDB, 1 no txt
+6396 | Kassandra -> TMDB 6396 | Kassandra (1992) | 5 temp. no TMDB, 1 no txt
+64043 | Casual -> TMDB 64043 | Casual (2015) | 4 temp. no TMDB, 2 no txt
+64122 | As Crônicas de Shannara -> TMDB 64122 | As Crônicas de Shannara (2016) | 2 temp. no TMDB, 2 no txt
+64150 | Underground -> TMDB 64150 | Underground - Uma História de Resistência (2016) | 2 temp. no TMDB, 2 no txt
+64199 | Sneaky Pete -> TMDB 64199 | Sneaky Pete (2015) | 3 temp. no TMDB, 3 no txt
+64228 | Que Legal, Scooby-Doo! -> TMDB 64228 | Que Legal, Scooby-Doo! (2015) | 2 temp. no TMDB, 2 no txt
+64264 | Game Shakers -> TMDB 64264 | Game Shakers (2015) | 3 temp. no TMDB, 3 no txt
+64396 | Patriot -> TMDB 64396 | O Patriota (2015) | 2 temp. no TMDB, 2 no txt
+64439 | Making a Murderer -> TMDB 64439 | Making a Murderer (2015) | 2 temp. no TMDB, 2 no txt
+64447 | South of Hell: Caçadores de Demônios -> TMDB 64447 | South of Hell - Caçadores de Demônios (2015) | 1 temp. no TMDB, 1 no txt
+64481 | Criminal Minds: Beyond Borders -> TMDB 64481 | Criminal Minds: Beyond Borders (2016) | 2 temp. no TMDB, 2 no txt
+64572 | Alvinnn! E Os Esquilos -> TMDB 64572 | Alvinnn!!! E os Esquilos (2015) | 5 temp. no TMDB, 1 no txt
+64752 | A Guarda do Leão -> TMDB 64752 | A Guarda do Leão (2016) | 3 temp. no TMDB, 3 no txt
+64872 | SAF3 - Força de Resgate -> TMDB 64872 | SAF3: Força de Resgate (2013) | 1 temp. no TMDB, 1 no txt
+65016 | Descendentes: Mundo de Vilões -> TMDB 65016 | Descendentes: Mundo de Vilões (2015) | 2 temp. no TMDB, 1 no txt
+65152 | Degrassi: Next Class -> TMDB 65152 | Degrassi: Next Class (2016) | 4 temp. no TMDB, 4 no txt
+65876 | Escola de Rock -> TMDB 65876 | Escola do Rock (2016) | 3 temp. no TMDB, 3 no txt
+66292 | Big Little Lies -> TMDB 66292 | Big Little Lies (2017) | 2 temp. no TMDB, 2 no txt
+66357 | Secret City -> TMDB 66357 | Cidade Secreta (2016) | 2 temp. no TMDB, 1 no txt
+66497 | Ciência de Tudo com Stephen Hawking -> TMDB 66497 | Ciência de Tudo com Stephen Hawking (2016) | 1 temp. no TMDB, 1 no txt
+66551 | The Mick -> TMDB 66551 | The Mick (2017) | 2 temp. no TMDB, 2 no txt
+66556 | Wrecked -> TMDB 66556 | Wrecked (2016) | 3 temp. no TMDB, 3 no txt
+66558 | Voltron: O Defensor Lendário -> TMDB 66558 | Voltron: O Defensor Lendario (2016) | 8 temp. no TMDB, 8 no txt
+66620 | I'm Dying Up Here -> TMDB 66620 | I'm Dying Up Here (2017) | 2 temp. no TMDB, 2 no txt
+6673 | As Trapalhadas de Flapjack -> TMDB 6673 | As Trapalhadas de Flapjack (2008) | 3 temp. no TMDB, 1 no txt
+66762 | LoliRock -> TMDB 66762 | LoliRock (2014) | 3 temp. no TMDB, 1 no txt
+670 | Baby Looney Tunes -> TMDB 670 | Baby Looney Tunes (2002) | 2 temp. no TMDB, 2 no txt
+67119 | Notorious -> TMDB 67119 | Notorious (2016) | 1 temp. no TMDB, 1 no txt
+67148 | Haters Back Off! -> TMDB 67148 | Haters Back Off (2016) | 2 temp. no TMDB, 2 no txt
+67232 | The Son -> TMDB 67232 | O Filho (2017) | 2 temp. no TMDB, 2 no txt
+67416 | Historietas Assombradas -> TMDB 67416 | Historietas Assombradas (Para Crianças Malcriadas) (2013) | 2 temp. no TMDB, 2 no txt
+67683 | Travelers -> TMDB 67683 | Travelers (2016) | 3 temp. no TMDB, 3 no txt
+67744 | Caçador de Mentes -> TMDB 67744 | MINDHUNTER (2017) | 2 temp. no TMDB, 2 no txt
+67780 | Easy -> TMDB 67780 | Easy (2016) | 3 temp. no TMDB, 3 no txt
+679 | Duelo Xiaolin -> TMDB 679 | Duelo Xiaolin (2003) | 3 temp. no TMDB, 1 no txt
+67925 | The Last Tycoon -> TMDB 67925 | O Último Magnata (2017) | 1 temp. no TMDB, 1 no txt
+68295 | Ben 10 -> TMDB 68295 | Ben 10 (2016) | 4 temp. no TMDB, 4 no txt
+68304 | Grandes Mitos Gregos -> TMDB 68304 | Grandes Mitos Gregos (2016) | 3 temp. no TMDB, 1 no txt
+68435 | Skylanders Academy -> TMDB 68435 | Skylanders Academy (2016) | 3 temp. no TMDB, 3 no txt
+68569 | Anne+ -> TMDB 68569 | Mãe (2016) | 1 temp. no TMDB, 1 no txt
+68708 | Império Romano -> TMDB 68708 | Império Romano (2016) | 3 temp. no TMDB, 3 no txt
+68737 | Regal Academy -> TMDB 68737 | Regal Academy (2016) | 2 temp. no TMDB, 2 no txt
+68780 | Star -> TMDB 68780 | Star (2016) | 3 temp. no TMDB, 3 no txt
+688 | West Wing: Nos Bastidores do Poder -> TMDB 688 | West Wing: Nos Bastidores do Poder (1999) | 7 temp. no TMDB, 3 no txt
+68915 | Still Star-Crossed -> TMDB 68915 | Still Star-Crossed (2017) | 1 temp. no TMDB, 1 no txt
+69692 | Ouro Verde -> TMDB 69692 | Ouro Verde (2017) | 1 temp. no TMDB, 2 no txt
+69886 | Ultimate Beastmaster -> TMDB 69886 | Ultimate Beastmaster (2017) | 3 temp. no TMDB, 3 no txt
+69889 | Amor e Trapaças -> TMDB 69889 | Amor e Trapaças (2017) | 2 temp. no TMDB, 2 no txt
+69925 | Pesadelo na Cozinha -> TMDB 69925 | Pesadelo na Cozinha (2017) | 5 temp. no TMDB, 4 no txt
+70177 | Abstract: The Art of Design -> TMDB 70177 | Abstrato: A Arte do Design (2017) | 2 temp. no TMDB, 1 no txt
+70390 | Somewhere Between -> TMDB 70390 | Somewhere Between (2017) | 1 temp. no TMDB, 1 no txt
+70513 | Salvation -> TMDB 70513 | Salvation (2017) | 2 temp. no TMDB, 2 no txt
+7072 | As Tontas Não Vão ao Céu -> TMDB 7072 | As Tontas Não Vão ao Céu (2008) | 1 temp. no TMDB, 1 no txt
+70897 | Ingobernable -> TMDB 70897 | Ingovernável (2017) | 2 temp. no TMDB, 2 no txt
+71411 | El Chapo -> TMDB 71411 | El Chapo (2017) | 3 temp. no TMDB, 3 no txt
+71806 | Valor -> TMDB 71806 | Valor (2017) | 1 temp. no TMDB, 1 no txt
+71887 | Marlon -> TMDB 71887 | Marlon (2017) | 2 temp. no TMDB, 2 no txt
+71915 | Belas Maldições -> TMDB 71915 | Belas Maldições (2019) | 3 temp. no TMDB, 3 no txt
+72313 | Dá Licença, Saúde -> TMDB 72313 | Dá Licença, Saúde (2017) | 2 temp. no TMDB, 2 no txt
+7235 | Testemunha Ocular -> TMDB 7235 | Testemunha Ocular (2008) | 5 temp. no TMDB, 5 no txt
+72389 | A Família Urso -> TMDB 72389 | A Família Urso (1962) | 1 temp. no TMDB, 1 no txt
+72462 | Free Rein -> TMDB 72462 | Zoe e Raven (2017) | 3 temp. no TMDB, 3 no txt
+72633 | She's Gotta Have It -> TMDB 72633 | Ela Quer Tudo (2017) | 2 temp. no TMDB, 2 no txt
+72745 | Instinct -> TMDB 72745 | Instinct (2018) | 2 temp. no TMDB, 2 no txt
+72748 | Strike! -> TMDB 72748 | C. B. Strike (2017) | 7 temp. no TMDB, 4 no txt
+73178 | The Long Road Home -> TMDB 73178 | The Long Road Home (2017) | 1 temp. no TMDB, 1 no txt
+73411 | Maniac -> TMDB 73411 | Maniac (2018) | 1 temp. no TMDB, 1 no txt
+73467 | Godless -> TMDB 73467 | Godless (2017) | 1 temp. no TMDB, 1 no txt
+73506 | Dolunay -> TMDB 73506 | Dolunay (2017) | 1 temp. no TMDB, 1 no txt
+73602 | Greenhouse Academy -> TMDB 73602 | Greenhouse Academy (2017) | 4 temp. no TMDB, 4 no txt
+73698 | I Am Frankie -> TMDB 73698 | I Am Frankie (2017) | 2 temp. no TMDB, 2 no txt
+73945 | Zak Storm -> TMDB 73945 | Zak Storm (2016) | 1 temp. no TMDB, 1 no txt
+74428 | Rosário -> TMDB 74428 | Rosario Tijeras (2016) | 5 temp. no TMDB, 1 no txt
+7486 | Aaron Stone -> TMDB 7486 | Aaron Stone (2009) | 2 temp. no TMDB, 1 no txt
+75116 | Stretch Armstrong e os Guerreiros Flex -> TMDB 75116 | Stretch Armstrong e os Guerreiros Flex (2017) | 2 temp. no TMDB, 2 no txt
+75419 | Esquadrão de Cavaleiros -> TMDB 75419 | Esquadrão de Cavaleiros (2018) | 2 temp. no TMDB, 2 no txt
+75666 | McMafia -> TMDB 75666 | McMafia (2018) | 1 temp. no TMDB, 1 no txt
+75868 | Drama Total: A Nova Ilha -> TMDB 75868 | Drama Total  Só Estrelas (2014) | 2 temp. no TMDB, 2 no txt
+75944 | Mosaic -> TMDB 75944 | Mosaic (2018) | 1 temp. no TMDB, 1 no txt
+76123 | Fate/Extra Last Encore -> TMDB 76123 | Fate/EXTRA Last Encore (2018) | 1 temp. no TMDB, 1 no txt
+76153 | Rotten -> TMDB 76153 | Rotten (2018) | 2 temp. no TMDB, 2 no txt
+76534 | As Aventuras de Kid Danger -> TMDB 76534 | As Aventuras de Kid Danger (2018) | 1 temp. no TMDB, 1 no txt
+77238 | Kamen Rider - O Cavaleiro Dragão -> TMDB 77238 | Kamen Rider: O Cavaleiro Dragão (2008) | 1 temp. no TMDB, 1 no txt
+77341 | Inimigo Íntimo -> TMDB 77341 | Inimigo Íntimo (2018) | 2 temp. no TMDB, 2 no txt
+78173 | Dragões: Corrida até o Limite -> TMDB 78173 | Dragões: Corrida até o Limite (2015) | 6 temp. no TMDB, 6 no txt
+78183 | Nightflyers -> TMDB 78183 | Nightflyers (2018) | 1 temp. no TMDB, 1 no txt
+78375 | A Canção Perdida -> TMDB 78375 | Lost Song (2018) | 1 temp. no TMDB, 1 no txt
+7869 | Os Pinguins de Madagascar -> TMDB 7869 | Os Pinguins de Madagascar (2008) | 3 temp. no TMDB, 3 no txt
+78938 | Pequenos Espiões: Missão Crítica -> TMDB 78938 | Pequenos Espiões: Missão Crítica (2018) | 2 temp. no TMDB, 1 no txt
+78976 | De Férias com o Ex -> TMDB 78976 | De Férias com o Ex EUA (2018) | 6 temp. no TMDB, 4 no txt
+79005 | Dietland -> TMDB 79005 | Dietland (2018) | 1 temp. no TMDB, 1 no txt
+79061 | O Mundo de Greg -> TMDB 79061 | O Mundo de Greg (2018) | 6 temp. no TMDB, 4 no txt
+79085 | O Clube das Divorciadas -> TMDB 79085 | O Clube das Divorciadas (2019) | 3 temp. no TMDB, 3 no txt
+80560 | Sirius the Jaeger -> TMDB 80560 | Sirius the Jaeger (2018) | 1 temp. no TMDB, 1 no txt
+81026 | O Despertar das Tartarugas Ninja -> TMDB 81026 | O Despertar das Tartarugas Ninja (2018) | 2 temp. no TMDB, 1 no txt
+81290 | O Método Kominsky -> TMDB 81290 | O Método Kominsky (2018) | 3 temp. no TMDB, 3 no txt
+81322 | A Mulher do Viajante no Tempo -> TMDB 81322 | A Mulher do Viajante no Tempo (2022) | 1 temp. no TMDB, 1 no txt
+81337 | Sou um Assassino -> TMDB 81337 | Sou um Assassino (2018) | 6 temp. no TMDB, 5 no txt
+81340 | Investigação Criminal -> TMDB 81340 | Investigação Criminal (2012) | 12 temp. no TMDB, 1 no txt
+81559 | Apocalipse V -> TMDB 81559 | Apocalipse V (2019) | 1 temp. no TMDB, 1 no txt
+81723 | A Idade Dourada -> TMDB 81723 | A Idade Dourada (2022) | 5 temp. no TMDB, 1 no txt
+81942 | Proven Innocent -> TMDB 81942 | Proven Innocent (2019) | 1 temp. no TMDB, 1 no txt
+82256 | Bake It Like Buddy -> TMDB 82256 | Deu Bolo! com Buddy Valastro (2018) | 1 temp. no TMDB, 1 no txt
+82411 | La venganza de los ex -> TMDB 82411 | La venganza de los Ex (2018) | 1 temp. no TMDB, 4 no txt
+82653 | Bless the Harts -> TMDB 82653 | Bless the Harts (2019) | 2 temp. no TMDB, 2 no txt
+83015 | Mundo em Chamas -> TMDB 83015 | Mundo em Chamas (2019) | 2 temp. no TMDB, 2 no txt
+83109 | Medal of Honor -> TMDB 83109 | Medalha de Honra (2018) | 1 temp. no TMDB, 1 no txt
+83880 | Nosso Planeta -> TMDB 83880 | Nosso Planeta (2019) | 2 temp. no TMDB, 2 no txt
+8392 | O Marinheiro Popeye -> TMDB 8392 | O Marinheiro Popeye (1960) | 2 temp. no TMDB, 1 no txt
+84112 | Hache -> TMDB 84112 | Hache (2019) | 2 temp. no TMDB, 2 no txt
+84552 | Death by Magic -> TMDB 84552 | Mágica Mortal (2018) | 1 temp. no TMDB, 1 no txt
+84584 | Dollface -> TMDB 84584 | Dollface (2019) | 2 temp. no TMDB, 2 no txt
+84751 | Criadores de Supercarros -> TMDB 84751 | Criadores de Supercarros (2016) | 2 temp. no TMDB, 2 no txt
+84777 | Sunderland Até Morrer -> TMDB 84777 | Sunderland Até Morrer (2018) | 3 temp. no TMDB, 3 no txt
+84880 | Now Apocalypse -> TMDB 84880 | Now Apocalypse (2019) | 1 temp. no TMDB, 1 no txt
+84915 | Tal Sydney, Tal Max -> TMDB 84915 | Tal Sydney, Tal Max (2019) | 3 temp. no TMDB, 3 no txt
+85077 | The Chosen -> TMDB 85077 | The Chosen: Os Escolhidos (2019) | 7 temp. no TMDB, 6 no txt
+85202 | Ordem na Casa com Marie Kondo -> TMDB 85202 | Ordem na Casa com Marie Kondo (2019) | 1 temp. no TMDB, 1 no txt
+85349 | Amphibia -> TMDB 85349 | Amphibia (2019) | 3 temp. no TMDB, 3 no txt
+85385 | L.A.'s Finest: Unidas Contra o Crime -> TMDB 85385 | L.A.'s Finest: Unidas contra o Crime (2019) | 2 temp. no TMDB, 2 no txt
+85837 | Rust Valley Restorers -> TMDB 85837 | Restauradores de Rust Valley (2018) | 5 temp. no TMDB, 3 no txt
+85904 | A Ilha da Tentação - EUA -> TMDB 85904 | Ilha da Tentação (2019) | 5 temp. no TMDB, 4 no txt
+8616 | Total Drama Action -> TMDB 8616 | Ilha dos Desafios Luzes, Drama, Ação! (2009) | 1 temp. no TMDB, 1 no txt
+86165 | Four More Shots Please -> TMDB 86165 | Mais Quatro Doses, Por Favor! (2019) | 4 temp. no TMDB, 3 no txt
+86189 | Betty em Nova York -> TMDB 86189 | Betty em Nova York (2019) | 1 temp. no TMDB, 1 no txt
+8624 | Eastbound & Down -> TMDB 8624 | Eastbound & Down (2009) | 4 temp. no TMDB, 4 no txt
+86256 | Divina, está en tu corazón -> TMDB 86256 | Divina, está en tu corazón (2017) | 1 temp. no TMDB, 1 no txt
+87547 | Lego Friends: Girls on A Mission -> TMDB 87547 | LEGO Friends: Meninas em Missão (2018) | 4 temp. no TMDB, 4 no txt
+87917 | For All Mankind -> TMDB 87917 | For All Mankind (2019) | 5 temp. no TMDB, 5 no txt
+88367 | Scooby-Doo e Adivinha Quem? -> TMDB 88367 | Scooby-Doo e Convidados (2019) | 2 temp. no TMDB, 1 no txt
+89092 | Barbie Dreamhouse Adventures -> TMDB 89092 | Barbie: Dreamhouse Adventures (2018) | 3 temp. no TMDB, 3 no txt
+89214 | A Culpa é do Cabral -> TMDB 89214 | A Culpa é do Cabral (2016) | 13 temp. no TMDB, 12 no txt
+89453 | Heidi, Bem-Vinda à Casa -> TMDB 89453 | Heidi, Bem-Vinda à Casa (2017) | 2 temp. no TMDB, 1 no txt
+89456 | Primal -> TMDB 89456 | Primal (2019) | 4 temp. no TMDB, 2 no txt
+89557 | The Chef Show -> TMDB 89557 | The Chef Show (2019) | 2 temp. no TMDB, 2 no txt
+90296 | Tokyo Vice -> TMDB 90296 | Tokyo Vice (2022) | 2 temp. no TMDB, 1 no txt
+90302 | Her Yerde Sen -> TMDB 90302 | Outra Vez Você (2019) | 1 temp. no TMDB, 1 no txt
+90481 | Amar Depois de Amar -> TMDB 90481 | Amar Depois de Amar (2019) | 1 temp. no TMDB, 1 no txt
+90591 | Pecado mortal -> TMDB 90591 | Pecado Mortal (2013) | 1 temp. no TMDB, 1 no txt
+90725 | Exhibit A -> TMDB 90725 | Provas Suspeitas (2019) | 1 temp. no TMDB, 1 no txt
+90802 | Sandman -> TMDB 90802 | Sandman (2022) | 2 temp. no TMDB, 2 no txt
+90870 | Wu-Tang: An American Saga -> TMDB 90870 | Wu-Tang: An American Saga (2019) | 3 temp. no TMDB, 3 no txt
+91405 | Sabores Extremos com Gordon Ramsay -> TMDB 91405 | Sabores Extremos com Gordon Ramsay (2019) | 4 temp. no TMDB, 3 no txt
+91540 | Ilha Rá-Tim-Bum -> TMDB 91540 | Ilha Rá-Tim-Bum (2002) | 1 temp. no TMDB, 1 no txt
+92204 | Spirit Riding Free: Pony Tales -> TMDB 92204 | Spirit - Cavalgando Livre: Pequenas Grandes Aventuras (2019) | 2 temp. no TMDB, 2 no txt
+92926 | Criminal: Reino Unido -> TMDB 92926 | Criminal - Reino Unido (2019) | 2 temp. no TMDB, 2 no txt
+93421 | A Impostora -> TMDB 93421 | A Impostora (2016) | 2 temp. no TMDB, 1 no txt
+93514 | Explicando - A Mente -> TMDB 93514 | Explicando: A Mente (2019) | 2 temp. no TMDB, 1 no txt
+93544 | Top Boy -> TMDB 93544 | Top Boy (2019) | 3 temp. no TMDB, 3 no txt
+93953 | Seis Mãos -> TMDB 93953 | Seis Punhos (2019) | 1 temp. no TMDB, 1 no txt
+94244 | Explosivos -> TMDB 94244 | Explosivos (2023) | 1 temp. no TMDB, 1 no txt
+94252 | Recursos Humanos -> TMDB 94252 | Recursos Humanos (2022) | 2 temp. no TMDB, 2 no txt
+94617 | Grease: Rise of the Pink Ladies -> TMDB 94617 | Grease: Rise of the Pink Ladies (2023) | 1 temp. no TMDB, 1 no txt
+94951 | Mythic Quest -> TMDB 94951 | Mythic Quest (2020) | 4 temp. no TMDB, 4 no txt
+94954 | Hazbin Hotel -> TMDB 94954 | Hotel Hazbin (2024) | 5 temp. no TMDB, 2 no txt
+95171 | Planeta Pré-Histórico -> TMDB 95171 | Planeta Pré-Histórico (2022) | 3 temp. no TMDB, 3 no txt
+95184 | Turma da Mônica Jovem -> TMDB 95184 | Turma da Mônica Jovem (2019) | 1 temp. no TMDB, 5 no txt
+95396 | Severance -> TMDB 95396 | Ruptura (2022) | 3 temp. no TMDB, 2 no txt
+95480 | Slow Horses -> TMDB 95480 | Slow Horses (2022) | 6 temp. no TMDB, 6 no txt
+95555 | Daisy Jones & The Six -> TMDB 95555 | Daisy Jones & the Six (2023) | 1 temp. no TMDB, 1 no txt
+95556 | ExPats -> TMDB 95556 | Expatriadas (2024) | 1 temp. no TMDB, 1 no txt
+95638 | Os Segredos de Manscheid -> TMDB 95638 | Os Segredos de Manscheid (2019) | 2 temp. no TMDB, 2 no txt
+95782 | Cidades Perdidas do Antigo Testamento com Albert Lin -> TMDB 95782 | Desvendando Segredos da Bíblia com Albert Lin (2019) | 1 temp. no TMDB, 1 no txt
+96228 | A Volta ao Mundo em 80 Dias -> TMDB 96228 | A Volta ao Mundo em 80 Dias (2021) | 1 temp. no TMDB, 1 no txt
+96263 | Rotas do Ódio -> TMDB 96263 | Rotas do Ódio (2018) | 4 temp. no TMDB, 4 no txt
+96346 | Luna Nera -> TMDB 96346 | Luna Nera (2020) | 1 temp. no TMDB, 1 no txt
+96608 | The Stranger -> TMDB 96608 | Não Fale com Estranhos (2020) | 1 temp. no TMDB, 1 no txt
+96658 | Mestres do Universo: Salvando Eternia -> TMDB 96658 | Mestres do Universo: Salvando Eternia (2021) | 1 temp. no TMDB, 2 no txt
+96676 | Queen Sono -> TMDB 96676 | Queen Sono (2020) | 1 temp. no TMDB, 1 no txt
+96677 | Lupin -> TMDB 96677 | Lupin (2021) | 3 temp. no TMDB, 4 no txt
+97083 | The Circle -> TMDB 97083 | The Circle: EUA (2020) | 7 temp. no TMDB, 7 no txt
+97175 | Fate: A Saga Winx -> TMDB 97175 | Fate: A Saga Winx (2021) | 2 temp. no TMDB, 2 no txt
+97180 | Selena: A Série -> TMDB 97180 | Selena: A Série (2020) | 1 temp. no TMDB, 1 no txt
+97186 | Com Amor, Victor -> TMDB 97186 | Love, Victor (2020) | 3 temp. no TMDB, 3 no txt
+97222 | A Caminho da Fama -> TMDB 97222 | Quase Nunca (2019) | 3 temp. no TMDB, 2 no txt
+97401 | Cheer -> TMDB 97401 | Cheer (2020) | 2 temp. no TMDB, 1 no txt
+97645 | Solar Opposites -> TMDB 97645 | Solar Opposites (2020) | 6 temp. no TMDB, 5 no txt
+97852 | Ramo: Entre o Amor e o Poder -> TMDB 97852 | Ramo: Entre o Amor e o Poder (2020) | 2 temp. no TMDB, 1 no txt
+98161 | Home Before Dark -> TMDB 98161 | Home Before Dark (2020) | 2 temp. no TMDB, 2 no txt
+98272 | Bagdá Central -> TMDB 98272 | Bagdá Central (2020) | 1 temp. no TMDB, 1 no txt
+98494 | Caçadores de Bugs -> TMDB 98494 | Caçadores de Bugs (2020) | 2 temp. no TMDB, 2 no txt
+98734 | Bang Bang Baby -> TMDB 98734 | Bang Bang Baby (2022) | 1 temp. no TMDB, 1 no txt
+98772 | Seguidores -> TMDB 98772 | Seguidores (2020) | 1 temp. no TMDB, 1 no txt
+98805 | Next in Fashion -> TMDB 98805 | Next in Fashion (2020) | 2 temp. no TMDB, 2 no txt
+9907 | Chowder -> TMDB 9907 | Chowder (2007) | 3 temp. no TMDB, 1 no txt
+99119 | Mirage -> TMDB 99119 | Mirage (2020) | 1 temp. no TMDB, 1 no txt
+99121 | Walker -> TMDB 99121 | Walker (2021) | 4 temp. no TMDB, 4 no txt
+99125 | O Renegado -> TMDB 99125 | Arcanjo Renegado (2020) | 7 temp. no TMDB, 1 no txt
+99310 | Operação Pacífico -> TMDB 99310 | Operação Pacífico (2020) | 1 temp. no TMDB, 1 no txt
+99353 | Casamento às Cegas -> TMDB 99353 | Casamento às Cegas (2020) | 11 temp. no TMDB, 8 no txt
+99517 | Ashley Garcia: A de Amor -> TMDB 99517 | Ashley Garcia: A de Amor (2020) | 1 temp. no TMDB, 1 no txt
+99573 | Spectros -> TMDB 99573 | Spectros (2020) | 1 temp. no TMDB, 1 no txt
+99610 | Feel Good -> TMDB 99610 | Feel Good (2020) | 2 temp. no TMDB, 2 no txt
+99629 | Kiko e Sua Turma -> TMDB 99629 | Kiko e sua Turma (1988) | 1 temp. no TMDB, 1 no txt
+99654 | 18 -> TMDB 99654 | 18 Outra Vez (2020) | 1 temp. no TMDB, 1 no txt
+99673 | Tribal -> TMDB 99673 | Tribal (2020) | 2 temp. no TMDB, 1 no txt
+99747 | Conversas entre Amigos -> TMDB 99747 | Conversas Entre Amigos (2022) | 1 temp. no TMDB, 1 no txt
+99777 | Onyx Equinox -> TMDB 99777 | Onyx Equinox (2020) | 1 temp. no TMDB, 1 no txt
+99799 | Alex Rider -> TMDB 99799 | Alex Rider (2020) | 3 temp. no TMDB, 2 no txt
+99864 | Restaurants on the Edge -> TMDB 99864 | Restaurantes em Risco (2020) | 2 temp. no TMDB, 2 no txt
+99935 | Vampiros -> TMDB 99935 | Vampiros (2020) | 1 temp. no TMDB, 1 no txt
