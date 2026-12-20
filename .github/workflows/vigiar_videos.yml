@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: vigiar-videos
@@ -34,27 +33,6 @@ jobs:
           LIMITE: ${{ github.event.inputs.limite || '0' }}
         run: python3 .github/scripts/verificar_videos.py --limite "${LIMITE:-0}" --workers 24
 
-      - name: Avisar por Issue
-        if: hashFiles('videos_quebrados.json') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          qtd=$(python3 -c "import json;print(json.load(open('videos_quebrados.json'))['quebrados'])")
-          total=$(python3 -c "import json;print(json.load(open('videos_quebrados.json'))['total'])")
-          titulo="Vídeos com problema"
-          numero=$(gh issue list --state open --search "in:title \"$titulo\"" --json number --jq '.[0].number // empty')
-          if [ "$qtd" -gt 0 ]; then
-            if [ -n "$numero" ]; then
-              gh issue edit "$numero" --body-file videos_quebrados.md
-              gh issue comment "$numero" --body "Nova checagem: $qtd de $total títulos com problema ($(date -u +%Y-%m-%dT%H:%MZ))."
-            else
-              gh issue create --title "$titulo" --body-file videos_quebrados.md
-            fi
-            echo "Aviso: $qtd vídeo(s) com problema." >> "$GITHUB_STEP_SUMMARY"
-          elif [ -n "$numero" ]; then
-            gh issue close "$numero" --comment "Nova checagem: todos os $total links responderam. Fechando."
-          fi
-
       - name: Guardar relatório
         if: hashFiles('videos_quebrados.json') != ''
         uses: actions/upload-artifact@v4
@@ -68,5 +46,5 @@ jobs:
       - name: Falhar para chamar atenção
         if: steps.conferir.outcome == 'failure'
         run: |
-          echo "Há vídeos quebrados no catálogo. Veja o resumo da checagem acima e a Issue aberta."
+          echo "Há vídeos quebrados no catálogo. Veja o resumo da checagem acima."
           exit 1

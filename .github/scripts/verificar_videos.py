@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Confere os links de vídeo do catálogo (catalogo/videos.json).
 
-Testa cada URL com um GET parcial (Range: bytes=0-1023) e grava um relatório JSON com
-os links que falharam. Sai com código 1 quando algum vídeo está quebrado.
+Testa cada URL com um GET parcial (Range: bytes=0-102399, ~100 KB) e grava um relatório
+JSON com os links que falharam. Sai com código 1 quando algum vídeo está quebrado.
 
 Uso: python3 .github/scripts/verificar_videos.py [--limite N] [--workers N] [--json arquivo]
 """
@@ -17,7 +17,11 @@ import urllib.request
 
 VIDEOS = "catalogo/videos.json"
 UA = "Mozilla/5.0 (compatible; ClauFlixVideoCheck/1.0)"
-TIMEOUT = 15
+TIMEOUT = 30
+
+# Tamanho do pedaço baixado de cada vídeo para conferir se ele responde.
+# 1 KB era pouco: alguns servidores devolvem os primeiros bytes e falham depois.
+TAMANHO_PEDACO = 100 * 1024  # 100 KB
 
 
 def verificar(url):
@@ -26,7 +30,7 @@ def verificar(url):
     for tentativa in range(2):
         req = urllib.request.Request(url, headers={
             "User-Agent": UA,
-            "Range": "bytes=0-1023",
+            "Range": f"bytes=0-{TAMANHO_PEDACO - 1}",
             "Referer": "https://testes-f1t.pages.dev/",
         }, method="GET")
         try:
@@ -96,7 +100,7 @@ def main():
     linhas = [
         f"## Vídeos quebrados: {len(quebrados)} de {len(itens)}",
         "",
-        f"Conferido em {relatorio['quando']} ({len(por_url)} URLs distintas, GET parcial de 1 KB).",
+        f"Conferido em {relatorio['quando']} ({len(por_url)} URLs distintas, GET parcial de {TAMANHO_PEDACO // 1024} KB).",
         "",
     ]
     if quebrados:
