@@ -1,7 +1,8 @@
 {
   "parts": [
-    "classificacao_1.json"
+    "classificacao_1.json",
+    "classificacao_2.json"
   ],
-  "total": 115593,
-  "gerado_em": "2026-12-16T07:39:09Z"
+  "total": 157258,
+  "gerado_em": "2026-12-20T03:14:22Z"
 }
