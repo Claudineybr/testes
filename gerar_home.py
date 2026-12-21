@@ -336,9 +336,9 @@ def main():
     with open(SAIDA_CARTOES, "w", encoding="utf-8") as f:
         json.dump(cartoes, f, ensure_ascii=False, separators=(",", ":"))
 
-    # Índice leve de busca: só título, link, ano e tipo (série/filme). Sem capa, gênero
-    # nem nota: ~270 KB comprimido contra ~780 KB do cartoes.json, para a busca no celular.
-    busca = [[c["t"], c["l"], c["a"], c["s"]] for c in cartoes]
+    # Índice de busca: título, link, ano, tipo (série/filme) e capa. Sem gênero nem nota:
+    # a busca mostra os cartões com capa sem baixar o cartoes.json inteiro.
+    busca = [[c["t"], c["l"], c["a"], c["s"], c["u"]] for c in cartoes]
     with open(SAIDA_BUSCA, "w", encoding="utf-8") as f:
         json.dump(busca, f, ensure_ascii=False, separators=(",", ":"))
 

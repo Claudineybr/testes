@@ -425,8 +425,8 @@
       estado.completo = true;
     }
 
-    // Índice leve de busca (catalogo/busca.json): título, link, ano e tipo, sem capa nem
-    // gênero. Deixa a busca rápida no celular sem baixar o cartoes.json (~780 KB comprimido).
+    // Índice de busca (catalogo/busca.json): título, link, ano, tipo e capa, sem gênero
+    // nem nota. Mostra a busca com capa sem baixar o cartoes.json (~780 KB comprimido).
     let promessaIndiceBusca = null;
     function carregarIndiceBusca() {
       if (estado.indiceBusca) return Promise.resolve(estado.indiceBusca);
@@ -441,7 +441,7 @@
                 titulo,
                 serie: agrupado ? titulo : '',
                 link: c[1] || '',
-                thumbnailUrl: '',
+                thumbnailUrl: c[4] || '',
                 videoUrl: '',
                 isAgrupado: agrupado,
                 _ehSerie: agrupado,
