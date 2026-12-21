@@ -95,6 +95,12 @@
     const temCapa = (item) => !!(item.thumbnailUrl && String(item.thumbnailUrl).trim());
     // Cards têm ~190 px de largura: w342 do TMDB basta e pesa ~40% menos que w500.
     const capaMenor = (url) => String(url || '').replace(/\/t\/p\/w500\//, '/t/p/w342/');
+    // O busca.json guarda a capa só como caminho ("w500/abc.jpg") para o arquivo ficar menor.
+    const capaUrl = (caminho) => {
+      const s = String(caminho || '').trim();
+      if (!s || /^https?:\/\//i.test(s)) return s;
+      return `https://image.tmdb.org/t/p/${s}`;
+    };
 
     // ===================================================================
     // 3. FUNDO, NEVE E LUZES
@@ -441,7 +447,7 @@
                 titulo,
                 serie: agrupado ? titulo : '',
                 link: c[1] || '',
-                thumbnailUrl: c[4] || '',
+                thumbnailUrl: capaUrl(c[4]),
                 videoUrl: '',
                 isAgrupado: agrupado,
                 _ehSerie: agrupado,
