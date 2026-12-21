@@ -337,16 +337,9 @@ def main():
         json.dump(cartoes, f, ensure_ascii=False, separators=(",", ":"))
 
     # Índice de busca: título, link, ano, tipo (série/filme) e capa. Sem gênero nem nota:
-    # a busca mostra os cartões com capa sem baixar o cartoes.json inteiro.
-    # A capa vai só como caminho do TMDB ("w500/abc.jpg"), sem o domínio: economiza
-    # ~28 bytes por item, e o assets/home.js monta a URL completa.
-    PREFIXO_CAPA = "https://image.tmdb.org/t/p/"
-
-    def caminho_capa(url):
-        url = (url or "").strip()
-        return url[len(PREFIXO_CAPA):] if url.startswith(PREFIXO_CAPA) else url
-
-    busca = [[c["t"], c["l"], c["a"], c["s"], caminho_capa(c["u"])] for c in cartoes]
+    # a busca mostra os cartões com capa sem baixar o cartoes.json inteiro. A capa vai
+    # com a URL completa do TMDB, igual ao cartoes.json.
+    busca = [[c["t"], c["l"], c["a"], c["s"], c["u"]] for c in cartoes]
     with open(SAIDA_BUSCA, "w", encoding="utf-8") as f:
         json.dump(busca, f, ensure_ascii=False, separators=(",", ":"))
 
