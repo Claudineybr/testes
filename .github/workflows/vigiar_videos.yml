@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Conferir links de vídeo
         id: conferir
@@ -35,7 +35,7 @@ jobs:
 
       - name: Guardar relatório
         if: hashFiles('videos_quebrados.json') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: videos-quebrados
           path: |
@@ -46,5 +46,5 @@ jobs:
       - name: Falhar para chamar atenção
         if: steps.conferir.outcome == 'failure'
         run: |
-          echo "Há vídeos quebrados no catálogo. Veja o resumo da checagem acima."
+          echo "Há vídeos NOVOS quebrados no catálogo. Veja o resumo da checagem acima."
           exit 1

@@ -16,6 +16,9 @@ import urllib.error
 import urllib.request
 
 VIDEOS = "catalogo/videos.json"
+# Links já sabidos como quebrados (aguardando link novo). Eles continuam no relatório,
+# mas não fazem o fluxo falhar de novo todo dia. Só link novo quebrado gera falha.
+CONHECIDOS = ".github/videos_quebrados_conhecidos.json"
 UA = "Mozilla/5.0 (compatible; ClauFlixVideoCheck/1.0)"
 TIMEOUT = 30
 
@@ -50,6 +53,15 @@ def verificar(url):
             if tentativa == 0:
                 time.sleep(2)
     return False, motivo
+
+
+def ler_conhecidos():
+    try:
+        with open(CONHECIDOS, encoding="utf-8") as f:
+            dados = json.load(f)
+        return set(dados) if isinstance(dados, dict) else set(dados)
+    except Exception:
+        return set()
 
 
 def main():
@@ -87,36 +99,49 @@ def main():
         for link in por_url[url]:
             quebrados[link] = {"url": url, "motivo": motivo}
 
+    conhecidos = ler_conhecidos()
+    novos = {l: i for l, i in quebrados.items() if l not in conhecidos}
+    antigos = {l: i for l, i in quebrados.items() if l in conhecidos}
+
     relatorio = {
         "quando": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total": len(itens),
         "urls": len(por_url),
         "quebrados": len(quebrados),
+        "novos": len(novos),
+        "conhecidos": len(antigos),
         "itens": quebrados,
+        "itens_novos": novos,
     }
     with open(args.json, "w", encoding="utf-8") as f:
         json.dump(relatorio, f, ensure_ascii=False, indent=1)
 
     linhas = [
-        f"## Vídeos quebrados: {len(quebrados)} de {len(itens)}",
+        f"## Vídeos quebrados: {len(quebrados)} de {len(itens)} ({len(novos)} novos)",
         "",
         f"Conferido em {relatorio['quando']} ({len(por_url)} URLs distintas, GET parcial de {TAMANHO_PEDACO // 1024} KB).",
         "",
     ]
-    if quebrados:
-        linhas += ["| Título (link) | Motivo | URL |", "|---|---|---|"]
-        for link, info in list(quebrados.items())[:200]:
+    if novos:
+        linhas += ["### Novos (precisam de link novo)", "", "| Título (link) | Motivo | URL |", "|---|---|---|"]
+        for link, info in list(novos.items())[:200]:
             linhas.append(f"| `{link}` | {info['motivo']} | {info['url']} |")
-        if len(quebrados) > 200:
+        if len(novos) > 200:
             linhas.append("")
-            linhas.append(f"… e mais {len(quebrados) - 200} títulos (veja o arquivo JSON do run).")
-    else:
+            linhas.append(f"… e mais {len(novos) - 200} títulos (veja o arquivo JSON do run).")
+        linhas.append("")
+    if antigos:
+        linhas += ["### Já conhecidos (aguardando link novo)", "", "| Título (link) | Motivo | URL |", "|---|---|---|"]
+        for link, info in list(antigos.items())[:200]:
+            linhas.append(f"| `{link}` | {info['motivo']} | {info['url']} |")
+        linhas.append("")
+    if not quebrados:
         linhas.append("Todos os links responderam corretamente. ✅")
     md = "\n".join(linhas) + "\n"
     with open(args.md, "w", encoding="utf-8") as f:
         f.write(md)
 
-    resumo = f"Vídeos quebrados: {len(quebrados)} de {len(itens)}."
+    resumo = f"Vídeos quebrados: {len(quebrados)} de {len(itens)} ({len(novos)} novos, {len(antigos)} já conhecidos)."
     print(resumo)
     if quebrados:
         for link, info in list(quebrados.items())[:20]:
@@ -125,7 +150,7 @@ def main():
     if passo:
         with open(passo, "a", encoding="utf-8") as f:
             f.write(md)
-    return 1 if quebrados else 0
+    return 1 if novos else 0
 
 
 if __name__ == "__main__":
