@@ -7,9 +7,6 @@ on:
         description: "Quantos links conferir (0 = todos)"
         default: "0"
         type: string
-  schedule:
-    # Todo dia às 06:00 UTC (03:00 no horário de Brasília).
-    - cron: '0 6 * * *'
 
 permissions:
   contents: read
