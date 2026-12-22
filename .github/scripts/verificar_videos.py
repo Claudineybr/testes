@@ -2,7 +2,8 @@
 """Confere os links de vídeo do catálogo (catalogo/videos.json).
 
 Testa cada URL com um GET parcial (Range: bytes=0-102399, ~100 KB) e grava um relatório
-JSON com os links que falharam. Sai com código 1 quando algum vídeo está quebrado.
+JSON com os links que falharam. Sempre sai com código 0: o relatório vai para o resumo
+e para o artefato do run, sem falhar o fluxo nem mandar aviso por email.
 
 Uso: python3 .github/scripts/verificar_videos.py [--limite N] [--workers N] [--json arquivo]
 """
@@ -150,7 +151,7 @@ def main():
     if passo:
         with open(passo, "a", encoding="utf-8") as f:
             f.write(md)
-    return 1 if novos else 0
+    return 0
 
 
 if __name__ == "__main__":
