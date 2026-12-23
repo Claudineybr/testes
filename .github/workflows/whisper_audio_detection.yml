@@ -27,6 +27,10 @@ on:
         description: "Posicao no video (0.0 a 1.0, 0.5 = meio)"
         required: false
         default: "0.5"
+      dl_timeout:
+        description: "Timeout de cada tentativa de download em segundos"
+        required: false
+        default: "360"
 
 permissions:
   contents: read
@@ -141,7 +145,7 @@ jobs:
       WHISPER_MODEL: ${{ github.event.inputs.whisper_model }}
       SAMPLE_SEC: ${{ github.event.inputs.sample_seconds }}
       SEEK_PERCENT: ${{ github.event.inputs.seek_percent }}
-      DL_TIMEOUT: 180
+      DL_TIMEOUT: ${{ github.event.inputs.dl_timeout }}
     steps:
       - uses: actions/checkout@v4
 
@@ -197,18 +201,36 @@ jobs:
               except:
                   return None
 
-          def download_sample(url, out_path, start_sec, duration=60, timeout=180):
-              cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(start_sec), '-t', str(duration), '-i', url,
+          def download_sample(url, out_path, start_sec, duration=60, timeout=360):
+              cmd = ['ffmpeg', '-v', 'error', '-y', '-rw_timeout', str(timeout * 1000000),
+                     '-ss', str(start_sec), '-t', str(duration), '-i', url,
                      '-vn', '-acodec', 'pcm_s16le', '-ar', '16000', '-ac', '1', out_path]
               try:
                   subprocess.run(cmd, check=True, timeout=timeout)
                   return True
               except subprocess.TimeoutExpired:
-                  print('  [TIMEOUT {}s]'.format(timeout))
+                  print('  [TIMEOUT {}s @ {}s]'.format(timeout, int(start_sec)))
                   return False
               except Exception as e:
-                  print('  [ERRO download] {}'.format(e))
+                  print('  [ERRO download @ {}s] {}'.format(int(start_sec), e))
                   return False
+
+          def get_sample(url, out_path, dur, start, sample_sec, dl_timeout):
+              # Tenta a posicao escolhida e, se falhar, outras posicoes do video
+              posicoes = [start]
+              if dur and dur > 120:
+                  for p in (0.25, 0.75, 0.0):
+                      alt = dur * p
+                      if all(abs(alt - x) > 60 for x in posicoes):
+                          posicoes.append(alt)
+              else:
+                  posicoes.append(dur * 0.5 if dur else 30)
+              for idx, pos in enumerate(posicoes, 1):
+                  if idx > 1:
+                      print('  Retry {}/{}: tentando @ {}s...'.format(idx, len(posicoes), int(pos)))
+                  if download_sample(url, out_path, pos, sample_sec, dl_timeout):
+                      return True
+              return False
 
           parser = argparse.ArgumentParser()
           parser.add_argument('--batch_file', required=True)
@@ -264,20 +286,12 @@ jobs:
 
                   wav = 'tmp/sample_{}.wav'.format(i)
                   lang = 'dl_fail'
-                  if download_sample(url, wav, start, SAMPLE_SEC, DL_TIMEOUT):
+                  if get_sample(url, wav, dur, start, SAMPLE_SEC, DL_TIMEOUT):
                       lang = whisper_lang(wav)
                       try:
                           os.remove(wav)
                       except:
                           pass
-                  elif start > 0:
-                      print('  Fallback: tentando do inicio...')
-                      if download_sample(url, wav, 0, SAMPLE_SEC, DL_TIMEOUT):
-                          lang = whisper_lang(wav)
-                          try:
-                              os.remove(wav)
-                          except:
-                              pass
 
                   writer.writerow([titulo, url, lang])
                   out.flush()
@@ -291,7 +305,7 @@ jobs:
             --sample_sec "${{ github.event.inputs.sample_seconds }}" \
             --whisper_model "${{ github.event.inputs.whisper_model }}" \
             --seek_percent "${{ github.event.inputs.seek_percent }}" \
-            --dl_timeout 180
+            --dl_timeout "${{ github.event.inputs.dl_timeout }}"
 
       - name: Upload batch result
         uses: actions/upload-artifact@v4
