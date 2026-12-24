@@ -361,6 +361,7 @@
         _generos: limparGeneros(origem.generos),
         _ano: Number(origem.ano) || 0,
         _nota: Number(origem.nota) || 0,
+        _qualidade: String(origem.q || '').trim(),
         _busca: normalizar(agrupado ? (nome || titulo) : titulo),
         _eps: [],
       };
@@ -409,6 +410,7 @@
           _generos: limparGeneros(c.g),
           _ano: Number(c.a) || 0,
           _nota: Number(c.n) || 0,
+          _qualidade: String(c.q || '').trim(),
           _busca: normalizar(titulo),
           _eps: [],
         };
@@ -449,6 +451,7 @@
                 _generos: [],
                 _ano: Number(c[2]) || 0,
                 _nota: 0,
+                _qualidade: String(c[5] || '').trim(),
                 _busca: normalizar(titulo),
                 _eps: [],
               };
@@ -803,6 +806,7 @@
       const capa = temCapa(item) ? `<img src="${esc(capaMenor(item.thumbnailUrl))}" alt="Capa de ${titulo}" width="342" height="513" loading="lazy" decoding="async">` : '';
       const nota = Number(item._nota) || 0;
       const seloNota = nota ? `<span class="nota-selo" title="Nota no TMDB">★ ${nota.toFixed(1)}</span>` : '';
+      const seloQualidade = item._qualidade ? `<span class="qual-selo" title="Qualidade do vídeo">${esc(item._qualidade)}</span>` : '';
 
       return `
         <article class="card">
@@ -813,6 +817,7 @@
               ${capa}
               <div class="card-fallback"${temCapa(item) ? ' hidden' : ''}><i class="fb-play" aria-hidden="true">▶</i><strong class="fb-titulo">${titulo}</strong></div>
               <span class="tag${item.isAgrupado ? ' serie' : ''}">${rotulo}</span>
+              ${seloQualidade}
               ${seloNota}
             </div>
             <div class="card-info">
@@ -863,7 +868,7 @@
             <span class="eyebrow">🎄 Especial de Natal · Em destaque</span>
             <span class="contagem-natal" aria-live="off">${textoContagem()}</span>
             <h2 class="hero-titulo">${titulo}</h2>
-            <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}</p>
+            <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}${item._qualidade ? ` · <b class="hero-qual" title="Qualidade do vídeo">${esc(item._qualidade)}</b>` : ''}</p>
             ${generos.length ? `<div class="hero-generos">${generos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
             <div class="hero-acoes">
               <a href="${esc(urlDoItem(item))}" class="btn btn-primary${item.isAgrupado ? '' : ' filme-card'}"

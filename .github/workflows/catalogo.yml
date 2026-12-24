@@ -23,6 +23,7 @@ name: Gerar Catalogo de Filmes e Series
       - 'titulos.json'
       - 'capas.json'
       - 'classificacao*.json'
+      - 'qualidades.json'
 permissions:
   contents: write
 

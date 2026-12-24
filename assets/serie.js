@@ -276,9 +276,9 @@
 
     // Mesmo formato dos itens do catálogo: o resto da página não precisa saber que a fonte mudou.
     const episodiosDaSerie = (item) => (item.e || [])
-      .map(([t, e, link, video]) => normalizarEpisodio({
+      .map(([t, e, link, video, q]) => normalizarEpisodio({
         titulo: `${item.t} - T${t}E${String(e).padStart(2, '0')}`, serie: item.t,
-        temporada: t, episodio: e, link, thumbnailUrl: '', videoUrl: video || '',
+        temporada: t, episodio: e, link, thumbnailUrl: '', videoUrl: video || '', qualidade: q || '',
       }))
       .sort((a, b) => a._temp - b._temp || a._ep - b._ep);
 
@@ -405,6 +405,7 @@
       if (ehFilme) { if (d.duracao) partes.push(`<span>${esc(fmtDuracao(d.duracao))}</span>`); }
       else partes.push(`<span>${nTemp} temporada${nTemp > 1 ? 's' : ''} · ${episodios.length} episódio${episodios.length > 1 ? 's' : ''}</span>`);
       const g1 = (serieAtual.generos || [])[0];
+      if (alvo && alvo.qualidade) partes.push(`<span class="qual-tag" title="Qualidade do vídeo">${esc(alvo.qualidade)}</span>`);
       if (g1) partes.push(`<span class="tag-g" id="tagGenero">${esc(g1)}</span>`);
       if (d.nota) partes.push(`<span class="nota" title="Nota no TMDB">★ ${String(d.nota).replace('.', ',')}</span>`);
 
@@ -510,6 +511,8 @@
       else { add('Temporadas', String(listaTemporadas().length)); add('Episódios', String(episodios.length)); if (d.duracao) add('Duração média', `${d.duracao} min`); }
       add('Nota (TMDB)', d.nota ? `★ ${String(d.nota).replace('.', ',')} / 10` : '');
       add('Gêneros', (serieAtual.generos || []).join(', '));
+      const qualidades = [...new Set(episodios.map((e) => e.qualidade).filter(Boolean))];
+      add('Qualidade', qualidades.join(', '));
       return `<div class="info-grid">${itens.join('')}</div>${d.sinopse ? `<p class="info-texto">${esc(d.sinopse)}</p>` : '<p class="vazio-sec">Sinopse ainda não disponível.</p>'}`;
     }
 
@@ -549,6 +552,7 @@
             <div class="ep-info">
               <span class="ep-numero">E${pad2(ep._ep)}</span>
               <span class="ep-titulo">${limpo}</span>
+              ${ep.qualidade ? `<span class="ep-qual" title="Qualidade do vídeo">${esc(ep.qualidade)}</span>` : ''}
             </div>
             <div class="ep-play" aria-hidden="true">▶</div>
           </a>`;
@@ -627,7 +631,7 @@
           if (!item) { mostrarMensagem('Filme não encontrado', 'Não encontramos este filme no catálogo.'); return; }
           const nome = (item.t || '').trim() || 'Filme';
           episodios = [normalizarEpisodio({ titulo: nome, serie: nome, temporada: 1, episodio: 1,
-            link: item.l, thumbnailUrl: item.c || '', videoUrl: item.v || '' })];
+            link: item.l, thumbnailUrl: item.c || '', videoUrl: item.v || '', qualidade: item.q || '' })];
           serieAtual = { tipo: 'filme', nome, exibicao: nome, capa: (item.c || '').trim(), link: item.l, generos: item.g || [] };
           document.title = `🎄 ${nome} - Clau Flix`;
         } else {

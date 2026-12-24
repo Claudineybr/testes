@@ -94,6 +94,7 @@
     .serie-texto { min-width: 0; }
     .meta-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-size: 0.95rem; font-weight: 600; color: var(--suave); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
     .meta-linha .nota { color: var(--ouro); font-weight: 800; }
+    .meta-linha .qual-tag { padding: 2px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: #dff6ff; background: rgba(90, 169, 255, 0.18); border: 1px solid rgba(90, 169, 255, 0.5); text-shadow: none; }
     .meta-linha .tag-g { padding: 3px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
     .frase { margin: 0 0 8px; font-style: italic; color: var(--mudo); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
     .sinopse { max-width: 62ch; margin: 0 0 6px; font-size: 0.97rem; line-height: 1.6; text-wrap: pretty; color: var(--suave); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -145,6 +146,7 @@
     .ep-info { display: flex; align-items: center; gap: 16px; min-width: 0; }
     .ep-numero { flex-shrink: 0; min-width: 52px; padding: 7px 0; text-align: center; border-radius: 10px; font-size: 0.95rem; font-weight: 800; color: var(--ouro); background: rgba(255, 194, 51, 0.12); border: 1px solid rgba(255, 194, 51, 0.3); }
     .ep-titulo { font-size: 1.05rem; font-weight: 600; text-wrap: pretty; overflow: hidden; text-overflow: ellipsis; }
+    .ep-qual { flex-shrink: 0; padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; color: #dff6ff; background: rgba(90, 169, 255, 0.16); border: 1px solid rgba(90, 169, 255, 0.42); }
     .ep-play { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 3px; color: #fff; background: rgba(255, 255, 255, 0.14); transition: all 0.3s var(--ease); }
     .ep-item:hover .ep-play, .ep-item:focus-visible .ep-play { background: var(--vermelho); box-shadow: 0 0 18px rgba(229, 56, 74, 0.7); transform: scale(1.1); }
 

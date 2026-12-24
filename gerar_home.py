@@ -34,6 +34,9 @@ SAIDA_BUSCA = os.path.join(PASTA, "busca.json")
 SAIDA_VERSAO = os.path.join(PASTA, "versao.json")
 NOTAS = os.path.join(PASTA, "notas.json")
 CLASSIFICACAO = "classificacao_1.json"
+# Qualidade medida de cada vídeo (arquivo .html -> 480p, 720p, 1080p...), gerada
+# por .github/scripts/detectar_qualidade.py. Episódio sem medida herda a da série.
+QUALIDADES = "qualidades.json"
 
 # Mesmo número do CONFIG.EPS_SHARDS do serie.html: mudar aqui exige mudar lá.
 SHARDS = 16
@@ -135,6 +138,12 @@ def chave_filme(link):
     return "f:" + arquivo_do_link(link)
 
 
+def qualidade_do_link(link, qualidades):
+    """Qualidade medida para o arquivo do link, ou string vazia."""
+    info = qualidades.get(arquivo_do_link(link)) or {}
+    return str(info.get("q") or "") if isinstance(info, dict) else ""
+
+
 def gerar_episodios(series, filmes):
     """Um pedaço por faixa de hash: a página baixa só o do título aberto.
 
@@ -164,7 +173,8 @@ def gerar_episodios(series, filmes):
             "n": round(nota, 1),
             "g": generos_da_serie(eps),
             "e": [[int(e.get("temporada") or 1), int(e.get("episodio") or 1),
-                   e.get("link", ""), (e.get("videoUrl") or "").strip()] for e in eps],
+                   e.get("link", ""), (e.get("videoUrl") or "").strip(),
+                   e.get("_qualidade") or ""] for e in eps],
         }
         if caps:
             dados["caps"] = caps
@@ -183,6 +193,7 @@ def gerar_episodios(series, filmes):
             "g": filme["generos"],
             "l": link,
             "v": (filme.get("videoUrl") or "").strip(),
+            "q": filme.get("_qualidade") or "",
         }
 
     return baldes
@@ -234,6 +245,7 @@ def main():
 
     notas = escrever_notas()
     classificacao = carregar(CLASSIFICACAO, {})
+    qualidades = {str(k).lower(): v for k, v in carregar(QUALIDADES, {}).items() if isinstance(v, dict)}
 
     por_arquivo = {str(k).lower(): v for k, v in classificacao.items() if isinstance(v, dict)}
     por_titulo = {}
@@ -255,10 +267,29 @@ def main():
         item["nota"] = float(notas.get(chave_detalhe(item)) or 0)
         (episodios if item["eh_serie"] else filmes).append(item)
 
+    # Qualidade: mede o link exato; episódio sem medida herda a qualidade mais
+    # comum da própria série (a detecção mede um episódio por temporada).
+    for ep in episodios:
+        ep["_qualidade"] = qualidade_do_link(ep.get("link"), qualidades)
+    for filme in filmes:
+        filme["_qualidade"] = qualidade_do_link(filme.get("link"), qualidades)
+
     series = {}
     for ep in episodios:
         nome = nome_da_serie(ep)
         series.setdefault(nome, []).append(ep)
+
+    serie_qualidade = {}
+    for nome, eps in series.items():
+        contagem = {}
+        for ep in eps:
+            if ep["_qualidade"]:
+                contagem[ep["_qualidade"]] = contagem.get(ep["_qualidade"], 0) + 1
+        if contagem:
+            serie_qualidade[nome] = sorted(contagem.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        for ep in eps:
+            if not ep["_qualidade"]:
+                ep["_qualidade"] = serie_qualidade.get(nome, "")
 
     titulos = []
     for filme in filmes:
@@ -271,6 +302,7 @@ def main():
             "generos": filme["generos"],
             "ano": filme["ano"],
             "nota": round(filme["nota"], 1),
+            "q": filme.get("_qualidade") or "",
         })
 
     for nome, eps in series.items():
@@ -289,6 +321,7 @@ def main():
             "generos": generos_da_serie(eps),
             "ano": min(anos) if anos else 0,
             "nota": round(nota, 1),
+            "q": serie_qualidade.get(nome, ""),
         })
 
     titulos = [t for t in titulos if t["titulo"] and t["link"] and t["thumbnailUrl"]]
@@ -332,6 +365,7 @@ def main():
         "n": t["nota"],
         "g": t["generos"],
         "s": 1 if t["isAgrupado"] else 0,
+        "q": t.get("q") or "",
     } for t in titulos]
     with open(SAIDA_CARTOES, "w", encoding="utf-8") as f:
         json.dump(cartoes, f, ensure_ascii=False, separators=(",", ":"))
@@ -339,7 +373,7 @@ def main():
     # Índice de busca: título, link, ano, tipo (série/filme) e capa. Sem gênero nem nota:
     # a busca mostra os cartões com capa sem baixar o cartoes.json inteiro. A capa vai
     # com a URL completa do TMDB, igual ao cartoes.json.
-    busca = [[c["t"], c["l"], c["a"], c["s"], c["u"]] for c in cartoes]
+    busca = [[c["t"], c["l"], c["a"], c["s"], c["u"], c["q"]] for c in cartoes]
     with open(SAIDA_BUSCA, "w", encoding="utf-8") as f:
         json.dump(busca, f, ensure_ascii=False, separators=(",", ":"))
 

@@ -1,0 +1,75 @@
+name: Detectar qualidade dos vídeos
+
+# Lê o índice de cada .mp4 (moov/tkhd) com poucas requisições Range e grava a
+# resolução de cada título em qualidades.json. Depois regera o catálogo, que
+# passa a levar a qualidade em cada cartão e em cada episódio.
+# Sem apagar nada: o que não responder fica no cache para a próxima rodada.
+
+on:
+  workflow_dispatch:
+    inputs:
+      workers:
+        description: "Requisições paralelas"
+        default: "48"
+      limite:
+        description: "Quantos arquivos nesta rodada (0 = todos)"
+        default: "0"
+      todos_episodios:
+        description: "Medir cada episódio (mais demorado)"
+        type: choice
+        options:
+          - "nao"
+          - "sim"
+        default: "nao"
+  schedule:
+    # Toda segunda às 05:00 UTC (02:00 no horário de Brasília).
+    - cron: '0 5 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: qualidade
+  cancel-in-progress: false
+
+jobs:
+  detectar:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Medir a qualidade dos vídeos
+        run: |
+          EXTRA=""
+          if [ "${{ github.event.inputs.todos_episodios || 'nao' }}" = "sim" ]; then EXTRA="--todos-episodios"; fi
+          python3 .github/scripts/detectar_qualidade.py \
+            --workers "${{ github.event.inputs.workers || '48' }}" \
+            --limite "${{ github.event.inputs.limite || '0' }}" $EXTRA
+
+      - name: Regerar o catálogo com a qualidade
+        run: python3 gerar_home.py
+
+      - name: Commitar qualidade e catálogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add qualidades.json _qualidade_videos.json catalogo
+          if git diff --cached --quiet; then
+            echo "Sem mudanças — nada a commitar."
+            exit 0
+          fi
+          git commit -m "chore: qualidade dos vídeos [skip ci]"
+          for i in 1 2 3; do
+            if git pull origin "$GITHUB_REF_NAME" -X ours --no-rebase && git push; then
+              exit 0
+            fi
+            echo "Push falhou (tentativa $i). Tentando de novo..."
+            sleep 5
+          done
+          exit 1

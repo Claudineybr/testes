@@ -146,6 +146,8 @@
     .card-fallback::after { content: ''; width: 44px; height: 4px; border-radius: 2px; background: var(--ouro, #ffc83d); }
     .tag { position: absolute; left: 10px; top: 10px; z-index: 3; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; color: #1a1200; background: var(--ouro); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
     .tag.serie { color: #fff; background: var(--verde); }
+    .hero-sub .hero-qual { color: #9ccdff; font-weight: 800; }
+    .qual-selo { position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 4px 9px; border-radius: 6px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; color: #dff6ff; background: rgba(7, 13, 11, 0.82); border: 1px solid rgba(90, 169, 255, 0.55); backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); pointer-events: none; }
     .nota-selo { position: absolute; left: 10px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; color: var(--ouro); background: rgba(7, 13, 11, 0.78); border: 1px solid rgba(255, 194, 51, 0.45); backdrop-filter: blur(6px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); pointer-events: none; }
 
     .card-info { padding: 14px 15px 16px; }
