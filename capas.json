@@ -149537,6 +149537,36 @@
     },
     "tmdb_id": 116609
   },
+  "serie:116761": {
+    "det_v": 2,
+    "ep_v": 1,
+    "episodios": {
+      "1x1": "https://image.tmdb.org/t/p/w300/4NAop2PETBrdXVFpZEGZ3311lio.jpg",
+      "1x2": "https://image.tmdb.org/t/p/w300/2MkDNwgbrYhQj1ouwtNddnzKXgM.jpg",
+      "1x3": "https://image.tmdb.org/t/p/w300/wzSdwVRL1QdPs4pKcygrzb2OTzT.jpg",
+      "1x4": "https://image.tmdb.org/t/p/w300/9vQMtMNoArMwapHjCpxcAxcCVkF.jpg",
+      "1x5": "https://image.tmdb.org/t/p/w300/tsS4W7uHIq6qhG9tKBDCiPDLD7d.jpg",
+      "1x6": "https://image.tmdb.org/t/p/w300/sQYsG1eM38yjdptw5GamUFxmxHY.jpg",
+      "1x7": "https://image.tmdb.org/t/p/w300/hOmvSbLw6ANeTOSVbfmoYeah6gP.jpg",
+      "1x8": "https://image.tmdb.org/t/p/w300/tqxc2IM5QmpmlPUdfSqZHErrze5.jpg",
+      "2x1": "https://image.tmdb.org/t/p/w300/8iVjoo5M3T24qMboBUWq11IGaOd.jpg",
+      "2x2": "https://image.tmdb.org/t/p/w300/fHVzAT2F46YRatyKoDWSPRGhDYz.jpg",
+      "2x3": "https://image.tmdb.org/t/p/w300/cBErvImEV9kT6osS4vVm5s9E5OD.jpg",
+      "2x4": "https://image.tmdb.org/t/p/w300/uuAbxaR6knaKhmSBYlCcMjeUAOa.jpg",
+      "2x5": "https://image.tmdb.org/t/p/w300/aUXaxmS91lhTCplfuNaNGnwNZ0u.jpg",
+      "2x6": "https://image.tmdb.org/t/p/w300/fH7fwMXkMWa40oZlS5CqZDyIx25.jpg",
+      "2x7": "https://image.tmdb.org/t/p/w300/uzJ0RctDMi1DYsFyyyiZuDdaVMk.jpg",
+      "2x8": "https://image.tmdb.org/t/p/w300/9j2dtM85ClK3v88Kyv5KTiJPyTf.jpg"
+    },
+    "fonte": "tmdb",
+    "nome": "Julia",
+    "poster": "https://image.tmdb.org/t/p/w500/43jZ6MGSzy1UyJqMuEEQVCgb81B.jpg",
+    "temporadas": {
+      "1": "https://image.tmdb.org/t/p/w500/ew3hAVYvRsHwroXYnDaGwuVgfRk.jpg",
+      "2": "https://image.tmdb.org/t/p/w500/43jZ6MGSzy1UyJqMuEEQVCgb81B.jpg"
+    },
+    "tmdb_id": 116761
+  },
   "serie:116793": {
     "det_v": 2,
     "ep_v": 1,
@@ -153545,6 +153575,62 @@
       "1": "https://image.tmdb.org/t/p/w500/2RtjnbW13RhT9X93QuhxViTaTzx.jpg"
     },
     "tmdb_id": 124477
+  },
+  "serie:124643": {
+    "det_v": 2,
+    "ep_v": 1,
+    "episodios": {
+      "1x1": "https://image.tmdb.org/t/p/w300/ujqYFfdBkrLuJBDRVmM5ICElum7.jpg",
+      "1x10": "https://image.tmdb.org/t/p/w300/swO6M9zwYSziu4apZsmNvXc0bNr.jpg",
+      "1x2": "https://image.tmdb.org/t/p/w300/uvwIyvohfcXZ3HAmevGN27EiSzO.jpg",
+      "1x3": "https://image.tmdb.org/t/p/w300/9wHIuGlOAWCAW0Fq0dfn0umN3yZ.jpg",
+      "1x4": "https://image.tmdb.org/t/p/w300/jdirW0Bp55AwqQgeRKQrZrZS3Vg.jpg",
+      "1x5": "https://image.tmdb.org/t/p/w300/fw5sq5aExKgD338m350UBVHGmve.jpg",
+      "1x6": "https://image.tmdb.org/t/p/w300/a8aJ3pFcrN7y3dnHeiIuWnHTpKV.jpg",
+      "1x7": "https://image.tmdb.org/t/p/w300/9oyTcnBsRYFLEVf5uVBeu7t83hb.jpg",
+      "1x8": "https://image.tmdb.org/t/p/w300/qX8YkpzI3JBSfOY9yG6DcxDagSn.jpg",
+      "1x9": "https://image.tmdb.org/t/p/w300/hP2GGrHftnAUz4bjsawrJNbn8Is.jpg",
+      "2x1": "https://image.tmdb.org/t/p/w300/orWFc4FwIPQA1mq09dcdncubbxc.jpg",
+      "2x10": "https://image.tmdb.org/t/p/w300/teKiKKOZtIMuFR1dmGipwZ6Y83e.jpg",
+      "2x2": "https://image.tmdb.org/t/p/w300/tl2Nupjg6wFDctAFgyUyaiJnJzY.jpg",
+      "2x3": "https://image.tmdb.org/t/p/w300/n4IO9W95nwrwBsJpJfwGjSASAkL.jpg",
+      "2x4": "https://image.tmdb.org/t/p/w300/efG4hiCZCoP0ehkSKwLVXXwJOua.jpg",
+      "2x5": "https://image.tmdb.org/t/p/w300/pTA3NUuZRoSEJ8fkL4z1159nPLg.jpg",
+      "2x6": "https://image.tmdb.org/t/p/w300/AdlVbcUFgQHSU4GEzXkPsWL8sT2.jpg",
+      "2x7": "https://image.tmdb.org/t/p/w300/fDWvCEbZdlAYPqCHwfMhKvC1SRB.jpg",
+      "2x8": "https://image.tmdb.org/t/p/w300/fXF1h0IP1LXC4FLPoubSaqpg78k.jpg",
+      "2x9": "https://image.tmdb.org/t/p/w300/n8dPQoKq0YslZBBmhQrqL3GpUNs.jpg",
+      "3x1": "https://image.tmdb.org/t/p/w300/ueg5XWUxklw7LQs6pTuHy0nlmC6.jpg",
+      "3x10": "https://image.tmdb.org/t/p/w300/vVgEN3uYrSRxccQiMVUvuc7jLyb.jpg",
+      "3x2": "https://image.tmdb.org/t/p/w300/r9rl8XpX2jgyOPn3Eo4skaVrm0W.jpg",
+      "3x3": "https://image.tmdb.org/t/p/w300/jdeVVGZr0IcvHceCHQ2tvKNqsN3.jpg",
+      "3x4": "https://image.tmdb.org/t/p/w300/1bNwoSkPp16ZwDpNKGlbPGi8K3F.jpg",
+      "3x5": "https://image.tmdb.org/t/p/w300/z4dI83XAO082OKs5S9Pu0qJfBPw.jpg",
+      "3x6": "https://image.tmdb.org/t/p/w300/y0sMzNbem7lrPCE8KYZAx2ouToR.jpg",
+      "3x7": "https://image.tmdb.org/t/p/w300/aMdfq0IelXlzhy15ghNfPm2Uy0z.jpg",
+      "3x8": "https://image.tmdb.org/t/p/w300/mQezfclCpShiUjrEuyGJJyoQCZS.jpg",
+      "3x9": "https://image.tmdb.org/t/p/w300/zqT7VQJCxoUpJ8nQ9wkm7qD5S4c.jpg",
+      "4x1": "https://image.tmdb.org/t/p/w300/k8fDdNkxcLAc8ZxGqFhAHg8fJhS.jpg",
+      "4x10": "https://image.tmdb.org/t/p/w300/n0TkKHG1N5HV9CN3xKMVLrjkRkw.jpg",
+      "4x2": "https://image.tmdb.org/t/p/w300/ggocb16Ww9Wju4anS7ohmYvlk33.jpg",
+      "4x3": "https://image.tmdb.org/t/p/w300/9Vu0I7ySe6l1UnkXA6yAx4OU7Zt.jpg",
+      "4x4": "https://image.tmdb.org/t/p/w300/mkSNNQovxP6pRtS2XQQAclvD6zy.jpg",
+      "4x5": "https://image.tmdb.org/t/p/w300/AsVbrmIEtJzyUH6YZi8D9nzaRwu.jpg",
+      "4x6": "https://image.tmdb.org/t/p/w300/f7E9KV9PVTFR0Ae0Nsk7OC5yyEY.jpg",
+      "4x7": "https://image.tmdb.org/t/p/w300/obArzaDAbPICu2v5RHHOLUxcdAs.jpg",
+      "4x8": "https://image.tmdb.org/t/p/w300/oZ2vs5zfWgX6cMOzkRtXDEWuoR9.jpg",
+      "4x9": "https://image.tmdb.org/t/p/w300/tJOr6iJqFwUAwInXCedQrtNIljb.jpg"
+    },
+    "fonte": "tmdb",
+    "nome": "Family Law",
+    "poster": "https://image.tmdb.org/t/p/w500/amxRi4RUIGuV0qaKiJPJpROruYR.jpg",
+    "temporadas": {
+      "1": "https://image.tmdb.org/t/p/w500/iED1oZo1uVvLGSwQCNhUnvuVRR3.jpg",
+      "2": "https://image.tmdb.org/t/p/w500/pdBErjmtmukzvd51KtxXpX6nVeb.jpg",
+      "3": "https://image.tmdb.org/t/p/w500/cD2meIXuizJe5C02wjwynVuhZem.jpg",
+      "4": "https://image.tmdb.org/t/p/w500/qYH7WXFRwrPyDyl0BHcbwEPqzn5.jpg"
+    },
+    "tmdb_id": 124643
   },
   "serie:124714": {
     "det_v": 2,
@@ -163466,6 +163552,23 @@
       "2": "https://image.tmdb.org/t/p/w500/rAgl03cfcLgPSzeozownXAdhDkw.jpg"
     },
     "tmdb_id": 138503
+  },
+  "serie:138505": {
+    "det_v": 2,
+    "ep_v": 1,
+    "episodios": {
+      "1x1": "https://image.tmdb.org/t/p/w300/25QjykMVOADHoKBre3bLovFrz0j.jpg",
+      "1x2": "https://image.tmdb.org/t/p/w300/vvbPNdHl8gjuRnrU0YhbHrNXLlS.jpg",
+      "1x3": "https://image.tmdb.org/t/p/w300/8frDsFuOxAVVFzACTMQsk8vDXcP.jpg",
+      "1x4": "https://image.tmdb.org/t/p/w300/qNQjFDAeqMDA3ISOUBYikkaVEI0.jpg"
+    },
+    "fonte": "tmdb",
+    "nome": "Marvel Zumbis",
+    "poster": "https://image.tmdb.org/t/p/w500/aTgFMz0CSVCDCgq0e93X0oNT2Dp.jpg",
+    "temporadas": {
+      "1": "https://image.tmdb.org/t/p/w500/ifJayoMnxGF6Kgfn3xXfNcjtCrM.jpg"
+    },
+    "tmdb_id": 138505
   },
   "serie:138561": {
     "det_v": 2,
