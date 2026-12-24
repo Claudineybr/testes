@@ -3,8 +3,10 @@
 
 Como funciona:
   * lê os .html da raiz e pega o `contentUrl` (o .mp4) de cada título;
-  * com poucas requisições HTTP Range, lê o índice do MP4 (átomos `moov`/`trak`)
-    e o cabeçalho `tkhd` da faixa de vídeo, que guarda a largura e a altura;
+  * com poucas requisições HTTP Range, lê o índice do vídeo e a resolução:
+      - MP4: átomos `moov`/`trak` e o cabeçalho `tkhd` (largura x altura);
+      - MKV: elementos EBML `Tracks`/`Video` (`PixelWidth`/`PixelHeight`);
+      - TS: tabelas PAT/PMT e o SPS do H.264;
   * grava `qualidades.json` (arquivo .html -> qualidade) e um cache retomável.
 
 Para não fazer 170 mil leituras, os episódios são amostrados: mede o primeiro
@@ -18,7 +20,8 @@ Uso:
   python3 .github/scripts/detectar_qualidade.py --limite 2000     # em lotes
   python3 .github/scripts/detectar_qualidade.py --refazer         # ignora o cache
 
-O cache é `_qualidade_videos.json`: rodar de novo continua de onde parou.
+O cache é `_qualidade_videos.json`: rodar de novo continua de onde parou
+(entradas sem qualidade são tentadas de novo).
 """
 
 import argparse
@@ -26,11 +29,11 @@ import glob
 import json
 import os
 import re
+import ssl
 import struct
 import sys
 import threading
 import time
-import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -42,11 +45,25 @@ RX_EP = re.compile(r"^(.+?)(?:s(\d+)e(\d+)|_t(?:p)?(\d+)e(?:p)?(\d+)|_(\d+)x(\d+
 SAIDA = "qualidades.json"
 CACHE = "_qualidade_videos.json"
 TRAVA = threading.Lock()
+SSL_SEM_VERIFICAR = ssl._create_unverified_context()
 
 # Tamanho do primeiro pedaço lido de cada vídeo (cobre ftyp/free/moov de MP4 "faststart").
 PEDACO_INICIAL = 128 * 1024
 # Tamanho lido do começo do moov e de cada trak (tkhd + hdlr cabem com folga).
 PEDACO_MOOV = 32 * 1024
+# Quanto do fim do arquivo é lido quando o moov não aparece no começo.
+PEDACO_FIM = 8 * 1024 * 1024
+# Quanto é lido para achar as faixas de MKV e o SPS de TS.
+PEDACO_FAIXAS = 4 * 1024 * 1024
+
+
+def normalizar_url(url):
+    url = (url or "").strip()
+    if url.startswith("//"):
+        return "https:" + url
+    if url and "://" not in url:
+        return "https://" + url
+    return url
 
 
 def baixar(url, inicio, fim, tentativas=3):
@@ -58,8 +75,9 @@ def baixar(url, inicio, fim, tentativas=3):
                 "User-Agent": UA,
                 "Range": f"bytes={inicio}-{fim}",
                 "Accept": "*/*",
+                "Referer": "https://testes-f1t.pages.dev/",
             })
-            with urllib.request.urlopen(req, timeout=45) as r:
+            with urllib.request.urlopen(req, timeout=45, context=SSL_SEM_VERIFICAR) as r:
                 dados = r.read(limite)
                 total = 0
                 faixa = r.headers.get("Content-Range") or ""
@@ -146,75 +164,515 @@ def rotulo(largura, altura):
         return "480p"
     if base >= 330:
         return "360p"
-    if base >= 220:
+    if base >= 200:
         return "240p"
-    return ""
+    return "144p"
 
 
-def qualidade(url):
-    try:
-        inicio, total = baixar(url, 0, PEDACO_INICIAL - 1)
-        if not inicio:
-            return {"q": "", "erro": "sem resposta"}
-        if total and len(inicio) >= total:
-            # Servidor ignorou o Range e mandou o arquivo inteiro: segue com ele.
-            inicio = inicio
-        # Acha o moov no primeiro pedaço (MP4 "faststart") ou caminha pelos átomos.
-        moff = msize = mhdr = None
+def resposta(largura, altura):
+    if largura > 0 and altura > 0:
+        return {"q": rotulo(largura, altura), "largura": round(largura), "altura": round(altura)}
+    return None
+
+
+# ---------------------------------------------------------------------------
+# MKV (Matroska): elementos EBML até Tracks > TrackEntry > Video > PixelWidth/Height
+# ---------------------------------------------------------------------------
+ID_SEGMENTO = 0x18538067
+ID_FAIXAS = 0x1654AE6B
+ID_ENTRADA = 0xAE
+ID_VIDEO = 0xE0
+ID_LARGURA = 0xB0
+ID_ALTURA = 0xBA
+CONTEINERES = {ID_SEGMENTO, ID_FAIXAS, ID_ENTRADA, ID_VIDEO}
+
+
+def ebml_id(dados, p):
+    if p >= len(dados):
+        return None, 0
+    b = dados[p]
+    if b == 0:
+        return None, 0
+    tamanho = 1
+    mascara = 0x80
+    while tamanho <= 4 and not (b & mascara):
+        mascara >>= 1
+        tamanho += 1
+    if tamanho > 4 or p + tamanho > len(dados):
+        return None, 0
+    return int.from_bytes(dados[p:p + tamanho], "big"), tamanho
+
+
+def ebml_tamanho(dados, p):
+    if p >= len(dados):
+        return None
+    b = dados[p]
+    if b == 0:
+        return None
+    tamanho = 1
+    mascara = 0x80
+    while tamanho <= 8 and not (b & mascara):
+        mascara >>= 1
+        tamanho += 1
+    if tamanho > 8 or p + tamanho > len(dados):
+        return None
+    valor = b & (mascara - 1)
+    for i in range(1, tamanho):
+        valor = (valor << 8) | dados[p + i]
+    desconhecido = valor == (1 << (7 * tamanho)) - 1
+    return valor, tamanho, desconhecido
+
+
+def ebml_procurar(dados, alvo, inicio=0, fim=None, prof=0):
+    """(offset_do_conteudo, tamanho, desconhecido) do primeiro elemento alvo."""
+    if fim is None:
+        fim = len(dados)
+    fim = min(fim, len(dados))
+    o = inicio
+    while o < fim and prof < 16:
+        eid, il = ebml_id(dados, o)
+        if not eid:
+            return None
+        medida = ebml_tamanho(dados, o + il)
+        if not medida:
+            return None
+        tamanho, sl, desconhecido = medida
+        dados_off = o + il + sl
+        if eid == alvo:
+            return dados_off, tamanho, desconhecido
+        if eid in CONTEINERES:
+            achou = ebml_procurar(dados, alvo, dados_off,
+                                  fim if desconhecido else dados_off + tamanho, prof + 1)
+            if achou:
+                return achou
+        if desconhecido:
+            return None
+        o = dados_off + tamanho
+    return None
+
+
+def medidas_mkv(dados):
+    faixas = ebml_procurar(dados, ID_FAIXAS)
+    if not faixas:
+        return None
+    inicio, tamanho, desconhecido = faixas
+    fim = len(dados) if desconhecido else min(inicio + tamanho, len(dados))
+    o = inicio
+    while o < fim:
+        eid, il = ebml_id(dados, o)
+        medida = ebml_tamanho(dados, o + il)
+        if not eid or not medida:
+            break
+        tam, sl, desc = medida
+        dados_off = o + il + sl
+        if eid == ID_ENTRADA:
+            fim_entrada = min(dados_off + tam, len(dados))
+            video = ebml_procurar(dados, ID_VIDEO, dados_off, fim_entrada)
+            if video:
+                vi, vt, _ = video
+                fim_video = min(vi + vt, len(dados))
+                larg = ebml_procurar(dados, ID_LARGURA, vi, fim_video)
+                alt = ebml_procurar(dados, ID_ALTURA, vi, fim_video)
+                if larg and alt:
+                    l = int.from_bytes(dados[larg[0]:larg[0] + larg[1]], "big")
+                    a = int.from_bytes(dados[alt[0]:alt[0] + alt[1]], "big")
+                    if l and a:
+                        return l, a
+        if desc:
+            break
+        o = dados_off + tam
+    return None
+
+
+# ---------------------------------------------------------------------------
+# MPEG-TS: PAT -> PMT -> PID de vídeo -> SPS do H.264 -> largura/altura
+# ---------------------------------------------------------------------------
+class Bits:
+    def __init__(self, dados):
+        self.d = dados
+        self.p = 0
+
+    def u(self, n):
+        v = 0
+        for _ in range(n):
+            byte = self.d[self.p >> 3]
+            bit = (byte >> (7 - (self.p & 7))) & 1
+            v = (v << 1) | bit
+            self.p += 1
+        return v
+
+    def ue(self):
+        zeros = 0
+        while self.p < len(self.d) * 8 and self.u(1) == 0:
+            zeros += 1
+            if zeros > 32:
+                return 0
+        v = (1 << zeros) - 1
+        if zeros:
+            v += self.u(zeros)
+        return v
+
+    def se(self):
+        v = self.ue()
+        return (v + 1) // 2 if v & 1 else -(v // 2)
+
+
+def pular_scaling_list(bits, tamanho):
+    ultimo = 8
+    proximo = 8
+    for _ in range(tamanho):
+        if proximo != 0:
+            delta = bits.se()
+            proximo = (ultimo + delta + 256) % 256
+        if proximo != 0:
+            ultimo = proximo
+
+
+def sps_h264(nal):
+    """Largura e altura do SPS H.264 (NAL começando em 0x67)."""
+    bruto = nal[1:]
+    limpo = bytearray()
+    i = 0
+    while i < len(bruto):
+        if i + 2 < len(bruto) and bruto[i] == 0 and bruto[i + 1] == 0 and bruto[i + 2] == 3:
+            limpo += b"\x00\x00"
+            i += 3
+        else:
+            limpo.append(bruto[i])
+            i += 1
+    bits = Bits(bytes(limpo))
+    perfil = bits.u(8)
+    bits.u(8)
+    bits.u(8)
+    bits.ue()
+    chroma = 1
+    frame_mbs_only = 1
+    if perfil in (100, 110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135):
+        chroma = bits.ue()
+        if chroma == 3:
+            bits.u(1)
+        bits.ue()
+        bits.ue()
+        bits.u(1)
+        if bits.u(1):
+            for i in range(8 if chroma != 3 else 12):
+                if bits.u(1):
+                    pular_scaling_list(bits, 16 if i < 6 else 64)
+    bits.ue()
+    ordem = bits.ue()
+    if ordem == 0:
+        bits.ue()
+    elif ordem == 1:
+        bits.u(1)
+        bits.se()
+        bits.se()
+        for _ in range(bits.ue()):
+            bits.se()
+    bits.ue()
+    bits.u(1)
+    larg_mbs = bits.ue() + 1
+    alt_map = bits.ue() + 1
+    frame_mbs_only = bits.u(1)
+    if not frame_mbs_only:
+        bits.u(1)
+    bits.u(1)
+    largura = larg_mbs * 16
+    altura = alt_map * 16 * (2 - frame_mbs_only)
+    if bits.u(1):
+        esq = bits.ue()
+        dir = bits.ue()
+        cima = bits.ue()
+        baixo = bits.ue()
+        if chroma == 0:
+            ux, uy = 1, 2 - frame_mbs_only
+        else:
+            sub_l = 1 if chroma == 3 else 2
+            sub_a = 2 if chroma == 1 else 1
+            ux, uy = sub_l, sub_a * (2 - frame_mbs_only)
+        largura -= (esq + dir) * ux
+        altura -= (cima + baixo) * uy
+    if largura > 0 and altura > 0:
+        return largura, altura
+    return None
+
+
+def sps_hevc(nal):
+    """Largura e altura do SPS HEVC (NAL tipo 33 começando no cabeçalho)."""
+    bruto = nal[2:]
+    limpo = bytearray()
+    i = 0
+    while i < len(bruto):
+        if i + 2 < len(bruto) and bruto[i] == 0 and bruto[i + 1] == 0 and bruto[i + 2] == 3:
+            limpo += b"\x00\x00"
+            i += 3
+        else:
+            limpo.append(bruto[i])
+            i += 1
+    bits = Bits(bytes(limpo))
+    bits.u(4)
+    max_sub = bits.u(3)
+    bits.u(1)
+    # profile_tier_level(1, sps_max_sub_layers_minus1)
+    bits.u(2)
+    bits.u(1)
+    bits.u(5)
+    bits.u(32)
+    bits.u(4)
+    bits.u(43)
+    bits.u(8)
+    perfis = []
+    niveis = []
+    for _ in range(max_sub):
+        perfis.append(bits.u(1))
+        niveis.append(bits.u(1))
+    if max_sub > 0:
+        for _ in range(max_sub, 8):
+            bits.u(2)
+    for i in range(max_sub):
+        if perfis[i]:
+            bits.u(2)
+            bits.u(1)
+            bits.u(5)
+            bits.u(32)
+            bits.u(4)
+            bits.u(43)
+        if niveis[i]:
+            bits.u(8)
+    bits.ue()
+    chroma = bits.ue()
+    if chroma == 3:
+        bits.u(1)
+    largura = bits.ue()
+    altura = bits.ue()
+    if bits.u(1):
+        bits.ue()
+        bits.ue()
+        bits.ue()
+        bits.ue()
+    if largura > 0 and altura > 0:
+        return largura, altura
+    return None
+
+
+def medidas_ts(dados):
+    pmt = None
+    video = None
+    pes = bytearray()
+    for off in range(0, len(dados) - 188, 188):
+        pkt = dados[off:off + 188]
+        if pkt[0] != 0x47:
+            continue
+        pid = ((pkt[1] & 0x1F) << 8) | pkt[2]
+        ajuste = (pkt[3] >> 4) & 3
+        p = 4
+        if ajuste in (2, 3):
+            p += 1 + pkt[4]
+        if ajuste == 2 or p >= 188:
+            continue
+        carga = pkt[p:]
+        if pid == 0 and not pmt:
+            i = 1 + carga[0]
+            secao = carga[i:]
+            if len(secao) > 8 and secao[0] == 0x00:
+                o = 8
+                while o + 3 < len(secao):
+                    prog = (secao[o] << 8) | secao[o + 1]
+                    pidx = ((secao[o + 2] & 0x1F) << 8) | secao[o + 3]
+                    if prog:
+                        pmt = pidx
+                        break
+                    o += 4
+        elif pmt and pid == pmt and not video:
+            i = 1 + carga[0]
+            secao = carga[i:]
+            if len(secao) > 12 and secao[0] == 0x02:
+                info = ((secao[10] & 0x0F) << 8) | secao[11]
+                o = 12 + info
+                while o + 5 < len(secao):
+                    tipo = secao[o]
+                    pidx = ((secao[o + 1] & 0x1F) << 8) | secao[o + 2]
+                    es = ((secao[o + 3] & 0x0F) << 8) | secao[o + 4]
+                    if tipo in (0x1B, 0x24, 0x02, 0x01):
+                        video = pidx
+                        break
+                    o += 5 + es
+        elif video and pid == video:
+            pes += carga
+            if len(pes) > 2_000_000:
+                break
+    achados = scanear_sps(bytes(pes))
+    if achados:
+        return max(achados, key=lambda m: achados[m])
+    return None
+
+
+# ---------------------------------------------------------------------------
+# MP4
+# ---------------------------------------------------------------------------
+def moov_no_fim(url, total, inicio):
+    """Acha um moov no fim do arquivo (arquivos sem "faststart")."""
+    if not total:
+        return None
+    tam = min(PEDACO_FIM, total)
+    dados, _ = baixar(url, total - tam, total - 1)
+    for i in range(len(dados) - 4, 3, -1):
+        if dados[i:i + 4] != b"moov":
+            continue
+        moff = total - tam + i - 4
+        size, typ, hdr = cabecalho(dados, i - 4)
+        if typ == b"moov" and size and size >= hdr and moff + size <= total + 8:
+            return moff, size, hdr
+    return None
+
+
+def scanear_sps(dados):
+    """Conta as resoluções de H.264 achadas em NALs soltos (MP4 sem moov, TS...)."""
+    achados = {}
+    i = 0
+    while True:
+        i = dados.find(b"\x67", i)
+        if i < 0 or i + 8 >= len(dados):
+            break
+        valido = (i >= 3 and dados[i - 3:i] == b"\x00\x00\x01") or \
+                 (i >= 4 and dados[i - 4:i] == b"\x00\x00\x00\x01")
+        if not valido and i >= 4:
+            n = int.from_bytes(dados[i - 4:i], "big")
+            valido = 5 <= n <= 800
+        if valido:
+            try:
+                medidas = sps_h264(dados[i:i + 512])
+                if medidas:
+                    w, h = round(medidas[0]), round(medidas[1])
+                    if 100 <= w <= 7680 and 40 <= h <= 4320 and 1.0 <= w / h <= 3.0:
+                        achados[(w, h)] = achados.get((w, h), 0) + 1
+            except Exception:
+                pass
+        i += 1
+    # HEVC: SPS é o NAL tipo 33 depois do start code (00 00 01 42 ...).
+    i = 0
+    while True:
+        i = dados.find(b"\x00\x00\x01", i)
+        if i < 0 or i + 5 >= len(dados):
+            break
+        if ((dados[i + 3] >> 1) & 0x3F) == 33:
+            try:
+                medidas = sps_hevc(dados[i + 3:i + 3 + 512])
+                if medidas:
+                    w, h = round(medidas[0]), round(medidas[1])
+                    if 100 <= w <= 7680 and 40 <= h <= 4320 and 1.0 <= w / h <= 3.0:
+                        achados[(w, h)] = achados.get((w, h), 0) + 1
+            except Exception:
+                pass
+        i += 3
+    return achados
+
+
+def medidas_por_sps(url, total):
+    """Último recurso: procura o SPS do H.264 no meio e no fim do arquivo."""
+    if not total:
+        return None
+    janela = 2 * 1024 * 1024
+    achados = {}
+    for centro in (total // 2, total - janela // 2):
+        inicio = max(0, min(centro - janela // 2, total - janela))
+        try:
+            dados, _ = baixar(url, inicio, min(inicio + janela - 1, total - 1))
+        except Exception:
+            continue
+        for medidas, n in scanear_sps(dados).items():
+            achados[medidas] = achados.get(medidas, 0) + n
+    # Exige repetição: um único "sps" solto em bytes aleatórios não vale.
+    bons = [(m, n) for m, n in achados.items() if n >= 2]
+    if not bons:
+        return None
+    return max(bons, key=lambda kv: kv[1])[0]
+
+
+def qualidade_mp4(url, inicio, total):
+    moff = msize = mhdr = None
+    off = 0
+    for _ in range(200):
+        size, typ, hdr = cabecalho(inicio, off)
+        if not size or typ is None:
+            break
+        if typ == b"moov":
+            moff, msize, mhdr = off, size, hdr
+            break
+        if off + size > len(inicio):
+            break
+        off += size
+    if moff is None:
+        # Caminha pelos átomos usando o cabeçalho de cada um (mdat costuma ser enorme).
         off = 0
-        for _ in range(40):
-            size, typ, hdr = cabecalho(inicio, off)
+        for _ in range(200):
+            if total and off >= total:
+                break
+            if off + 16 <= len(inicio):
+                size, typ, hdr = cabecalho(inicio, off)
+            else:
+                h, _ = baixar(url, off, off + 15)
+                size, typ, hdr = cabecalho(h, 0)
             if not size or typ is None:
                 break
             if typ == b"moov":
                 moff, msize, mhdr = off, size, hdr
                 break
-            if off + size > len(inicio):
-                break
             off += size
-        if moff is not None:
-            # Lê só o começo do moov (cabeçalho do moov + primeiras faixas).
-            dados, _ = baixar(url, moff, min(moff + PEDACO_MOOV - 1, moff + msize - 1))
-        else:
-            # moov depois do primeiro pedaço (arquivo sem faststart): vai pelo tamanho.
-            off = 0
-            for _ in range(40):
-                if total and off >= total:
-                    break
-                size, typ, hdr = cabecalho(inicio, off) if off + 16 <= len(inicio) else (None, None, 8)
-                if size is None:
-                    h, _ = baixar(url, off, off + 15)
-                    size, typ, hdr = cabecalho(h, 0)
-                if not size or typ is None:
-                    break
-                if typ == b"moov":
-                    moff, msize, mhdr = off, size, hdr
-                    break
-                off += size
-            if moff is None:
-                return {"q": "", "erro": "moov não encontrado"}
-            dados, _ = baixar(url, moff, min(moff + PEDACO_MOOV - 1, moff + msize - 1))
-        if not dados:
-            return {"q": "", "erro": "moov vazio"}
+    if moff is None:
+        achado = moov_no_fim(url, total, inicio)
+        if not achado:
+            return None, "moov não encontrado"
+        moff, msize, mhdr = achado
 
-        # Percorre os filhos do moov e lê o tkhd da primeira faixa de vídeo.
-        base = mhdr
-        while base + 8 <= len(dados):
-            size, typ, hdr = cabecalho(dados, base)
-            if not size or typ is None:
-                break
-            if typ == b"trak":
-                tipo, medidas = medidas_do_trak(dados, base, size, hdr)
-                if tipo is None or medidas is None:
-                    pedaco, _ = baixar(url, moff + base, moff + base + PEDACO_MOOV - 1)
-                    tipo, medidas = medidas_do_trak(pedaco, 0, size, hdr)
-                if tipo == "vide" and medidas:
-                    largura, altura = medidas
-                    if largura > 0 and altura > 0:
-                        return {"q": rotulo(largura, altura),
-                                "largura": round(largura), "altura": round(altura)}
-            base += size
-        return {"q": "", "erro": "sem faixa de vídeo no índice"}
+    cabeca, _ = baixar(url, moff, min(moff + PEDACO_MOOV - 1, moff + msize - 1))
+    if not cabeca:
+        return None, "moov vazio"
+    fim = moff + msize
+    off = moff + mhdr
+    for _ in range(200):
+        if off + 8 > fim:
+            break
+        rel = off - moff
+        if rel + 16 <= len(cabeca):
+            size, typ, hdr = cabecalho(cabeca, rel)
+        else:
+            h, _ = baixar(url, off, off + 15)
+            size, typ, hdr = cabecalho(h, 0)
+        if not size or typ is None:
+            break
+        if typ == b"trak":
+            pedaco, _ = baixar(url, off, min(off + PEDACO_MOOV - 1, fim - 1))
+            tipo, medidas = medidas_do_trak(pedaco, 0, size, hdr)
+            if tipo == "vide" and medidas:
+                res = resposta(*medidas)
+                if res:
+                    return res, None
+        off += size
+    return None, "sem faixa de vídeo no índice"
+
+
+def qualidade(url):
+    url = normalizar_url(url)
+    try:
+        inicio, total = baixar(url, 0, PEDACO_INICIAL - 1)
+        if not inicio:
+            return {"q": "", "erro": "sem resposta"}
+        if inicio[0:1] == b"\x47" or (len(inicio) > 377 and inicio[188] == 0x47):
+            dados, _ = baixar(url, 0, PEDACO_FAIXAS - 1) if total > len(inicio) else (inicio, total)
+            medidas = medidas_ts(dados)
+        elif b"matroska" in inicio[:64] or inicio[:4] == b"\x1aE\xdf\xa3":
+            dados, _ = baixar(url, 0, PEDACO_FAIXAS - 1) if total > len(inicio) else (inicio, total)
+            medidas = medidas_mkv(dados)
+        else:
+            res, erro = qualidade_mp4(url, inicio, total)
+            if res:
+                return res
+            if erro != "moov não encontrado":
+                return {"q": "", "erro": erro}
+            # Arquivo sem índice (upload incompleto): tenta o SPS solto no vídeo.
+            medidas = medidas_por_sps(url, total)
+        res = resposta(*medidas) if medidas else None
+        return res or {"q": "", "erro": "resolução não encontrada"}
     except Exception as e:
         return {"q": "", "erro": f"{type(e).__name__}: {e}"[:120]}
 
@@ -276,7 +734,9 @@ def main():
             vistos.add(ep)
         alvos[base] = arquivos[base]
 
-    pendentes = [b for b in alvos if args.refazer or b not in cache or cache[b].get("erro")]
+    # Entrada sem qualidade também volta para a fila: pode ser um caso que o
+    # leitor antigo não entendia (MKV, TS, moov no fim, faixa de vídeo grande).
+    pendentes = [b for b in alvos if args.refazer or not cache.get(b, {}).get("q")]
     if args.amostra:
         import random
         pendentes = random.sample(pendentes, min(args.amostra, len(pendentes)))

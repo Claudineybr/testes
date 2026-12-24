@@ -7728,9 +7728,10 @@
 "url": "http://shd11.oneplayer.site/token/SHD11/108464/5x1.mp4"
 },
 "108464s06e01": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:45:13Z",
+"altura": 480,
+"largura": 853,
+"q": "480p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd11.oneplayer.site/token/SHD11/108464/6x1.mp4"
 },
 "108464s07e01": {
@@ -21190,7 +21191,7 @@
 "1284465": {
 "erro": "ConnectionResetError: [Errno 104] Connection reset by peer",
 "q": "",
-"quando": "2026-12-24T20:45:41Z",
+"quando": "2026-12-24T21:59:08Z",
 "url": "http://152.233.36.158/vauth/414170.mp4?token=gXt8P48b1OzVibOc3o4BkXgk-6fDbps93pBDjXP6LYJbCpXUt7iBgPsfUQqqOPILiuJhyKPObVOYj82DilFQqERuO_A3iDbfVMqIBZ2JvwKa7boPcAC_JZKqlYMDQUn1FzxX1O2RdEj2otv3quljvxYsrLKg-iqSQdk2prWVa5cMntJMIr-yOOTq9PPxprNeWwXlJK4llI_656hnp4S0YXzOHT6fedJjKTcJOkOMBsQgm2YUqselx9U59dZpHK-HnymL5iy2km5UK-82HZ9X1EvH_x66aDQ7iaWs8kb05ICuxwWCLgna9ana5AZ-_2ynl5iTI2flkK0HUXHFxykNHVtExSsl1R-DLYFGGL1mml992wfnKhn5k7j0YdafASRphIcobFPbQZ0PuumCwqI78Lnme1sQXU2sFDtiA7cXZGpVKMdrGVUdY6_0YIKhL0dzard8_QTomTcKhLA4Gq9fbJiGhldmHK2e0sZVtc9ILryqS8mubArVqoIERXeuworTYP0i2M91_whAnaXFEm1cj9jd2RaEj6evzGR07sOJdliFEDz6_Q9gX7_FZuRRGo9RK7I_23Jf33RTtHTokh1E-bqC3xokZXlN16NtQOcXOFo"
 },
 "128475": {
@@ -25457,9 +25458,10 @@
 "url": "https://fcoidok.cisantkdh.com/vod/8C819E7E0200466B9775460137BEE26F_media.mp4"
 },
 "1368314": {
-"erro": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is n",
-"q": "",
-"quando": "2026-12-24T20:45:55Z",
+"altura": 800,
+"largura": 1920,
+"q": "720p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "https://awnagk.gviudclrb.com/vod/091D54B94D254DD7BABE8AC7890B58BF_media.mp4"
 },
 "1368337": {
@@ -26154,6 +26156,13 @@
 "q": "480p",
 "quando": "2026-12-24T20:45:56Z",
 "url": "http://shd12.oneplayer.site/token/SHD12/138503/1x1.mp4"
+},
+"138505s01e01": {
+"altura": 480,
+"largura": 854,
+"q": "480p",
+"quando": "2026-12-24T21:59:07Z",
+"url": "http://shd13.oneplayer.site/SHD13/138505/1x1.mp4"
 },
 "1385142": {
 "altura": 720,
@@ -29756,7 +29765,7 @@
 "144616": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T20:46:21Z",
+"quando": "2026-12-24T21:59:08Z",
 "url": "http://awnagk.gviudclrb.com/vod/A992D5868D714BAABABD085400D09EC5_media.mp4"
 },
 "1446943": {
@@ -31225,7 +31234,7 @@
 "150213": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T20:46:46Z",
+"quando": "2026-12-24T21:59:33Z",
 "url": "http://fcoidok.cisantkdh.com/vod/8A2AF9A244FB480D8E992EF818D10F2B_media.mp4"
 },
 "150229": {
@@ -31448,7 +31457,7 @@
 "15137": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T20:46:23Z",
+"quando": "2026-12-24T21:59:08Z",
 "url": "https://redetoons.fun/evangelion-1-11-voce-nao-esta-sozinho-2007/uoIIHnd8ox.mp4"
 },
 "15138": {
@@ -36648,15 +36657,15 @@
 "1767s04e01": {
 "altura": 200,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:46:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/1767/4x1.mp4"
 },
 "1767s05e01": {
 "altura": 200,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:46:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/1767/5x1.mp4"
 },
 "1767s06e01": {
@@ -49024,7 +49033,7 @@
 "23566": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T20:48:21Z",
+"quando": "2026-12-24T21:59:30Z",
 "url": "https://fcoidok.cisantkdh.com/vod/4B991B9296FC4C4491F5C449BC7691F6_media.mp4"
 },
 "235678": {
@@ -55293,9 +55302,10 @@
 "url": "http://shd2.oneplayer.site/5yu456y45tge4rtfg4w3ertf34t43retg54y65uj65npw/SHD2/2723/4x1.mp4"
 },
 "272467s01e01": {
-"erro": "ValueError: unknown url type: 'awnagk.gviudclrb.com/vod/B5F79898FA1940A084C45955CE324516_media.mp4'",
-"q": "",
-"quando": "2026-12-24T20:48:20Z",
+"altura": 1080,
+"largura": 1920,
+"q": "1080p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "awnagk.gviudclrb.com/vod/B5F79898FA1940A084C45955CE324516_media.mp4"
 },
 "272586s01e01": {
@@ -66571,22 +66581,22 @@
 "34634s04e01": {
 "altura": 180,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:48:59Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd8.oneplayer.site/67i567uyh56r4tgyh54rteh45yhg465uhy456ju56l2q/SHD8/34634/4x1.mp4"
 },
 "34634s05e01": {
 "altura": 180,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:48:59Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd8.oneplayer.site/67i567uyh56r4tgyh54rteh45yhg465uhy456ju56l2q/SHD8/34634/5x1.mp4"
 },
 "34634s06e01": {
 "altura": 180,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:48:59Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd8.oneplayer.site/67i567uyh56r4tgyh54rteh45yhg465uhy456ju56l2q/SHD8/34634/6x1.mp4"
 },
 "34634s07e01": {
@@ -71637,9 +71647,10 @@
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/387/6x1.mp4"
 },
 "387s07e01": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:49:10Z",
+"altura": 480,
+"largura": 640,
+"q": "480p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/387/7x1.mp4"
 },
 "387s08e01": {
@@ -80234,7 +80245,7 @@
 "441168": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T20:49:40Z",
+"quando": "2026-12-24T21:59:08Z",
 "url": "https://redetoons.fun/a-casa-monstro-2006/YCrFTlEgky.mp4"
 },
 "44125": {
@@ -88736,9 +88747,9 @@
 "url": "https://play-1.cnvods.com/m/Fant%C3%B4me%20avec%20chauffeur_1996_tt0116280.mp4"
 },
 "502140": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:50:15Z",
+"quando": "2026-12-24T21:59:05Z",
 "url": "https://play-1.cnvods.com/m/Paradox_2018_tt7949046.mp4"
 },
 "502147": {
@@ -92608,7 +92619,7 @@
 "546549": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T20:50:26Z",
+"quando": "2026-12-24T21:59:09Z",
 "url": "http://egecalu.online/movie/690376312/279153532/24aba520-d6f9-45b9-b906-ddfccb43e9c2.mp4"
 },
 "54660": {
@@ -107928,15 +107939,17 @@
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/66008/1x1.mp4"
 },
 "66008s02e01": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:52:08Z",
+"altura": 396,
+"largura": 704,
+"q": "360p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/66008/2x1.mp4"
 },
 "66008s03e01": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:52:07Z",
+"altura": 408,
+"largura": 720,
+"q": "360p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/66008/3x1.mp4"
 },
 "66008s04e01": {
@@ -110287,8 +110300,8 @@
 "67416s02e01": {
 "altura": 182,
 "largura": 320,
-"q": "",
-"quando": "2026-12-24T20:51:54Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd7.oneplayer.site/u657uy56y5r4tfg4r3eftg345tgy45hj456th45tjh456uj56ujhryz3/SHD7/67416/2x1.mp4"
 },
 "67419s01e01": {
@@ -113444,8 +113457,8 @@
 "7072s01e01": {
 "altura": 144,
 "largura": 256,
-"q": "",
-"quando": "2026-12-24T20:52:12Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd9.oneplayer.site/y456y654uj54tyg34gfwer45r3hj465yh354rtgfwe4rfgtwku51/SHD9/7072/1x1.mp4"
 },
 "70736": {
@@ -115059,9 +115072,9 @@
 "url": "https://play-1.cnvods.com/m/Smiley%20Face%20Killers_2020_tt12757438.mp4"
 },
 "71849s01e01": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:52:20Z",
+"quando": "2026-12-24T21:59:14Z",
 "url": "http://shd11.oneplayer.site/token/SHD11/71849/1x1.mp4"
 },
 "718632": {
@@ -127296,7 +127309,7 @@
 "82452s02e01": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T20:53:15Z",
+"quando": "2026-12-24T21:59:11Z",
 "url": "https://redetoons.fun/avatar-o-ultimo-mestre-do-ar-2024/bl2wf2oqcL.mp4"
 },
 "82456s01e01": {
@@ -131367,9 +131380,10 @@
 "url": "http://shd7.oneplayer.site/u657uy56y5r4tfg4r3eftg345tgy45hj456th45tjh456uj56ujhryz3/SHD7/85789/2x1.mp4"
 },
 "85801s01e01": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:53:29Z",
+"altura": 720,
+"largura": 1280,
+"q": "720p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/85801/1x1.mp4"
 },
 "85801s02e01": {
@@ -131772,9 +131786,10 @@
 "url": "http://shd1.oneplayer.site/y45y456y45y54eytg345t4rfwserdfwe4rtrf34t65435redso/SHD1/86031/4x1.mp4"
 },
 "860508": {
-"erro": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is n",
-"q": "",
-"quando": "2026-12-24T20:53:33Z",
+"altura": 1080,
+"largura": 1920,
+"q": "1080p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "https://awnagk.gviudclrb.com/vod/71CADCBA41C348EA875C6472ACFC7E5A_media.mp4"
 },
 "86068": {
@@ -144406,9 +144421,10 @@
 "url": "https://play-1.cnvods.com/m/O%20Grande%20Caruso_1951_tt0043599.mp4"
 },
 "9834s01e01": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T20:54:29Z",
+"altura": 360,
+"largura": 640,
+"q": "360p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://shd0.oneplayer.site/rfg54ry435y45y45y45y45y45rt23w4r324wt34tr34t3e4wtf582/SHD0/9834/1x1.mp4"
 },
 "9835": {
@@ -146064,9 +146080,9 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0025316.mp4"
 },
 "tt0025878": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:54:34Z",
+"quando": "2026-12-24T21:59:20Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0025878.mp4"
 },
 "tt0026138": {
@@ -147003,8 +147019,8 @@
 "tt0054357": {
 "altura": 200,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:54:42Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0054357.mp4"
 },
 "tt0054387": {
@@ -147395,8 +147411,8 @@
 "tt0059113": {
 "altura": 216,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:54:45Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0059113.mp4"
 },
 "tt0059127": {
@@ -147521,8 +147537,8 @@
 "tt0061313": {
 "altura": 200,
 "largura": 424,
-"q": "",
-"quando": "2026-12-24T20:54:47Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0061313.mp4"
 },
 "tt0061401": {
@@ -149992,8 +150008,8 @@
 "tt0082484": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:55:07Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0082484.mp4"
 },
 "tt0082495": {
@@ -150076,8 +150092,8 @@
 "tt0082869": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:55:08Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0082869.mp4"
 },
 "tt0082912": {
@@ -150181,8 +150197,8 @@
 "tt0083642": {
 "altura": 106,
 "largura": 256,
-"q": "",
-"quando": "2026-12-24T20:55:10Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0083642.mp4"
 },
 "tt0083658": {
@@ -151021,8 +151037,8 @@
 "tt0087365": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:55:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0087365.mp4"
 },
 "tt0087385": {
@@ -151189,8 +151205,8 @@
 "tt0088103": {
 "altura": 208,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:55:17Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0088103.mp4"
 },
 "tt0088128": {
@@ -151574,8 +151590,8 @@
 "tt0089469": {
 "altura": 206,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:55:20Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0089469.mp4"
 },
 "tt0089470": {
@@ -152638,8 +152654,8 @@
 "tt0092804": {
 "altura": 204,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:55:29Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0092804.mp4"
 },
 "tt0092809": {
@@ -152806,8 +152822,8 @@
 "tt0093260": {
 "altura": 208,
 "largura": 371,
-"q": "",
-"quando": "2026-12-24T20:55:32Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0093260.mp4"
 },
 "tt0093300": {
@@ -152862,8 +152878,8 @@
 "tt0093437": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:55:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0093437.mp4"
 },
 "tt0093483": {
@@ -155305,8 +155321,8 @@
 "tt0101545": {
 "altura": 196,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:55:52Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0101545.mp4"
 },
 "tt0101587": {
@@ -155793,9 +155809,9 @@
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0103594.mp4"
 },
 "tt0103596": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:55:56Z",
+"quando": "2026-12-24T21:59:18Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0103596.mp4"
 },
 "tt0103617": {
@@ -156515,8 +156531,8 @@
 "tt0106469": {
 "altura": 144,
 "largura": 256,
-"q": "",
-"quando": "2026-12-24T20:56:03Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0106469.mp4"
 },
 "tt0106519": {
@@ -157285,8 +157301,8 @@
 "tt0109303": {
 "altura": 214,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:56:10Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0109303.mp4"
 },
 "tt0109321": {
@@ -157397,8 +157413,8 @@
 "tt0109635": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:10Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0109635.mp4"
 },
 "tt0109642": {
@@ -157411,8 +157427,8 @@
 "tt0109676": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:56:11Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0109676.mp4"
 },
 "tt0109686": {
@@ -157712,8 +157728,8 @@
 "tt0110678": {
 "altura": 214,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:13Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0110678.mp4"
 },
 "tt0110763": {
@@ -157752,9 +157768,9 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0110913.mp4"
 },
 "tt0110950": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:56:13Z",
+"quando": "2026-12-24T21:59:22Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0110950.mp4"
 },
 "tt0110978": {
@@ -158215,8 +158231,8 @@
 "tt0112819": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:56:17Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0112819.mp4"
 },
 "tt0112851": {
@@ -158726,8 +158742,8 @@
 "tt0114614": {
 "altura": 182,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:56:21Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0114614.mp4"
 },
 "tt0114651": {
@@ -158803,8 +158819,8 @@
 "tt0114852": {
 "altura": 178,
 "largura": 427,
-"q": "",
-"quando": "2026-12-24T20:56:23Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0114852.mp4"
 },
 "tt0114857": {
@@ -159097,8 +159113,8 @@
 "tt0116253": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:25Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0116253.mp4"
 },
 "tt0116277": {
@@ -159846,8 +159862,8 @@
 "tt0118929": {
 "altura": 204,
 "largura": 469,
-"q": "",
-"quando": "2026-12-24T20:56:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0118929.mp4"
 },
 "tt0118930": {
@@ -159914,9 +159930,9 @@
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0119051.mp4"
 },
 "tt0119080": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:56:31Z",
+"quando": "2026-12-24T21:59:21Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0119080.mp4"
 },
 "tt0119081": {
@@ -160244,8 +160260,8 @@
 "tt0119683": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:34Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0119683.mp4"
 },
 "tt0119695": {
@@ -160391,8 +160407,8 @@
 "tt0120053": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0120053.mp4"
 },
 "tt0120082": {
@@ -160447,8 +160463,8 @@
 "tt0120179": {
 "altura": 214,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0120179.mp4"
 },
 "tt0120184": {
@@ -160748,8 +160764,8 @@
 "tt0120657": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:56:38Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0120657.mp4"
 },
 "tt0120660": {
@@ -160804,8 +160820,8 @@
 "tt0120686": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:56:39Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0120686.mp4"
 },
 "tt0120689": {
@@ -161348,9 +161364,9 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0127536.mp4"
 },
 "tt0127723": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:56:43Z",
+"quando": "2026-12-24T21:59:22Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0127723.mp4"
 },
 "tt0128278": {
@@ -161972,8 +161988,8 @@
 "tt0142688": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:48Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0142688.mp4"
 },
 "tt0142804": {
@@ -162196,8 +162212,8 @@
 "tt0152930": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:56:51Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0152930.mp4"
 },
 "tt0155267": {
@@ -162392,8 +162408,8 @@
 "tt0163983": {
 "altura": 210,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:56:52Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0163983.mp4"
 },
 "tt0163988": {
@@ -163610,8 +163626,8 @@
 "tt0216216": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:02Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0216216.mp4"
 },
 "tt0217505": {
@@ -163666,8 +163682,8 @@
 "tt0218817": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:57:02Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0218817.mp4"
 },
 "tt0218922": {
@@ -163778,8 +163794,8 @@
 "tt0228750": {
 "altura": 200,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:03Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0228750.mp4"
 },
 "tt0228786": {
@@ -164107,8 +164123,8 @@
 "tt0242998": {
 "altura": 198,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:06Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0242998.mp4"
 },
 "tt0243017": {
@@ -164289,8 +164305,8 @@
 "tt0250323": {
 "altura": 108,
 "largura": 256,
-"q": "",
-"quando": "2026-12-24T20:57:09Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0250323.mp4"
 },
 "tt0250494": {
@@ -164660,8 +164676,8 @@
 "tt0264472": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:57:12Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0264472.mp4"
 },
 "tt0264616": {
@@ -164961,8 +164977,8 @@
 "tt0272152": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:14Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0272152.mp4"
 },
 "tt0272338": {
@@ -165066,8 +165082,8 @@
 "tt0276830": {
 "altura": 176,
 "largura": 422,
-"q": "",
-"quando": "2026-12-24T20:57:15Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0276830.mp4"
 },
 "tt0276919": {
@@ -165318,8 +165334,8 @@
 "tt0283084": {
 "altura": 204,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:57:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0283084.mp4"
 },
 "tt0283111": {
@@ -165486,8 +165502,8 @@
 "tt0286788": {
 "altura": 190,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:57:17Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0286788.mp4"
 },
 "tt0287635": {
@@ -165689,8 +165705,8 @@
 "tt0293662": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:19Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0293662.mp4"
 },
 "tt0293815": {
@@ -166242,8 +166258,8 @@
 "tt0314353": {
 "altura": 198,
 "largura": 455,
-"q": "",
-"quando": "2026-12-24T20:57:25Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0314353.mp4"
 },
 "tt0315327": {
@@ -166396,8 +166412,8 @@
 "tt0318974": {
 "altura": 196,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:57:25Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0318974.mp4"
 },
 "tt0319061": {
@@ -167012,8 +167028,8 @@
 "tt0337978": {
 "altura": 212,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:57:30Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0337978.mp4"
 },
 "tt0338013": {
@@ -167033,8 +167049,8 @@
 "tt0338094": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:57:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0338094.mp4"
 },
 "tt0338095": {
@@ -167180,8 +167196,8 @@
 "tt0344854": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0344854.mp4"
 },
 "tt0345777": {
@@ -167635,8 +167651,8 @@
 "tt0362225": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:57:35Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0362225.mp4"
 },
 "tt0362227": {
@@ -168293,8 +168309,8 @@
 "tt0373926": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:41Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0373926.mp4"
 },
 "tt0374102": {
@@ -168426,8 +168442,8 @@
 "tt0376650": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:57:42Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0376650.mp4"
 },
 "tt0376994": {
@@ -168608,8 +168624,8 @@
 "tt0381111": {
 "altura": 182,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T20:57:44Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0381111.mp4"
 },
 "tt0381681": {
@@ -169175,8 +169191,8 @@
 "tt0396857": {
 "altura": 182,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:57:48Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0396857.mp4"
 },
 "tt0397044": {
@@ -169259,8 +169275,8 @@
 "tt0398712": {
 "altura": 200,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0398712.mp4"
 },
 "tt0398808": {
@@ -169280,8 +169296,8 @@
 "tt0399095": {
 "altura": 210,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:57:50Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0399095.mp4"
 },
 "tt0399146": {
@@ -169343,15 +169359,15 @@
 "tt0401445": {
 "altura": 204,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:57:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0401445.mp4"
 },
 "tt0401729": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0401729.mp4"
 },
 "tt0401792": {
@@ -169392,8 +169408,8 @@
 "tt0402057": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:50Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0402057.mp4"
 },
 "tt0402249": {
@@ -169483,8 +169499,8 @@
 "tt0404978": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:50Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0404978.mp4"
 },
 "tt0405061": {
@@ -169826,8 +169842,8 @@
 "tt0415678": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:57:54Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0415678.mp4"
 },
 "tt0415778": {
@@ -170421,8 +170437,8 @@
 "tt0430912": {
 "altura": 190,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:57:58Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0430912.mp4"
 },
 "tt0430919": {
@@ -170778,8 +170794,8 @@
 "tt0441796": {
 "altura": 182,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:01Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0441796.mp4"
 },
 "tt0441881": {
@@ -170820,8 +170836,8 @@
 "tt0443295": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:58:02Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0443295.mp4"
 },
 "tt0443453": {
@@ -170918,8 +170934,8 @@
 "tt0444682": {
 "altura": 206,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:58:03Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0444682.mp4"
 },
 "tt0444759": {
@@ -171051,8 +171067,8 @@
 "tt0448134": {
 "altura": 210,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:58:04Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0448134.mp4"
 },
 "tt0448157": {
@@ -171170,8 +171186,8 @@
 "tt0450405": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:05Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0450405.mp4"
 },
 "tt0451079": {
@@ -171338,8 +171354,8 @@
 "tt0454864": {
 "altura": 214,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:06Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0454864.mp4"
 },
 "tt0454876": {
@@ -171702,8 +171718,8 @@
 "tt0461703": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:09Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0461703.mp4"
 },
 "tt0461770": {
@@ -171891,8 +171907,8 @@
 "tt0465602": {
 "altura": 184,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:10Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0465602.mp4"
 },
 "tt0465624": {
@@ -172136,8 +172152,8 @@
 "tt0472160": {
 "altura": 196,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:12Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0472160.mp4"
 },
 "tt0472181": {
@@ -172290,8 +172306,8 @@
 "tt0477302": {
 "altura": 216,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:58:14Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0477302.mp4"
 },
 "tt0477347": {
@@ -172374,8 +172390,8 @@
 "tt0479775": {
 "altura": 182,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:15Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0479775.mp4"
 },
 "tt0479884": {
@@ -172472,8 +172488,8 @@
 "tt0481519": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:15Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0481519.mp4"
 },
 "tt0481536": {
@@ -172563,8 +172579,8 @@
 "tt0484562": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:58:17Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0484562.mp4"
 },
 "tt0484877": {
@@ -172612,8 +172628,8 @@
 "tt0486051": {
 "altura": 204,
 "largura": 524,
-"q": "",
-"quando": "2026-12-24T20:58:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0486051.mp4"
 },
 "tt0486576": {
@@ -172892,8 +172908,8 @@
 "tt0493949": {
 "altura": 192,
 "largura": 447,
-"q": "",
-"quando": "2026-12-24T20:58:19Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0493949.mp4"
 },
 "tt0494199": {
@@ -173422,9 +173438,10 @@
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0790590.mp4"
 },
 "tt0790604": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:58:23Z",
+"altura": 460,
+"largura": 852,
+"q": "480p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0790604.mp4"
 },
 "tt0790628": {
@@ -173612,8 +173629,8 @@
 "tt0804443": {
 "altura": 178,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T20:58:26Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0804443.mp4"
 },
 "tt0804452": {
@@ -173626,15 +173643,15 @@
 "tt0804461": {
 "altura": 180,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T20:58:26Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt0804461.mp4"
 },
 "tt0804463": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:25Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0804463.mp4"
 },
 "tt0804497": {
@@ -173654,8 +173671,8 @@
 "tt0804540": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:26Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0804540.mp4"
 },
 "tt0805526": {
@@ -174172,8 +174189,8 @@
 "tt0838247": {
 "altura": 202,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:30Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0838247.mp4"
 },
 "tt0838283": {
@@ -174284,8 +174301,8 @@
 "tt0848538": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:58:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0848538.mp4"
 },
 "tt0848557": {
@@ -174592,8 +174609,8 @@
 "tt0889573": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:58:33Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0889573.mp4"
 },
 "tt0889583": {
@@ -174620,8 +174637,8 @@
 "tt0892318": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:33Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0892318.mp4"
 },
 "tt0892769": {
@@ -174648,8 +174665,8 @@
 "tt0892899": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:34Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0892899.mp4"
 },
 "tt0893412": {
@@ -174788,8 +174805,8 @@
 "tt0910936": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:35Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0910936.mp4"
 },
 "tt0910970": {
@@ -174802,8 +174819,8 @@
 "tt0913354": {
 "altura": 196,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:35Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0913354.mp4"
 },
 "tt0914798": {
@@ -174907,15 +174924,15 @@
 "tt0940656": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0940656.mp4"
 },
 "tt0940657": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0940657.mp4"
 },
 "tt0940709": {
@@ -175327,8 +175344,8 @@
 "tt0986264": {
 "altura": 180,
 "largura": 424,
-"q": "",
-"quando": "2026-12-24T20:58:40Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0986264.mp4"
 },
 "tt0988045": {
@@ -175705,8 +175722,8 @@
 "tt1024744": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:58:42Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1024744.mp4"
 },
 "tt1024820": {
@@ -175957,8 +175974,8 @@
 "tt1045658": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:44Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1045658.mp4"
 },
 "tt1045772": {
@@ -176090,8 +176107,8 @@
 "tt1057500": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:45Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1057500.mp4"
 },
 "tt1058017": {
@@ -176111,8 +176128,8 @@
 "tt1059836": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:45Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1059836.mp4"
 },
 "tt1059921": {
@@ -176426,8 +176443,8 @@
 "tt1090671": {
 "altura": 214,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T20:58:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1090671.mp4"
 },
 "tt1091191": {
@@ -176587,8 +176604,8 @@
 "tt1112782": {
 "altura": 212,
 "largura": 568,
-"q": "",
-"quando": "2026-12-24T20:58:49Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1112782.mp4"
 },
 "tt1114677": {
@@ -176811,8 +176828,8 @@
 "tt1135084": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:51Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1135084.mp4"
 },
 "tt1135487": {
@@ -176993,8 +177010,8 @@
 "tt1153040": {
 "altura": 206,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:58:53Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1153040.mp4"
 },
 "tt1153706": {
@@ -177077,8 +177094,8 @@
 "tt1167638": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:53Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1167638.mp4"
 },
 "tt1169809": {
@@ -177140,8 +177157,8 @@
 "tt1179025": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:58:54Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1179025.mp4"
 },
 "tt1179034": {
@@ -177203,8 +177220,8 @@
 "tt1181795": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:54Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1181795.mp4"
 },
 "tt1181840": {
@@ -177217,8 +177234,8 @@
 "tt1182345": {
 "altura": 174,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:56Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1182345.mp4"
 },
 "tt1182921": {
@@ -177518,8 +177535,8 @@
 "tt1206285": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:58:57Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1206285.mp4"
 },
 "tt1206541": {
@@ -177637,8 +177654,8 @@
 "tt1212974": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:58:58Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1212974.mp4"
 },
 "tt1213012": {
@@ -177896,8 +177913,8 @@
 "tt1230213": {
 "altura": 202,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:00Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1230213.mp4"
 },
 "tt1230414": {
@@ -178127,8 +178144,8 @@
 "tt1243957": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:01Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1243957.mp4"
 },
 "tt1243974": {
@@ -178188,9 +178205,10 @@
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1250777.mp4"
 },
 "tt1251757": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T20:59:04Z",
+"altura": 800,
+"largura": 1920,
+"q": "720p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1251757.mp4"
 },
 "tt1253863": {
@@ -178224,8 +178242,8 @@
 "tt1258972": {
 "altura": 200,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:59:03Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1258972.mp4"
 },
 "tt1259521": {
@@ -178574,8 +178592,8 @@
 "tt1296899": {
 "altura": 214,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T20:59:05Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1296899.mp4"
 },
 "tt1297919": {
@@ -178826,15 +178844,15 @@
 "tt1321860": {
 "altura": 196,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:59:07Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1321860.mp4"
 },
 "tt1321870": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:07Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1321870.mp4"
 },
 "tt1322269": {
@@ -179491,8 +179509,8 @@
 "tt1405365": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:13Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1405365.mp4"
 },
 "tt1405412": {
@@ -179540,8 +179558,8 @@
 "tt1410198": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:14Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1410198.mp4"
 },
 "tt1410295": {
@@ -179617,8 +179635,8 @@
 "tt1414382": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:14Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1414382.mp4"
 },
 "tt1414518": {
@@ -179652,8 +179670,8 @@
 "tt1418646": {
 "altura": 210,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:59:15Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1418646.mp4"
 },
 "tt1418712": {
@@ -179834,8 +179852,8 @@
 "tt1436045": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:16Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1436045.mp4"
 },
 "tt1436562": {
@@ -179904,8 +179922,8 @@
 "tt1440728": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1440728.mp4"
 },
 "tt1441395": {
@@ -179995,8 +180013,8 @@
 "tt1452628": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:17Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1452628.mp4"
 },
 "tt1453405": {
@@ -180240,8 +180258,8 @@
 "tt1478964": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:59:19Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1478964.mp4"
 },
 "tt1480295": {
@@ -180471,8 +180489,8 @@
 "tt1506999": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:59:21Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1506999.mp4"
 },
 "tt1507002": {
@@ -180513,8 +180531,8 @@
 "tt1514041": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:21Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1514041.mp4"
 },
 "tt1515091": {
@@ -180590,8 +180608,8 @@
 "tt1527186": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:22Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1527186.mp4"
 },
 "tt1528071": {
@@ -180912,8 +180930,8 @@
 "tt1562567": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:24Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1562567.mp4"
 },
 "tt1563719": {
@@ -181129,8 +181147,8 @@
 "tt1586752": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:26Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1586752.mp4"
 },
 "tt1587157": {
@@ -181227,8 +181245,8 @@
 "tt1595656": {
 "altura": 216,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T20:59:28Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1595656.mp4"
 },
 "tt1596342": {
@@ -181283,8 +181301,8 @@
 "tt1597522": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:28Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1597522.mp4"
 },
 "tt1598642": {
@@ -181311,8 +181329,8 @@
 "tt1598828": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:28Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1598828.mp4"
 },
 "tt1599348": {
@@ -181430,8 +181448,8 @@
 "tt1609479": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T20:59:29Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1609479.mp4"
 },
 "tt1609486": {
@@ -181472,8 +181490,8 @@
 "tt1614430": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:29Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1614430.mp4"
 },
 "tt1615065": {
@@ -181549,8 +181567,8 @@
 "tt1620449": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:30Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1620449.mp4"
 },
 "tt1620935": {
@@ -181647,8 +181665,8 @@
 "tt1629766": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:31Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1629766.mp4"
 },
 "tt1630029": {
@@ -181668,8 +181686,8 @@
 "tt1630564": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:32Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1630564.mp4"
 },
 "tt1631867": {
@@ -182102,8 +182120,8 @@
 "tt1662295": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:35Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1662295.mp4"
 },
 "tt1663143": {
@@ -182165,8 +182183,8 @@
 "tt1666335": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:34Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1666335.mp4"
 },
 "tt1666801": {
@@ -182214,8 +182232,8 @@
 "tt1668200": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1668200.mp4"
 },
 "tt1670345": {
@@ -182333,8 +182351,8 @@
 "tt1686784": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:36Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1686784.mp4"
 },
 "tt1686821": {
@@ -182436,9 +182454,10 @@
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1697800.mp4"
 },
 "tt1698641": {
-"erro": "moov não encontrado",
-"q": "",
-"quando": "2026-12-24T20:59:37Z",
+"altura": 536,
+"largura": 1280,
+"q": "480p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1698641.mp4"
 },
 "tt1699231": {
@@ -182484,9 +182503,10 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1702439.mp4"
 },
 "tt1702443": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T20:59:38Z",
+"altura": 244,
+"largura": 432,
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt1702443.mp4"
 },
 "tt1703048": {
@@ -182583,8 +182603,8 @@
 "tt1712159": {
 "altura": 192,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:38Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1712159.mp4"
 },
 "tt1712187": {
@@ -182674,8 +182694,8 @@
 "tt1716777": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:40Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1716777.mp4"
 },
 "tt1717715": {
@@ -183185,8 +183205,8 @@
 "tt1772230": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:44Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1772230.mp4"
 },
 "tt1772240": {
@@ -183274,9 +183294,9 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1780983.mp4"
 },
 "tt1781769": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T20:59:44Z",
+"quando": "2026-12-24T21:59:27Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt1781769.mp4"
 },
 "tt1781922": {
@@ -183478,8 +183498,8 @@
 "tt1815708": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:46Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1815708.mp4"
 },
 "tt1815862": {
@@ -183660,8 +183680,8 @@
 "tt1836944": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:47Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1836944.mp4"
 },
 "tt1837636": {
@@ -184052,8 +184072,8 @@
 "tt1885265": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:50Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt1885265.mp4"
 },
 "tt1886493": {
@@ -184066,15 +184086,15 @@
 "tt1891923": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:52Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1891923.mp4"
 },
 "tt1891970": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:51Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1891970.mp4"
 },
 "tt1893256": {
@@ -184297,8 +184317,8 @@
 "tt1925431": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T20:59:52Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt1925431.mp4"
 },
 "tt1925435": {
@@ -184486,8 +184506,8 @@
 "tt1945084": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T20:59:55Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt1945084.mp4"
 },
 "tt1946347": {
@@ -185270,8 +185290,8 @@
 "tt2071550": {
 "altura": 198,
 "largura": 475,
-"q": "",
-"quando": "2026-12-24T21:00:00Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2071550.mp4"
 },
 "tt2071590": {
@@ -185387,9 +185407,10 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2088003.mp4"
 },
 "tt2088950": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T21:00:03Z",
+"altura": 1036,
+"largura": 1920,
+"q": "1080p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt2088950.mp4"
 },
 "tt2090465": {
@@ -185542,8 +185563,8 @@
 "tt2106411": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:03Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt2106411.mp4"
 },
 "tt2106476": {
@@ -185619,8 +185640,8 @@
 "tt2115295": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:00:03Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2115295.mp4"
 },
 "tt2118624": {
@@ -186009,9 +186030,10 @@
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt2191701.mp4"
 },
 "tt2191765": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T21:00:08Z",
+"altura": 1036,
+"largura": 1920,
+"q": "1080p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt2191765.mp4"
 },
 "tt2191888": {
@@ -186248,8 +186270,8 @@
 "tt2234261": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:08Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2234261.mp4"
 },
 "tt2235372": {
@@ -186542,8 +186564,8 @@
 "tt2290553": {
 "altura": 202,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:00:11Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt2290553.mp4"
 },
 "tt2290828": {
@@ -186612,8 +186634,8 @@
 "tt2302755": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:11Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2302755.mp4"
 },
 "tt2304637": {
@@ -186773,8 +186795,8 @@
 "tt2324384": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:13Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt2324384.mp4"
 },
 "tt2325518": {
@@ -186787,8 +186809,8 @@
 "tt2325977": {
 "altura": 212,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:13Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2325977.mp4"
 },
 "tt2326574": {
@@ -187025,8 +187047,8 @@
 "tt2357377": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:14Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt2357377.mp4"
 },
 "tt2358891": {
@@ -187137,8 +187159,8 @@
 "tt2369317": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:00:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt2369317.mp4"
 },
 "tt2369396": {
@@ -188250,8 +188272,8 @@
 "tt2565974": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:00:24Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt2565974.mp4"
 },
 "tt2567026": {
@@ -188831,8 +188853,8 @@
 "tt2771372": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:29Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2771372.mp4"
 },
 "tt2776354": {
@@ -189062,8 +189084,8 @@
 "tt2861532": {
 "altura": 202,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:00:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2861532.mp4"
 },
 "tt2865120": {
@@ -189447,8 +189469,8 @@
 "tt2957774": {
 "altura": 196,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:00:34Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2957774.mp4"
 },
 "tt2962726": {
@@ -189573,8 +189595,8 @@
 "tt2980648": {
 "altura": 206,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T21:00:35Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt2980648.mp4"
 },
 "tt2980706": {
@@ -189860,8 +189882,8 @@
 "tt3061836": {
 "altura": 204,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T21:00:37Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt3061836.mp4"
 },
 "tt3062096": {
@@ -190007,8 +190029,8 @@
 "tt3104304": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:38Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt3104304.mp4"
 },
 "tt3104930": {
@@ -190749,8 +190771,8 @@
 "tt3300572": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:45Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt3300572.mp4"
 },
 "tt3300980": {
@@ -191526,8 +191548,8 @@
 "tt3475020": {
 "altura": 190,
 "largura": 481,
-"q": "",
-"quando": "2026-12-24T21:00:51Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt3475020.mp4"
 },
 "tt3477554": {
@@ -191778,8 +191800,8 @@
 "tt3541262": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:54Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt3541262.mp4"
 },
 "tt3547306": {
@@ -192310,8 +192332,8 @@
 "tt3697626": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:00:58Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt3697626.mp4"
 },
 "tt3700392": {
@@ -192618,8 +192640,8 @@
 "tt3755362": {
 "altura": 178,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T21:01:01Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt3755362.mp4"
 },
 "tt3758162": {
@@ -193717,8 +193739,8 @@
 "tt4080728": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:01:10Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt4080728.mp4"
 },
 "tt4081630": {
@@ -194473,8 +194495,8 @@
 "tt4287348": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:01:16Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt4287348.mp4"
 },
 "tt4287470": {
@@ -195754,8 +195776,8 @@
 "tt4652650": {
 "altura": 204,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:01:27Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt4652650.mp4"
 },
 "tt4653586": {
@@ -195950,8 +195972,8 @@
 "tt4685554": {
 "altura": 192,
 "largura": 426,
-"q": "",
-"quando": "2026-12-24T21:01:29Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt4685554.mp4"
 },
 "tt4685762": {
@@ -195992,8 +196014,8 @@
 "tt4687276": {
 "altura": 196,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T21:01:29Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt4687276.mp4"
 },
 "tt4687848": {
@@ -196188,8 +196210,8 @@
 "tt4741730": {
 "altura": 200,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:01:31Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt4741730.mp4"
 },
 "tt4758646": {
@@ -196412,8 +196434,8 @@
 "tt4819576": {
 "altura": 200,
 "largura": 480,
-"q": "",
-"quando": "2026-12-24T21:01:32Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt4819576.mp4"
 },
 "tt4820278": {
@@ -196965,8 +196987,8 @@
 "tt4975920": {
 "altura": 200,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T21:01:38Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt4975920.mp4"
 },
 "tt4976192": {
@@ -199198,8 +199220,8 @@
 "tt5571230": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:01:56Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt5571230.mp4"
 },
 "tt5577494": {
@@ -200969,8 +200991,8 @@
 "tt5952238": {
 "altura": 202,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:02:11Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt5952238.mp4"
 },
 "tt5952266": {
@@ -201151,8 +201173,8 @@
 "tt5991954": {
 "altura": 196,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T21:02:13Z",
+"q": "144p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt5991954.mp4"
 },
 "tt5992138": {
@@ -202656,8 +202678,8 @@
 "tt6341832": {
 "altura": 202,
 "largura": 482,
-"q": "",
-"quando": "2026-12-24T21:02:27Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt6341832.mp4"
 },
 "tt6343314": {
@@ -202712,8 +202734,8 @@
 "tt6359082": {
 "altura": 200,
 "largura": 478,
-"q": "",
-"quando": "2026-12-24T21:02:27Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt6359082.mp4"
 },
 "tt6359956": {
@@ -204418,9 +204440,10 @@
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt6816388.mp4"
 },
 "tt6819310": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T21:02:43Z",
+"altura": 800,
+"largura": 1920,
+"q": "720p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt6819310.mp4"
 },
 "tt6819848": {
@@ -208281,9 +208304,10 @@
 "url": "http://hd5.oneplayer.site/token/FHD5/tt7816392.mp4"
 },
 "tt7817024": {
-"erro": "sem faixa de vídeo no índice",
-"q": "",
-"quando": "2026-12-24T21:03:19Z",
+"altura": 1080,
+"largura": 1920,
+"q": "1080p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt7817024.mp4"
 },
 "tt7818580": {
@@ -211493,9 +211517,9 @@
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt8652728.mp4"
 },
 "tt8652818": {
-"erro": "moov não encontrado",
+"erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:03:50Z",
+"quando": "2026-12-24T21:59:29Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt8652818.mp4"
 },
 "tt8655470": {
@@ -211522,8 +211546,8 @@
 "tt8660788": {
 "altura": 200,
 "largura": 479,
-"q": "",
-"quando": "2026-12-24T21:03:50Z",
+"q": "240p",
+"quando": "2026-12-24T21:58:49Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt8660788.mp4"
 },
 "tt8663446": {
