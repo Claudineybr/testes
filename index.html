@@ -35,7 +35,7 @@
        não pinta o hero nem o trilho de Ano Novo, que o JS remove depois e faria a página pular. -->
   <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}try{var h=JSON.parse(localStorage.getItem('clauFlix_historico_v1')||'null');if(Array.isArray(h)&&h.some(function(x){return x&&x.k&&x.titulo}))document.documentElement.dataset.continuar='1'}catch(e){}try{if(localStorage.getItem('clauFlix_tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clau Flix","alternateName":"ClauFlix","url":"https://testes-f1t.pages.dev/","description":"Catálogo de filmes e séries para o Ano Novo com capas, notas, gêneros e player direto no navegador.","inLanguage":"pt-BR"}</script>
-  <link rel="stylesheet" href="/assets/app.css?v=49">
+  <link rel="stylesheet" href="/assets/app.css?v=50">
 </head>
 <body>
 
@@ -83,6 +83,8 @@
     <!-- Trilho de Ano Novo já reservado no HTML: ele fica acima do grid e só era revelado
          pelo JS, o que empurrava o catálogo para baixo (CLS ~0,17 em rede lenta). -->
     <section class="continuar aguardando" id="anoNovo" aria-label="Especial Ano Novo"><div class="sk rail-sk" aria-hidden="true"></div></section>
+    <!-- Sugestão "Porque você viu X" - reserva altura no primeiro paint para evitar CLS -->
+    <section class="sugestao aguardando" id="sugestao" aria-label="Sugestão para você"><div class="sk rail-sk" aria-hidden="true"></div></section>
     <div class="section-head">
       <h1 id="tituloSecao">Destaques</h1>
       <span class="contagem" id="contagem"></span>
@@ -102,6 +104,7 @@
         </select>
       </label>
       <label>Década <select id="selDecada"><option value="">Todas</option></select></label>
+      <label>Nota mínima <select id="selNotaMin"><option value="">Todas</option><option value="5">5+</option><option value="6">6+</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option></select></label>
       <button type="button" class="btn-surpresa" id="btnSurpresa">🎲 Surpreenda-me</button>
     </div>
     <!-- Esqueletos já no HTML: reservam a altura do primeiro paint. Montados só pelo JS,
@@ -114,6 +117,7 @@
     <p>© <span id="anoAtual">2025</span> <strong>Clau Flix</strong> — 🎆 Feliz Ano Novo! 🥂</p>
     <p class="rodape-ano" id="rodapeAno" hidden></p>
     <p class="creditos">Capas, notas, gêneros e metadados: <a href="https://www.themoviedb.org/" rel="noopener noreferrer" target="_blank">TMDB</a>. Este site usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Os vídeos são reproduzidos de provedores externos indicados na ficha de cada título.</p>
+    <p class="estatisticas" id="estatisticas" hidden></p>
   </footer>
 
   <div class="modal-player" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
@@ -123,11 +127,13 @@
       <div class="modal-footer">
         <h3 class="modal-title" id="modalTitulo"></h3>
         <a href="#" id="linkOriginal" class="btn-original" aria-label="Abrir no site original">🔗 Abrir no site original</a>
+        <button type="button" class="btn-cinema" id="btnCinema">💡 Luzes</button>
       </div>
     </div>
   </div>
 
-  <script src="/player.js?v=32"></script>
-    <script src="/assets/home.js?v=62"></script>
+  <div id="cinemaOverlay" class="cinema-overlay" role="presentation"></div>
+    <script src="/player.js?v=33"></script>
+    <script src="/assets/home.js?v=63"></script>
 </body>
 </html>

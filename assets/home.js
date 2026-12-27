@@ -52,7 +52,7 @@
       PROGRESSO: 'clauFlix_progresso_v1',
     };
     const MAX_HISTORICO = 20;
-    const SS = { VIEW: 'clauFlix_view', SEARCH: 'clauFlix_search', PAGE: 'clauFlix_page', GENRE: 'clauFlix_genero', ORDEM: 'clauFlix_ordem', DECADA: 'clauFlix_decada' };
+    const SS = { VIEW: 'clauFlix_view', SEARCH: 'clauFlix_search', PAGE: 'clauFlix_page', GENRE: 'clauFlix_genero', ORDEM: 'clauFlix_ordem', DECADA: 'clauFlix_decada', NOTA: 'clauFlix_nota_min' };
     const TITULOS_VIEW = { home: 'Destaques', filmes: 'Filmes', series: 'Séries', favoritos: 'Minha Lista' };
 
     // ===================================================================
@@ -530,6 +530,7 @@
       genero: '',
       ordem: '',
       decada: '',
+      notaMin: '',
       itens: [],
       pagina: 1,
       completo: false,
@@ -563,6 +564,7 @@
     const reservaBarras = $('reservaBarras');
     const selOrdem = $('selOrdem');
     const selDecada = $('selDecada');
+    const selNotaMin = $('selNotaMin');
     const videoModal = $('videoModal');
     const playerContainer = $('playerContainer');
     const modalTitulo = $('modalTitulo');
@@ -937,6 +939,37 @@
       }
     }
 
+    // Compartilhar card: abre o compartilhamento nativo (mobile) ou copia o link.
+    async function compartilharItem(k, titulo) {
+      const item = estado.porChave.get(k);
+      const url = item ? urlDoItem(item) : '';
+      const link = url ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}${url}` : location.href;
+      const dados = { title: titulo || 'Clau Flix', text: `${titulo || 'Título'} - Clau Flix`, url: link };
+      try {
+        if (navigator.share) { await navigator.share(dados); return; }
+      } catch (e) { /* cancelado pelo usuário ou sem suporte */ }
+      try {
+        await navigator.clipboard.writeText(link);
+        mostrarToast('Link copiado!');
+      } catch (e) {
+        window.prompt('Copie o link:', link);
+      }
+    }
+
+    function mostrarToast(msg) {
+      let toast = document.getElementById('toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'toast';
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.add('visivel');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('visivel'), 2200);
+    }
+
     // ===================================================================
     // 6. RENDERIZAÇÃO
     // ===================================================================
@@ -1048,6 +1081,62 @@
       anoNovoEl.hidden = false;
     }
 
+    // Sugestão "Porque você viu X": baseada no último item do histórico.
+    const sugestaoEl = $('sugestao');
+    function renderizarSugestao() {
+      if (!sugestaoEl) return;
+      sugestaoEl.classList.remove('aguardando');
+      const visivel = estado.view === 'home' && !estado.busca && !generoAtivo() && !filtrosExtras();
+      if (!visivel) { sugestaoEl.hidden = true; sugestaoEl.innerHTML = ''; return; }
+
+      const historico = lerHistorico();
+      if (!historico.length) { sugestaoEl.hidden = true; sugestaoEl.innerHTML = ''; return; }
+
+      const ultimo = historico[0];
+      const itemUltimo = itemDoHistorico(ultimo);
+      const generosUltimo = itemUltimo._generos || [];
+      const vistos = new Set(historico.map((h) => h.k));
+
+      let base = estado.completo ? estado.todos : [...(estado.destaques || []), ...(estado.anoNovo || [])];
+      // Filtra por gênero em comum com o último visto.
+      if (generosUltimo.length) {
+        base = base.filter((i) => (i._generos || []).some((g) => generosUltimo.includes(g)));
+      }
+      base = base.filter((i) => !vistos.has(chave(i)));
+      base = embaralhar(base).slice(0, 12);
+
+      if (!base.length) { sugestaoEl.hidden = true; sugestaoEl.innerHTML = ''; return; }
+      const titulo = (ultimo.titulo || '').slice(0, 40);
+      sugestaoEl.innerHTML = `<h2>Porque você viu ${esc(titulo)}</h2><div class="fila">${base.map((item) =>
+        `<div class="fila-item">${cardHtml(item)}</div>`).join('')}</div>`;
+      sugestaoEl.hidden = false;
+    }
+
+    // Estatísticas do catálogo no rodapé.
+    const estatisticasEl = $('estatisticas');
+    function renderizarEstatisticas() {
+      if (!estatisticasEl) return;
+      let filmes = estado.filmes.length;
+      let series = estado.series.length;
+      let total = filmes + series;
+      let generos = null;
+      if (estado.completo) {
+        generos = contarGeneros(estado.todos);
+      } else if (estado.homeOk) {
+        total = estado.totalTitulos || total;
+        generos = estado.generos;
+      } else {
+        estatisticasEl.hidden = true; return;
+      }
+      if (!generos) { estatisticasEl.hidden = true; return; }
+      const generosSize = generos.size || (generos instanceof Map ? generos.size : Object.keys(generos).length);
+      const top = (generos instanceof Map ? [...generos] : Object.entries(generos))
+        .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([g]) => g).join(', ');
+      const detalhe = estado.completo ? ` (${filmes} filmes · ${series} séries)` : '';
+      estatisticasEl.textContent = `${total} títulos${detalhe} · ${generosSize} gêneros${top ? ' · destaques: ' + top : ''}`;
+      estatisticasEl.hidden = false;
+    }
+
     // Nos primeiros dias de janeiro a contagem dá lugar à mensagem de Feliz Ano Novo.
     function emFestaDeAnoNovo() {
       const agora = new Date();
@@ -1156,6 +1245,7 @@
       let base = universoDaView();
       const genero = generoAtivo();
       if (genero) base = base.filter((i) => (i._generos || []).includes(genero));
+      if (estado.notaMin) { const min = Number(estado.notaMin); base = base.filter((i) => (Number(i._nota) || 0) >= min); }
       base = aplicarOrdemEDecada(base);
       if (!base.length) return;
       const item = base[Math.floor(Math.random() * base.length)];
@@ -1175,6 +1265,7 @@
       storage.gravar(sessionStorage, SS.GENRE, estado.genero);
       storage.gravar(sessionStorage, SS.ORDEM, estado.ordem);
       storage.gravar(sessionStorage, SS.DECADA, estado.decada);
+      storage.gravar(sessionStorage, SS.NOTA, estado.notaMin);
     }
 
     function marcarNavAtiva(view) {
@@ -1274,6 +1365,8 @@
           </a>
           <button type="button" class="fav-btn${fav ? ' ativo' : ''}" data-key="${esc(k)}" data-titulo="${titulo}"
                   aria-pressed="${fav}" aria-label="${esc(rotuloFavorito(item.titulo, fav))}">${fav ? '★' : '☆'}</button>
+          <button type="button" class="share-btn" data-compartilhar="${esc(k)}" data-titulo="${titulo}"
+                  aria-label="Compartilhar ${titulo}" title="Compartilhar">📤</button>
         </article>`;
     }
 
@@ -1366,6 +1459,8 @@
       renderizarHero();
       renderizarContinuar();
       renderizarAnoNovo();
+      renderizarSugestao();
+      renderizarEstatisticas();
 
       if (total === 0) { grid.innerHTML = htmlVazio(); paginacao.innerHTML = ''; salvarSessao(); return; }
 
@@ -1506,7 +1601,7 @@
       }
     }
 
-    const filtrosExtras = () => !!(estado.decada || estado.ordem);
+    const filtrosExtras = () => !!(estado.decada || estado.ordem || estado.notaMin);
 
     function aplicarOrdemEDecada(lista) {
       let r = lista;
@@ -1526,6 +1621,7 @@
       selDecada.innerHTML = '<option value="">Todas</option>' + decadas.map((d) => `<option value="${d}">${d}s</option>`).join('');
       selDecada.value = estado.decada;
       selOrdem.value = estado.ordem;
+      selNotaMin.value = estado.notaMin;
       selDecada.closest('label').hidden = !decadas.length;
       ordemBox.hidden = !(universo.length || decadas.length);
     }
@@ -1545,7 +1641,8 @@
         renderizarOrdem([], estado.decadas);
         renderizarChips();
         const genero = generoAtivo();
-        const lista = genero ? estado.destaques.filter((i) => (i._generos || []).includes(genero)) : estado.destaques;
+        let lista = genero ? estado.destaques.filter((i) => (i._generos || []).includes(genero)) : estado.destaques;
+        if (estado.notaMin) { const min = Number(estado.notaMin); lista = lista.filter((i) => (Number(i._nota) || 0) >= min); }
         estado.itens = aplicarOrdemEDecada(lista);
         if (resetPagina) estado.pagina = 1;
         renderizar();
@@ -1560,6 +1657,7 @@
       const genero = generoAtivo();
       if (genero) estado.itens = universo.filter((i) => (i._generos || []).includes(genero));
       else estado.itens = (estado.view === 'home' && !estado.busca && !filtrosExtras()) ? estado.destaques : universo;
+      if (estado.notaMin) { const min = Number(estado.notaMin); estado.itens = estado.itens.filter((i) => (Number(i._nota) || 0) >= min); }
       estado.itens = aplicarOrdemEDecada(estado.itens);
 
       if (resetPagina) estado.pagina = 1;
@@ -1616,7 +1714,7 @@
     const buscar = debounce(executarBusca, CONFIG.DEBOUNCE_MS);
 
     // Sessão com filtro, busca ou aba que não seja a home só funciona com o catálogo completo.
-    const precisaLista = () => estado.view !== 'home' || !!estado.busca || !!estado.genero || !!estado.ordem || !!estado.decada;
+    const precisaLista = () => estado.view !== 'home' || !!estado.busca || !!estado.genero || !!estado.ordem || !!estado.decada || !!estado.notaMin;
 
     // A aba vem da URL (?view=filmes): link compartilhável e F5 não troca de tela.
     // Sem parâmetro, sempre abre em Destaques — e não na última aba visitada.
@@ -1631,6 +1729,7 @@
       estado.genero = storage.ler(sessionStorage, SS.GENRE, '');
       estado.ordem = storage.ler(sessionStorage, SS.ORDEM, '');
       estado.decada = storage.ler(sessionStorage, SS.DECADA, '');
+      estado.notaMin = storage.ler(sessionStorage, SS.NOTA, '');
       estado.pagina = parseInt(storage.ler(sessionStorage, SS.PAGE, '1'), 10) || 1;
 
       searchInput.value = estado.busca;
@@ -1666,6 +1765,8 @@
       playerContainer.innerHTML = '<p>Carregando vídeo...</p>';
       videoModal.classList.add('aberto');
       document.body.classList.add('modal-aberto');
+      const overlay = document.getElementById('cinemaOverlay');
+      if (overlay) overlay.classList.add('visivel');
       $('btnFechar').focus();
 
       const ehArquivoDeVideo = /\.(mp4|webm|m4v|mov|ogv|ogg)(\?|#|$)/i.test(videoUrl);
@@ -1690,6 +1791,11 @@
     function fecharModal() {
       videoModal.classList.remove('aberto');
       document.body.classList.remove('modal-aberto');
+      document.body.classList.remove('cinema');
+      const overlay = document.getElementById('cinemaOverlay');
+      if (overlay) overlay.classList.remove('visivel');
+      const btnCinema = $('btnCinema');
+      if (btnCinema) { btnCinema.textContent = '💡 Luzes'; btnCinema.setAttribute('aria-pressed', 'false'); }
       playerContainer.innerHTML = '';
       renderizarContinuar();
       if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
@@ -1710,6 +1816,9 @@
 
       const fav = e.target.closest('.fav-btn');
       if (fav) { alternarFavorito(fav); return; }
+
+      const compartilhar = e.target.closest('[data-compartilhar]');
+      if (compartilhar) { compartilharItem(compartilhar.dataset.compartilhar, compartilhar.dataset.titulo); return; }
 
       const filme = e.target.closest('.filme-card');
       const teclaModificadora = e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
@@ -1754,6 +1863,12 @@
 
     window.addEventListener('scroll', () => $('topo').classList.toggle('rolou', window.scrollY > 20), { passive: true });
     $('btnFechar').addEventListener('click', fecharModal);
+    const btnCinema = $('btnCinema');
+    if (btnCinema) btnCinema.addEventListener('click', () => {
+      const ligado = document.body.classList.toggle('cinema');
+      btnCinema.textContent = ligado ? '🌙 Luzes' : '💡 Luzes';
+      btnCinema.setAttribute('aria-pressed', String(ligado));
+    });
     videoModal.addEventListener('click', (e) => { if (e.target === videoModal) fecharModal(); });
     document.addEventListener('keydown', (e) => {
       if (!videoModal.classList.contains('aberto')) return;
@@ -1777,6 +1892,11 @@
     selDecada.addEventListener('change', async () => {
       estado.decada = selDecada.value;
       if (estado.decada && !(await garantirLista())) return;
+      recalcular({ resetPagina: true });
+    });
+    selNotaMin.addEventListener('change', async () => {
+      estado.notaMin = selNotaMin.value;
+      if (estado.notaMin && !(await garantirLista())) return;
       recalcular({ resetPagina: true });
     });
 
@@ -1881,7 +2001,7 @@
     }
 
     // Busca sozinha na home: não precisa do cartoes.json, só do índice leve de títulos.
-    const EstadoSoBusca = () => !!estado.busca && !estado.genero && !estado.ordem && !estado.decada && estado.view === 'home';
+    const EstadoSoBusca = () => !!estado.busca && !estado.genero && !estado.ordem && !estado.decada && !estado.notaMin && estado.view === 'home';
 
     // O que as abas, a busca, os filtros e Minha Lista precisam: um cartão por título, não o catálogo inteiro.
     let carregandoLista = null;

@@ -325,6 +325,7 @@
     /* A faixa é da home. O <head> já marca a aba antes da primeira pintura, então fora da
        home ela não aparece nem por um quadro. */
     html:not([data-view="home"]) .faixa-ano { display: none; }
+    html:not([data-view="home"]) .sugestao { display: none; }
 
     /* Botões de ícone do cabeçalho: busca no celular e troca de tema. */
     .btn-icone {
@@ -421,3 +422,26 @@
     html[data-tema="claro"] .chip:hover { background: rgba(0, 0, 0, 0.12); color: #211809; }
     html[data-tema="claro"] .btn-icone:hover { background: rgba(0, 0, 0, 0.13); }
     html[data-tema="claro"] :focus-visible { outline-color: #8a6414; }
+
+    /* =====================================================================
+       13. NOVAS IDEIAS: COMPARTILHAR, SUGESTÃO, MODO CINEMA, ESTATÍSTICAS
+       ===================================================================== */
+    .share-btn {
+      position: absolute; bottom: 10px; right: 10px; z-index: 4;
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--vidro-borda);
+      background: rgba(6, 6, 6, 0.7); backdrop-filter: blur(6px); color: #fff;
+      font-size: 0.95rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s var(--ease), background 0.2s;
+    }
+    .share-btn:hover { transform: scale(1.15); background: rgba(6, 6, 6, 0.95); }
+    .sugestao { margin-bottom: 34px; }
+    .sugestao.aguardando { min-height: 180px; }
+    .sugestao.aguardando .rail-sk { height: 134px; border-radius: 18px; }
+    .sugestao h2 { font-size: 1.3rem; margin: 0 0 14px; }
+    .cinema-overlay { position: fixed; inset: 0; z-index: 998; background: rgba(0, 0, 0, 0.62); opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); }
+    .cinema-overlay.visivel { opacity: 1; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); z-index: 2000; padding: 12px 22px; border-radius: 999px; background: var(--ouro); color: #1a1200; font-weight: 800; opacity: 0; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); pointer-events: none; }
+    .toast.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .btn-cinema { font: inherit; font-weight: 700; cursor: pointer; color: #1a1200; background: var(--ouro); border: 0; border-radius: 999px; padding: 10px 18px; }
+    .estatisticas { color: var(--mudo); font-size: 0.85rem; margin-top: 6px; }
+    body.cinema .bg-overlay { background: rgba(0, 0, 0, 0.78); }

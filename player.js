@@ -504,6 +504,7 @@
     iframe.src = 'about:blank';
     raiz.classList.remove('on');
     document.body.style.overflow = '';
+    document.body.classList.remove('cinema');
     fecharContinuar();
     segmentos = []; segAtivo = null; tokenSeg++; esconderPular();
     clearTimeout(timerOculta);
@@ -700,6 +701,7 @@
     if (o.proximo) el.prox.querySelector('span').textContent = o.rotuloProximo || 'Próximo Episódio';
     raiz.classList.add('on');
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('cinema');
     raiz.focus();
     aplicarVolumeSalvo();
 
