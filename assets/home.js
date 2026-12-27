@@ -145,6 +145,8 @@
       let foguetes = [], particulas = [], flashes = [], confetes = [];
       let acumuladorConfete = 0;
       const MAX_CONFETES = leve ? 110 : 190;
+      // Faíscas que desenham o ano na virada.
+      let formacao = [], tempoFormacao = 0;
 
       function redimensionar() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -166,6 +168,8 @@
         flashes = [];
         confetes = [];
         acumuladorConfete = 0;
+        formacao = [];
+        tempoFormacao = 0;
         ctx.clearRect(0, 0, largura, altura);
       }
 
@@ -218,6 +222,51 @@
           tam: 6 + Math.random() * 7,
           cor: CORES[Math.floor(Math.random() * CORES.length)],
         };
+      }
+
+      // Desenha o ano num canvas fora da tela e devolve os pontos acesos.
+      function pontosDoAno(ano) {
+        const texto = String(ano);
+        const larguraTexto = Math.min(leve ? 300 : 520, largura * 0.82);
+        const fonte = Math.round(larguraTexto / (texto.length * 0.62));
+        const cv = document.createElement('canvas');
+        cv.width = Math.ceil(larguraTexto);
+        cv.height = Math.ceil(fonte * 1.5);
+        const c2 = cv.getContext('2d');
+        c2.fillStyle = '#fff';
+        c2.font = `900 ${fonte}px system-ui, -apple-system, sans-serif`;
+        c2.textAlign = 'center';
+        c2.textBaseline = 'middle';
+        c2.fillText(texto, cv.width / 2, cv.height / 2);
+        const dados = c2.getImageData(0, 0, cv.width, cv.height).data;
+        const passo = leve ? 6 : 4;
+        const offX = (largura - cv.width) / 2;
+        const offY = altura * 0.3 - cv.height / 2;
+        const pts = [];
+        for (let y = 0; y < cv.height; y += passo) {
+          for (let x = 0; x < cv.width; x += passo) {
+            if (dados[(y * cv.width + x) * 4 + 3] > 140) {
+              pts.push({ x: offX + x + (Math.random() - 0.5) * 3, y: offY + y + (Math.random() - 0.5) * 3 });
+            }
+          }
+        }
+        return pts;
+      }
+
+      // As faíscas voam do meio da tela e formam o ano; depois se soltam.
+      function soltarAno(ano) {
+        if (document.hidden) return;
+        const pts = pontosDoAno(ano);
+        formacao = pts.map((pt, i) => ({
+          x: largura / 2 + (Math.random() - 0.5) * 90,
+          y: altura * 0.55 + (Math.random() - 0.5) * 90,
+          tx: pt.x,
+          ty: pt.y,
+          cor: CORES[i % CORES.length],
+          tam: RAIO * (0.55 + Math.random() * 0.6),
+        }));
+        tempoFormacao = 4;
+        if (!rafId) { ultimo = performance.now(); rafId = requestAnimationFrame(quadro); }
       }
 
       function quadro(agora) {
@@ -315,7 +364,32 @@
         }
         ctx.globalAlpha = 1;
 
-        if (foguetes.length || particulas.length || flashes.length || confetes.length || confeteAtivo()) {
+        // O ano escrito no céu: as faíscas se juntam e depois se soltam.
+        if (formacao.length) {
+          tempoFormacao -= dt;
+          const k = Math.min(1, dt * 5);
+          for (const f of formacao) {
+            f.x += (f.tx - f.x) * k;
+            f.y += (f.ty - f.y) * k;
+            ctx.globalAlpha = 0.95;
+            ctx.fillStyle = f.cor;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.tam, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (tempoFormacao <= 0) {
+            for (const f of formacao) {
+              const ang = Math.random() * Math.PI * 2;
+              const vel = 60 + Math.random() * 200;
+              particulas.push({ x: f.x, y: f.y, px: f.x, py: f.y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel - 50, vida: 0, max: 1.2 + Math.random() * 0.8, cor: f.cor, tam: f.tam, peso: 60 });
+            }
+            formacao = [];
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (formacao.length || foguetes.length || particulas.length || flashes.length || confetes.length || confeteAtivo()) {
           rafId = requestAnimationFrame(quadro);
         } else {
           ctx.clearRect(0, 0, largura, altura);
@@ -402,6 +476,8 @@
           setTimeout(soltar, (janela / total) * (0.6 + Math.random() * 0.8) * (1 - fase * 0.35));
         };
         soltar();
+        // No fim da janela, as faíscas desenham o ano novo.
+        setTimeout(() => soltarAno(new Date().getFullYear()), janela * 0.6);
       }
 
       // Se a virada chegar com a página aberta, dispara o show uma vez.

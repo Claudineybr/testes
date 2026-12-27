@@ -88,6 +88,8 @@
     .serie-hero.pk .serie-inner { max-width: 700px; padding: 40px 44px 44px; }
     .serie-hero.pk .serie-poster { display: none; }
     .serie-texto { min-width: 0; }
+    /* Contagem de Ano Novo dentro da ficha. */
+    .chip-ano { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; color: #1a1200; background: var(--ouro); box-shadow: 0 4px 16px rgba(255, 212, 94, 0.35); text-shadow: none; }
     .meta-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; font-size: 0.95rem; font-weight: 600; color: var(--suave); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
     .meta-linha .nota { color: var(--ouro); font-weight: 800; }
     .meta-linha .qual-tag { padding: 2px 9px; border-radius: 6px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: #ffe6a3; background: rgba(255, 212, 94, 0.18); border: 1px solid rgba(255, 212, 94, 0.5); text-shadow: none; }
