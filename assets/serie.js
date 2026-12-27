@@ -11,6 +11,7 @@
       FETCH_TIMEOUT_MS: 12000,
       TROCA_FUNDO_MS: 10000,
       FOGOS_INTERVALO_MS: 10000,
+      DIAS_FESTA_ANO_NOVO: 7,
       QTD_LUZES: 36,
       // Índice leve: 16 pedaços em catalogo/ (gerados por gerar_home.py), um por faixa de títulos.
       EPS_URL: 'catalogo/eps-',
@@ -98,7 +99,7 @@
       setInterval(() => { if (!document.hidden) trocar(); }, CONFIG.TROCA_FUNDO_MS);
     }
 
-    // Fogos de artifício em canvas: um ao abrir e outro a cada ~25 s. Pausa na aba oculta.
+    // Fogos de artifício em canvas: rajadas coloridas e show especial na virada. Pausa na aba oculta.
     function iniciarFogos() {
       if (reduzirMovimento) return;
       const canvas = $('fogos');
@@ -106,14 +107,18 @@
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // Paleta do Réveillon: dourado, champanhe e branco quente.
-      const CORES = ['#ffd45e', '#f7e7c1', '#d4a017', '#fff4cc', '#ffbf47', '#ffffff'];
+      // Paleta do Réveillon: dourado e branco, com cores vivas para variar.
+      const CORES = [
+        '#ffd45e', '#f7e7c1', '#fff4cc', '#ffbf47', '#ffffff',
+        '#ff5a4f', '#ff4f8b', '#ff8f3f', '#ffe14d', '#5ff2b0',
+        '#4fd8ff', '#5e8bff', '#b06bff', '#ff6bd6',
+      ];
       const leve = window.innerWidth <= 768 || (navigator.hardwareConcurrency || 8) <= 4;
-      const QTD_PARTICULAS = leve ? 84 : 150;
+      const QTD_PARTICULAS = leve ? 90 : 150;
       const RAIO = leve ? 1.9 : 2.4;
 
       let largura = 0, altura = 0, rafId = 0, ultimo = 0;
-      let foguetes = [], particulas = [];
+      let foguetes = [], particulas = [], flashes = [];
 
       function redimensionar() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -132,14 +137,20 @@
         ultimo = 0;
         foguetes = [];
         particulas = [];
+        flashes = [];
         ctx.clearRect(0, 0, largura, altura);
       }
 
       function explodir(foguete) {
-        const qtd = QTD_PARTICULAS + Math.floor(Math.random() * 30);
+        const forca = foguete.forca || 1;
+        const qtd = Math.round((QTD_PARTICULAS + Math.floor(Math.random() * 30)) * forca);
+        const anel = foguete.estilo === 1;
+        flashes.push({ x: foguete.x, y: foguete.y, cor: foguete.cor, vida: 0, max: 0.22, forca });
         for (let i = 0; i < qtd; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const vel = 70 + Math.random() * 300;
+          const ang = anel ? (i / qtd) * Math.PI * 2 + Math.random() * 0.05 : Math.random() * Math.PI * 2;
+          const vel = (anel ? 170 + Math.random() * 40 : 70 + Math.random() * 300) * forca;
+          const cor = foguete.cor2 && i % 2 ? foguete.cor2
+            : (Math.random() < 0.8 ? foguete.cor : CORES[Math.floor(Math.random() * CORES.length)]);
           particulas.push({
             x: foguete.x, y: foguete.y,
             px: foguete.x, py: foguete.y,
@@ -147,8 +158,9 @@
             vy: Math.sin(ang) * vel,
             vida: 0,
             max: 1.1 + Math.random() * 0.9,
-            cor: Math.random() < 0.75 ? foguete.cor : CORES[Math.floor(Math.random() * CORES.length)],
-            tam: RAIO * (0.6 + Math.random() * 0.8),
+            cor,
+            tam: RAIO * (0.6 + Math.random() * 0.8) * (0.85 + forca * 0.15),
+            peso: anel ? 40 : 90,
           });
         }
       }
@@ -158,6 +170,25 @@
         ultimo = agora;
         ctx.clearRect(0, 0, largura, altura);
         ctx.globalCompositeOperation = 'lighter';
+
+        // Clarão no ponto da explosão.
+        for (let i = flashes.length - 1; i >= 0; i--) {
+          const fl = flashes[i];
+          fl.vida += dt;
+          if (fl.vida >= fl.max) { flashes.splice(i, 1); continue; }
+          const t = 1 - fl.vida / fl.max;
+          const forca = fl.forca || 1;
+          const raio = 90 * (1.2 - t * 0.5) * forca;
+          const grad = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, raio);
+          grad.addColorStop(0, fl.cor);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalAlpha = t * 0.55 * Math.min(1.25, forca);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, raio, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
 
         for (let i = foguetes.length - 1; i >= 0; i--) {
           const f = foguetes[i];
@@ -183,7 +214,7 @@
           p.px = p.x; p.py = p.y;
           const atrito = Math.pow(0.96, dt * 60);
           p.vx *= atrito;
-          p.vy = p.vy * atrito + 90 * dt;
+          p.vy = p.vy * atrito + p.peso * dt;
           p.x += p.vx * dt;
           p.y += p.vy * dt;
           const alfa = Math.max(0, 1 - p.vida / p.max);
@@ -203,7 +234,7 @@
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
 
-        if (foguetes.length || particulas.length) {
+        if (foguetes.length || particulas.length || flashes.length) {
           rafId = requestAnimationFrame(quadro);
         } else {
           ctx.clearRect(0, 0, largura, altura);
@@ -212,35 +243,79 @@
         }
       }
 
-      function dispararFoguete() {
+      function dispararFoguete(forca) {
         if (document.hidden) return;
-        const x = largura * (0.15 + Math.random() * 0.7);
-        const alvoY = altura * (0.16 + Math.random() * 0.26);
+        const f = forca || 1;
+        const x = largura * (0.12 + Math.random() * 0.76);
+        const alvoY = altura * (0.14 + Math.random() * 0.3);
         const subida = 0.75 + Math.random() * 0.35;
+        const cor = CORES[Math.floor(Math.random() * CORES.length)];
+        // Estilo 0: estouro comum. 1: anel. 2: duas cores.
+        const estilo = Math.floor(Math.random() * 3);
+        let cor2 = null;
+        if (estilo === 2) {
+          do { cor2 = CORES[Math.floor(Math.random() * CORES.length)]; } while (cor2 === cor);
+        }
         foguetes.push({
           x, y: altura + 8, px: x, py: altura + 8,
           vx: (Math.random() - 0.5) * 60,
           vy: (alvoY - altura) / subida,
           alvoY,
-          cor: CORES[Math.floor(Math.random() * CORES.length)],
+          cor,
+          cor2,
+          estilo,
+          forca: f,
         });
         if (!rafId) { ultimo = performance.now(); rafId = requestAnimationFrame(quadro); }
       }
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) parar();
+        else if (showPendente) showDeVirada();
       });
 
-      // Rajada: 3 foguetes no desktop, 2 no celular, em sequência rápida.
+      // Rajada: 5 foguetes no desktop, 3 no celular, em sequência rápida.
       function rajada() {
         if (document.hidden) return;
-        const qtd = leve ? 2 : 3;
+        const qtd = leve ? 3 : 5;
         for (let i = 0; i < qtd; i++) {
-          setTimeout(() => { if (!document.hidden) dispararFoguete(); }, i * 220);
+          setTimeout(() => { if (!document.hidden) dispararFoguete(); }, i * 170);
         }
       }
 
-      setTimeout(rajada, 400);
+      // Show especial da virada: mais foguetes, maiores, em salvas que aceleram no fim.
+      let showPendente = false;
+      let anoAtual = new Date().getFullYear();
+      function showDeVirada() {
+        if (document.hidden) { showPendente = true; return; }
+        showPendente = false;
+        const total = leve ? 12 : 22;
+        const janela = leve ? 4200 : 5600;
+        let i = 0;
+        const soltar = () => {
+          if (i >= total || document.hidden) return;
+          const fase = i / total;
+          dispararFoguete(fase < 0.7 ? 1.25 : 1.4);
+          i++;
+          setTimeout(soltar, (janela / total) * (0.6 + Math.random() * 0.8) * (1 - fase * 0.35));
+        };
+        soltar();
+      }
+
+      // Se a virada chegar com a página aberta, dispara o show uma vez.
+      setInterval(() => {
+        const ano = new Date().getFullYear();
+        if (ano > anoAtual) showDeVirada();
+        anoAtual = ano;
+      }, 1000);
+
+      // Abrindo já no Ano Novo (1º a 7 de janeiro), o show é a primeira atração.
+      function emFesta() {
+        const a = new Date();
+        return a.getMonth() === 0 && a.getDate() <= CONFIG.DIAS_FESTA_ANO_NOVO;
+      }
+      if (emFesta()) setTimeout(showDeVirada, 400);
+      else setTimeout(rajada, 400);
       setInterval(rajada, CONFIG.FOGOS_INTERVALO_MS);
     }
 

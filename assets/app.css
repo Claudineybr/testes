@@ -116,6 +116,12 @@
     .ordem { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
     .ordem label { display: inline-flex; align-items: center; gap: 8px; color: var(--mudo); font-size: 0.88rem; font-weight: 600; }
     .contagem-ano-novo { display: inline-block; margin: 0 0 10px 10px; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; color: #1a1200; background: var(--ouro); box-shadow: 0 4px 16px rgba(255, 212, 94, 0.35); }
+    /* Contagem gigante dos últimos 10 segundos e a mensagem da virada (criada pelo JS). */
+    .contagem-gigante { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; padding: 20px; pointer-events: none; text-align: center; }
+    .contagem-gigante-num { font-size: clamp(9rem, 42vw, 30rem); line-height: 0.85; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: #ffe9a8; background: linear-gradient(180deg, #fff8dc 0%, #ffd45e 45%, #f2a900 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 28px rgba(255, 196, 60, 0.8)) drop-shadow(0 0 90px rgba(255, 150, 30, 0.5)); animation: contagem-pulso 0.95s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+    .contagem-gigante.feliz .contagem-gigante-num { font-size: clamp(2.2rem, 12vw, 10rem); line-height: 1; letter-spacing: 0; animation: contagem-feliz 1s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+    @keyframes contagem-pulso { 0% { transform: scale(1.5); opacity: 0; } 35% { opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes contagem-feliz { 0% { transform: scale(0.6); opacity: 0; } 55% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
     .btn-surpresa { font: inherit; font-weight: 800; cursor: pointer; color: #1a1200; background: var(--ouro); border: 0; border-radius: 999px; padding: 8px 18px; margin-left: auto; transition: transform .2s, box-shadow .2s; }
     .btn-surpresa:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 6px 20px rgba(255, 212, 94, 0.4); }
     .ordem select { font: inherit; color: #fff; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--vidro-borda); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
