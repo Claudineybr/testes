@@ -480,6 +480,9 @@
         setTimeout(() => soltarAno(new Date().getFullYear()), janela * 0.6);
       }
 
+      // Botão "Soltar fogos" do herói de festa.
+      window.addEventListener('clauflix:fogos', () => showDeVirada());
+
       // Se a virada chegar com a página aberta, dispara o show uma vez.
       setInterval(() => {
         const ano = new Date().getFullYear();
@@ -544,6 +547,12 @@
     const grid = $('catalogGrid');
     const paginacao = $('paginationContainer');
     const searchInput = $('searchInput');
+    const faixaAno = $('faixaAno');
+    const faixaTexto = $('faixaTexto');
+    const rodapeAno = $('rodapeAno');
+    const btnTema = $('btnTema');
+    const btnBusca = $('btnBusca');
+    const cabecalho = $('topo');
     const tituloSecao = $('tituloSecao');
     const contagem = $('contagem');
     const filtroGeneros = $('filtroGeneros');
@@ -1069,6 +1078,22 @@
       const s = Math.floor((restante % 60000) / 1000);
       return `🎆 Faltam ${dois(h)}:${dois(m)}:${dois(s)} para ${ano}!`;
     }
+    // Faixa de Ano Novo abaixo do cabeçalho: substitui o selo solto do herói.
+    function atualizarFaixaAno() {
+      if (document.documentElement.dataset.view !== 'home') { faixaAno.hidden = true; return; }
+      const agora = new Date();
+      faixaTexto.textContent = emFestaDeAnoNovo()
+        ? `🎉 Feliz ${agora.getFullYear()}! Dia ${agora.getDate()} de ${CONFIG.DIAS_FESTA_ANO_NOVO} da festa`
+        : textoContagem();
+      faixaAno.hidden = false;
+    }
+    // Rodapé de festa: conta o dia da festa de 1º a 7 de janeiro.
+    function atualizarRodapeAno() {
+      if (!emFestaDeAnoNovo()) { rodapeAno.hidden = true; return; }
+      rodapeAno.hidden = false;
+      rodapeAno.textContent = `🎉 Festa de Ano Novo · dia ${new Date().getDate()} de ${CONFIG.DIAS_FESTA_ANO_NOVO}`;
+    }
+
     // Contagem gigante em tela cheia: mostra 10…1 nos últimos 10 segundos e "Feliz ANO!"
     // na virada e durante os 7 dias de festa (8 s ao abrir e depois a cada 30 s).
     // O elemento nasce no JS e só aparece quando é hora.
@@ -1156,6 +1181,7 @@
       // Mantém o <html data-view> em sincronia com a aba: o CSS usa isso para não pintar
       // as reservas da home (hero e trilho) quando a view é outra.
       document.documentElement.dataset.view = view || 'home';
+      atualizarFaixaAno();
       document.querySelectorAll('nav a').forEach((a) => {
         const ativo = a.dataset.view === view;
         a.classList.toggle('active', ativo);
@@ -1264,8 +1290,34 @@
       return { href: urlDoItem(item), filme: true, url: item.videoUrl, inicio: Math.round(p.time), rotulo: 'Retomar' };
     }
 
+    // Nos 7 dias de festa o destaque vira um cartão de Ano Novo.
+    function renderizarHeroFesta() {
+      hero.classList.add('hero-festa');
+      hero.hidden = false;
+      const ano = new Date().getFullYear();
+      const versao = `festa-${ano}`;
+      if (hero.dataset.k === versao) return;
+      hero.dataset.k = versao;
+      hero.style.removeProperty('--capa');
+      hero.innerHTML = `
+        <div class="hero-bg"></div>
+        <div class="hero-inner">
+          <div class="hero-texto">
+            <span class="eyebrow">🎆 Especial Ano Novo</span>
+            <h2 class="hero-titulo">Feliz ${ano}!</h2>
+            <p class="hero-sub solo">Que o ano novo venha com muita maratona. Explore os destaques ou solte fogos com um clique na tela.</p>
+            <div class="hero-acoes">
+              <a href="#conteudo" class="btn btn-primary">▶ Ver os destaques</a>
+              <button type="button" class="btn btn-vidro" data-acao="fogos">🎆 Soltar fogos</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
     function renderizarHero() {
       if (estado.view !== 'home' || estado.busca || generoAtivo() || filtrosExtras() || !estado.destaques.length) { hero.hidden = true; return; }
+      hero.classList.remove('hero-festa');
+      if (emFestaDeAnoNovo()) { renderizarHeroFesta(); return; }
 
       const item = estado.destaques.find(temCapa) || estado.destaques[0];
       const k = chave(item);
@@ -1287,7 +1339,6 @@
           ${capa ? `<img class="hero-poster" src="${esc(capa)}" alt="Capa de ${titulo}" width="500" height="750" decoding="async">` : ''}
           <div class="hero-texto">
             <span class="eyebrow">🎆 Especial Ano Novo · Em destaque</span>
-            <span class="contagem-ano-novo" aria-live="off">${textoContagem()}</span>
             <h2 class="hero-titulo">${titulo}</h2>
             <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}${item._qualidade ? ` · <b class="hero-qual" title="Qualidade do vídeo">${esc(item._qualidade)}</b>` : ''}</p>
             ${generos.length ? `<div class="hero-generos">${generos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
@@ -1652,6 +1703,7 @@
       if (e.target.closest('[data-acao="tentar"]')) { iniciar(); return; }
       if (e.target.closest('[data-acao="ir-home"]')) { window.location.href = '/'; return; }
       if (e.target.closest('[data-acao="ir-filmes"]')) { mudarView('filmes'); return; }
+      if (e.target.closest('[data-acao="fogos"]')) { window.dispatchEvent(new Event('clauflix:fogos')); return; }
 
       const rem = e.target.closest('[data-remover]');
       if (rem) { gravarHistorico(lerHistorico().filter((h) => h.k !== rem.dataset.remover)); renderizarContinuar(); return; }
@@ -1945,12 +1997,54 @@
     iniciarSlideshow();
     iniciarFogos();
     iniciarLuzes();
+
+    // Tema claro/escuro: a escolha fica salva e o <head> já aplica antes do primeiro paint.
+    const TEMA_KEY = 'clauFlix_tema';
+    let tema = 'escuro';
+    try { tema = localStorage.getItem(TEMA_KEY) === 'claro' ? 'claro' : 'escuro'; } catch (e) { /* sem storage */ }
+    function aplicarTema(escolhido) {
+      const claro = escolhido === 'claro';
+      document.documentElement.dataset.tema = claro ? 'claro' : 'escuro';
+      // A barra do navegador acompanha o tema; sem isso ela fica escura no modo claro.
+      const metaCor = document.querySelector('meta[name="theme-color"]');
+      if (metaCor) metaCor.setAttribute('content', claro ? '#f6f0df' : '#060606');
+      btnTema.textContent = claro ? '🌙' : '☀️';
+      btnTema.setAttribute('aria-pressed', String(claro));
+      btnTema.setAttribute('aria-label', claro ? 'Mudar para o modo escuro' : 'Mudar para o modo claro');
+    }
+    aplicarTema(tema);
+    btnTema.addEventListener('click', () => {
+      tema = tema === 'claro' ? 'escuro' : 'claro';
+      aplicarTema(tema);
+      try { localStorage.setItem(TEMA_KEY, tema); } catch (e) { /* sem storage */ }
+    });
+
+    // No celular a busca fica atrás da lupa do cabeçalho.
+    btnBusca.addEventListener('click', () => {
+      const aberta = cabecalho.classList.toggle('busca-aberta');
+      btnBusca.setAttribute('aria-expanded', String(aberta));
+      btnBusca.setAttribute('aria-label', aberta ? 'Fechar busca' : 'Abrir busca');
+      if (aberta) setTimeout(() => searchInput.focus(), 30);
+    });
+
     // A contagem regressiva vira horas/minutos/segundos no dia 31: atualiza o texto a cada segundo.
+    // A festa também muda com a página aberta: na virada, os cartões ganham a moldura dourada
+    // e o herói vira o cartão de Ano Novo, sem precisar recarregar.
+    let festa = emFestaDeAnoNovo();
+    document.body.classList.toggle('festa', festa);
     setInterval(() => {
-      const el = document.querySelector('.contagem-ano-novo');
-      if (el) el.textContent = textoContagem();
+      const festaAgora = emFestaDeAnoNovo();
+      if (festaAgora !== festa) {
+        festa = festaAgora;
+        document.body.classList.toggle('festa', festa);
+        renderizarHero();
+      }
+      atualizarFaixaAno();
+      atualizarRodapeAno();
       atualizarContagemGigante();
     }, 1000);
+    atualizarFaixaAno();
+    atualizarRodapeAno();
     atualizarContagemGigante();
     iniciar();
   })();

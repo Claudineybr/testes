@@ -304,3 +304,120 @@
         mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent);
       }
     }
+
+    /* =====================================================================
+       12. ANO NOVO: FAIXA, HERÓI DE FESTA, MOLDURA DOS CARDS, RODAPÉ,
+           MODO CLARO E CABEÇALHO COMPACTO NO CELULAR (27/12/2026)
+       ===================================================================== */
+    /* Faixa de Ano Novo no topo da home. */
+    .faixa-ano {
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 8px 16px; font-size: 0.86rem; font-weight: 800; color: #2a1d00;
+      background: linear-gradient(90deg, #ffcf4a, #ffe9a3 50%, #ffcf4a);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.18); box-shadow: 0 4px 18px rgba(255, 196, 60, 0.28);
+    }
+    .faixa-ano .faixa-luzes {
+      flex: 1 1 auto; height: 10px; max-width: 260px;
+      background-image: radial-gradient(circle, #fffbe6 2.5px, transparent 3px); background-size: 18px 10px;
+      animation: piscar 2.4s ease-in-out infinite;
+    }
+    .faixa-texto { text-align: center; }
+    /* A faixa é da home. O <head> já marca a aba antes da primeira pintura, então fora da
+       home ela não aparece nem por um quadro. */
+    html:not([data-view="home"]) .faixa-ano { display: none; }
+
+    /* Botões de ícone do cabeçalho: busca no celular e troca de tema. */
+    .btn-icone {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--vidro-borda);
+      background: rgba(255, 255, 255, 0.08); color: var(--texto); font-size: 1.1rem; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-icone:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+    .btn-busca { display: none; }
+
+    /* Cartões com moldura dourada durante os 7 dias de festa. */
+    body.festa .card {
+      border-color: rgba(255, 212, 94, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 212, 94, 0.18);
+    }
+    body.festa .hero { border-color: rgba(255, 212, 94, 0.5); }
+
+    /* Herói de Ano Novo nos 7 dias de festa. */
+    .hero-festa { min-height: 380px; }
+    .hero-festa .hero-bg { background: radial-gradient(circle at 50% 40%, #4a2f0d, #120c04 70%); filter: none; transform: none; }
+    .hero-festa .hero-inner { justify-content: center; text-align: center; }
+    .hero-festa .hero-texto { max-width: 640px; }
+    .hero-festa .hero-titulo {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      background: linear-gradient(180deg, #fff8dc, #ffd45e 55%, #f2a900);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-festa .hero-acoes { justify-content: center; }
+
+    /* Rodapé de festa. */
+    .rodape-ano { display: inline-block; margin: 4px 0 12px; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 800; color: #1a1200; background: var(--ouro); }
+
+    @media (max-width: 640px) {
+      /* Cabeçalho compacto: a busca vira uma lupa que abre a barra. */
+      .btn-busca { display: inline-flex; order: 1; }
+      .search-container { display: none; }
+      header.busca-aberta .search-container { display: block; order: 5; flex-basis: 100%; max-width: 100%; }
+      /* Grade mais densa: 3 cartões por linha. */
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .card-info { padding: 9px 9px 11px; }
+      .card-info h3 { font-size: 0.82rem; height: 3.2em; margin-bottom: 6px; }
+      .card-info .meta { font-size: 0.7rem; }
+      .card-media::after { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 1.1rem; }
+      .tag { font-size: 0.6rem; padding: 3px 7px; }
+      .nota-selo, .qual-selo { font-size: 0.6rem; padding: 2px 6px; }
+      /* A faixa tem texto longo ("Festa de Ano Novo · dia 3 de 7") e as luzes decorativas
+         tomavam a largura toda: no celular sobra só o texto. */
+      .faixa-ano { font-size: 0.8rem; padding: 7px 10px; gap: 0; }
+      .faixa-ano .faixa-luzes { display: none; }
+    }
+
+    /* Modo claro: o cabeçalho e o catálogo seguem o tema; o herói continua escuro. */
+    html[data-tema="claro"] {
+      --bg: #f6f0df; --vidro: rgba(255, 255, 255, 0.85); --vidro-forte: rgba(255, 255, 255, 0.96);
+      --vidro-borda: rgba(120, 90, 20, 0.22); --texto: #211809;
+      --suave: rgba(33, 24, 9, 0.88); --mudo: rgba(33, 24, 9, 0.72);
+    }
+    html[data-tema="claro"] body { background: #f6f0df; color: #211809; }
+    html[data-tema="claro"] .bg-overlay { background: linear-gradient(rgba(246, 240, 223, 0.42), rgba(246, 240, 223, 0.66)); }
+    html[data-tema="claro"] header { background: linear-gradient(rgba(255, 251, 240, 0.94), rgba(255, 251, 240, 0.78)); }
+    html[data-tema="claro"] header.rolou { background: rgba(255, 251, 240, 0.98); }
+    html[data-tema="claro"] .search-container input { background: rgba(0, 0, 0, 0.06); color: #211809; }
+    html[data-tema="claro"] .search-container input::placeholder { color: rgba(33, 24, 9, 0.6); }
+    html[data-tema="claro"] nav ul { background: rgba(0, 0, 0, 0.06); }
+    html[data-tema="claro"] nav ul li a { color: #211809; }
+    html[data-tema="claro"] nav ul li a:hover { background: rgba(0, 0, 0, 0.08); }
+    html[data-tema="claro"] .btn-icone { background: rgba(0, 0, 0, 0.06); }
+    html[data-tema="claro"] .logo span { -webkit-text-fill-color: #211809; }
+    html[data-tema="claro"] .section h1, html[data-tema="claro"] .section h2 { text-shadow: none; }
+    html[data-tema="claro"] .card-link, html[data-tema="claro"] .card-info h3 { color: #211809; }
+    html[data-tema="claro"] .card { box-shadow: 0 8px 20px rgba(80, 60, 20, 0.18); }
+    html[data-tema="claro"] .card-info .meta { color: rgba(33, 24, 9, 0.72); }
+    html[data-tema="claro"] .hero, html[data-tema="claro"] .hero-festa { color: #f6f3ea; }
+    html[data-tema="claro"] .skeleton-card, html[data-tema="claro"] .estado-grid { background: rgba(255, 255, 255, 0.7); }
+    html[data-tema="claro"] .page-btn { color: #211809; }
+    html[data-tema="claro"] .chip { color: #211809; background: rgba(0, 0, 0, 0.05); }
+    html[data-tema="claro"] footer { background: linear-gradient(transparent, rgba(246, 240, 223, 0.95)); }
+    /* No modo claro o herói continua escuro: o texto dele fica claro. */
+    html[data-tema="claro"] .hero .hero-titulo { color: #f6f3ea; }
+    html[data-tema="claro"] .hero .hero-sub, html[data-tema="claro"] .hero .hero-sub b { color: #f6f3ea; }
+    html[data-tema="claro"] .hero .hero-generos span { color: #f6f3ea; }
+    html[data-tema="claro"] .hero .hero-acoes .fav-btn { color: #f6f3ea; }
+    html[data-tema="claro"] .hero-festa .hero-titulo { color: transparent; }
+    /* Contraste no modo claro: ouro claro sobre creme quase some (nota, logo, rodapé,
+       estados vazios e o select de ordenação ficavam ilegíveis). */
+    html[data-tema="claro"] .rating,
+    html[data-tema="claro"] .aviso-mais { color: #8a6414; }
+    html[data-tema="claro"] .logo,
+    html[data-tema="claro"] footer strong { background-image: linear-gradient(135deg, #a9781a, #8a6414); }
+    html[data-tema="claro"] .estado-grid h3 { color: #211809; }
+    html[data-tema="claro"] .ordem select { color: #211809; background: rgba(0, 0, 0, 0.05); }
+    html[data-tema="claro"] .ordem select option { color: #211809; }
+    html[data-tema="claro"] .chip:hover { background: rgba(0, 0, 0, 0.12); color: #211809; }
+    html[data-tema="claro"] .btn-icone:hover { background: rgba(0, 0, 0, 0.13); }
+    html[data-tema="claro"] :focus-visible { outline-color: #8a6414; }

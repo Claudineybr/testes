@@ -33,9 +33,9 @@
   <link rel="preconnect" href="https://images.unsplash.com">
     <!-- Marca a aba antes do primeiro paint (hash liberado na CSP): fora da home o HTML
        não pinta o hero nem o trilho de Ano Novo, que o JS remove depois e faria a página pular. -->
-  <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}try{var h=JSON.parse(localStorage.getItem('clauFlix_historico_v1')||'null');if(Array.isArray(h)&&h.some(function(x){return x&&x.k&&x.titulo}))document.documentElement.dataset.continuar='1'}catch(e){}</script>
+  <script>try{var v=new URLSearchParams(location.search).get('view');document.documentElement.dataset.view=/^(filmes|series|favoritos)$/.test(v||'')?v:'home'}catch(e){document.documentElement.dataset.view='home'}try{var h=JSON.parse(localStorage.getItem('clauFlix_historico_v1')||'null');if(Array.isArray(h)&&h.some(function(x){return x&&x.k&&x.titulo}))document.documentElement.dataset.continuar='1'}catch(e){}try{if(localStorage.getItem('clauFlix_tema')==='claro')document.documentElement.dataset.tema='claro'}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clau Flix","alternateName":"ClauFlix","url":"https://testes-f1t.pages.dev/","description":"Catálogo de filmes e séries para o Ano Novo com capas, notas, gêneros e player direto no navegador.","inLanguage":"pt-BR"}</script>
-  <link rel="stylesheet" href="/assets/app.css?v=45">
+  <link rel="stylesheet" href="/assets/app.css?v=49">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
 
   <header id="topo">
     <a href="./" class="logo" data-view="home" aria-label="Clau Flix - ir para o início"><img class="logo-icone" src="/icones/logo.svg" alt="" aria-hidden="true" width="176" height="226">Clau <span>Flix</span></a>
+    <button type="button" class="btn-icone btn-busca" id="btnBusca" aria-label="Abrir busca" aria-expanded="false" aria-controls="searchInput">🔍</button>
     <div class="search-container" role="search">
       <input type="search" id="searchInput" placeholder="Pesquisar séries ou filmes..." aria-label="Pesquisar séries ou filmes" autocomplete="off">
       <span class="search-icon" aria-hidden="true">🔍</span>
@@ -58,8 +59,17 @@
         <li><a href="?view=favoritos" id="nav-favoritos" data-view="favoritos">⭐ <span class="nav-minha">Minha </span>Lista</a></li>
       </ul>
     </nav>
+    <button type="button" class="btn-icone btn-tema" id="btnTema" aria-label="Mudar para o modo claro" aria-pressed="false">☀️</button>
     <div class="luzes" id="luzes" aria-hidden="true"></div>
   </header>
+
+  <!-- A faixa nasce visível: se o JS a revelasse depois da carga, ela empurraria o herói
+       para baixo (CLS). O <head> marca [data-view] e o CSS a esconde fora da home. -->
+  <div class="faixa-ano" id="faixaAno">
+    <span class="faixa-luzes" aria-hidden="true"></span>
+    <span class="faixa-texto" id="faixaTexto">🎆 Especial Ano Novo</span>
+    <span class="faixa-luzes" aria-hidden="true"></span>
+  </div>
 
   <section class="hero" id="hero" aria-label="Em destaque">
     <div class="sk hero-sk" aria-hidden="true"></div>
@@ -102,6 +112,7 @@
 
   <footer>
     <p>© <span id="anoAtual">2025</span> <strong>Clau Flix</strong> — 🎆 Feliz Ano Novo! 🥂</p>
+    <p class="rodape-ano" id="rodapeAno" hidden></p>
     <p class="creditos">Capas, notas, gêneros e metadados: <a href="https://www.themoviedb.org/" rel="noopener noreferrer" target="_blank">TMDB</a>. Este site usa a API do TMDB, mas não é endossado nem certificado pelo TMDB. Os vídeos são reproduzidos de provedores externos indicados na ficha de cada título.</p>
   </footer>
 
@@ -117,6 +128,6 @@
   </div>
 
   <script src="/player.js?v=32"></script>
-    <script src="/assets/home.js?v=59"></script>
+    <script src="/assets/home.js?v=62"></script>
 </body>
 </html>
