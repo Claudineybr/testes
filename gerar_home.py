@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera os arquivos leves que o site baixa (tudo dentro de catalogo/):
 
-  home.json    ~12 KB  destaques + especial de Natal + contagem de gêneros/décadas
+  home.json    ~12 KB  destaques + especial de Ano Novo + contagem de gêneros/décadas
   cartoes.json ~3 MB   um cartão por título (nota e gêneros embutidos), para
                        Filmes, Séries, busca e Minha Lista
   videos.json  ~1,6 MB link do filme -> URL do vídeo, só quando for tocar
@@ -43,7 +43,7 @@ SHARDS = 16
 SAIDA_EPS = os.path.join(PASTA, "eps-{:02d}.json")
 
 QTD_DESTAQUES = 20
-QTD_NATAL = 20
+QTD_ANO_NOVO = 20
 MAX_GENEROS_HERO = 3
 GENERO_INDEFINIDO = "indefinido"
 
@@ -53,8 +53,8 @@ RX_EP = re.compile(r"^(.+?)_(?:t(\d+)e(?:p)?(\d+)|(\d+)x(\d+))(?:_\d+)?$", re.I)
 RX_ID_EP = re.compile(r"^(\d+|tt\d+)s\d+e\d+$", re.I)
 RX_ANO_TITULO = re.compile(r"\(((?:19|20)\d{2})\)")
 RX_ANO_LINK = re.compile(r"[_\- ]((?:19|20)\d{2})(?:\.html?)?$")
-RX_NATAL = re.compile(
-    r"\b(natal|natalin[oa]s?|christmas|xmas|noel|grinch|navidad|expresso polar|polar express|santa claus)\b"
+RX_ANO_NOVO = re.compile(
+    r"(ano[- ]novo|reveillon|new year|vespera de ano|noite de ano novo|feliz ano)"
 )
 
 
@@ -333,7 +333,7 @@ def main():
         return hashlib.sha1((hoje + "|" + chave(item)).encode("utf-8")).hexdigest()
 
     destaques = sorted(titulos, key=sorteio)[:QTD_DESTAQUES]
-    natal = [t for t in titulos if RX_NATAL.search(normalizar(t["titulo"]))][:QTD_NATAL]
+    ano_novo = [t for t in titulos if RX_ANO_NOVO.search(normalizar(t["titulo"]))][:QTD_ANO_NOVO]
 
     generos = {}
     for t in titulos:
@@ -348,7 +348,7 @@ def main():
         "generos": dict(sorted(generos.items(), key=lambda kv: (-kv[1], normalizar(kv[0])))),
         "decadas": decadas,
         "destaques": destaques,
-        "natal": natal,
+        "anoNovo": ano_novo,
         "recentes": [],  # o site não tem seção de adicionados recentemente (não existe data de inclusão nos dados)
     }
 
@@ -410,7 +410,7 @@ def main():
     print(f"{SAIDA_VERSAO}: v={versao}")
     print(f"{SAIDA}: {kb(SAIDA):.1f} KB — {len(titulos)} títulos "
           f"({len(filmes)} filmes, {len(series)} séries), {len(destaques)} destaques, "
-          f"{len(natal)} no especial de Natal, {len(generos)} gêneros, {len(decadas)} décadas")
+          f"{len(ano_novo)} no especial de Ano Novo, {len(generos)} gêneros, {len(decadas)} décadas")
     print(f"{SAIDA_CARTOES}: {kb(SAIDA_CARTOES):.1f} KB — {len(cartoes)} cartões")
     print(f"{SAIDA_BUSCA}: {kb(SAIDA_BUSCA):.1f} KB — {len(busca)} títulos para busca")
     print(f"{SAIDA_VIDEOS}: {kb(SAIDA_VIDEOS):.1f} KB — {len(videos)} filmes com vídeo")

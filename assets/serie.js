@@ -10,8 +10,7 @@
       WORKER_URL: 'https://proxy-videos.claudineibu12.workers.dev/',
       FETCH_TIMEOUT_MS: 12000,
       TROCA_FUNDO_MS: 10000,
-      NEVE_INTERVALO_MS: 200,
-      NEVE_MAX_FLOCOS: 60,
+      FOGOS_INTERVALO_MS: 10000,
       QTD_LUZES: 36,
       // Índice leve: 16 pedaços em catalogo/ (gerados por gerar_home.py), um por faixa de títulos.
       EPS_URL: 'catalogo/eps-',
@@ -24,11 +23,10 @@
     };
 
     const FUNDOS = [
-      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1280&q=60&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1280&q=60&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1280&q=60&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1280&q=60&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1280&q=60&auto=format&fit=crop'
+      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1280&q=60&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1524824267900-2fa9cbf7a506?w=1280&q=60&auto=format&fit=crop'
     ];
 
     const LS_FAVORITOS = 'clauFlix_favoritos_v1';
@@ -74,7 +72,7 @@
     }
 
     // ===================================================================
-    // 3. FUNDO, NEVE E LUZES
+    // 3. FUNDO, FOGOS E LUZES
     // ===================================================================
     function iniciarSlideshow() {
       const container = $('bg-slideshow');
@@ -100,34 +98,154 @@
       setInterval(() => { if (!document.hidden) trocar(); }, CONFIG.TROCA_FUNDO_MS);
     }
 
-    function iniciarNeve() {
+    // Fogos de artifício em canvas: um ao abrir e outro a cada ~25 s. Pausa na aba oculta.
+    function iniciarFogos() {
       if (reduzirMovimento) return;
-      const container = $('snow-container');
-      // Flocos brancos e enfeites de Natal caindo (laços, corações, pirulitos, doces, brilhos).
-      const flocos = ['❅', '❆', '❄', '✧'];
-      const enfeites = ['✨', '🎀', '💖', '💗', '🍭', '🍬'];
+      const canvas = $('fogos');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-      setInterval(() => {
-        if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
-        const floco = document.createElement('div');
-        const ehEnfeite = Math.random() < 0.22;
-        floco.className = ehEnfeite ? 'snowflake enfeite' : 'snowflake';
-        floco.textContent = ehEnfeite
-          ? enfeites[Math.floor(Math.random() * enfeites.length)]
-          : flocos[Math.floor(Math.random() * flocos.length)];
-        floco.style.left = Math.random() * 100 + 'vw';
-        floco.style.fontSize = (ehEnfeite ? Math.random() * 8 + 10 : Math.random() * 15 + 10) + 'px';
-        // Enfeites ficam discretos: emoji grande em cima do texto atrapalhava a leitura.
-        floco.style.opacity = ehEnfeite ? Math.random() * 0.16 + 0.14 : Math.random() * 0.5 + 0.45;
-        floco.style.animationDuration = Math.random() * 6 + 5 + 's';
-        floco.style.setProperty('--deriva', Math.random() * 60 - 30 + 'px');
-        floco.addEventListener('animationend', () => floco.remove(), { once: true });
-        container.appendChild(floco);
-      }, CONFIG.NEVE_INTERVALO_MS);
+      // Paleta do Réveillon: dourado, champanhe e branco quente.
+      const CORES = ['#ffd45e', '#f7e7c1', '#d4a017', '#fff4cc', '#ffbf47', '#ffffff'];
+      const leve = window.innerWidth <= 768 || (navigator.hardwareConcurrency || 8) <= 4;
+      const QTD_PARTICULAS = leve ? 84 : 150;
+      const RAIO = leve ? 1.9 : 2.4;
+
+      let largura = 0, altura = 0, rafId = 0, ultimo = 0;
+      let foguetes = [], particulas = [];
+
+      function redimensionar() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        largura = window.innerWidth;
+        altura = window.innerHeight;
+        canvas.width = Math.round(largura * dpr);
+        canvas.height = Math.round(altura * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      redimensionar();
+      window.addEventListener('resize', redimensionar);
+
+      function parar() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        ultimo = 0;
+        foguetes = [];
+        particulas = [];
+        ctx.clearRect(0, 0, largura, altura);
+      }
+
+      function explodir(foguete) {
+        const qtd = QTD_PARTICULAS + Math.floor(Math.random() * 30);
+        for (let i = 0; i < qtd; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const vel = 70 + Math.random() * 300;
+          particulas.push({
+            x: foguete.x, y: foguete.y,
+            px: foguete.x, py: foguete.y,
+            vx: Math.cos(ang) * vel,
+            vy: Math.sin(ang) * vel,
+            vida: 0,
+            max: 1.1 + Math.random() * 0.9,
+            cor: Math.random() < 0.75 ? foguete.cor : CORES[Math.floor(Math.random() * CORES.length)],
+            tam: RAIO * (0.6 + Math.random() * 0.8),
+          });
+        }
+      }
+
+      function quadro(agora) {
+        const dt = Math.min(0.05, (agora - ultimo) / 1000 || 0.016);
+        ultimo = agora;
+        ctx.clearRect(0, 0, largura, altura);
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (let i = foguetes.length - 1; i >= 0; i--) {
+          const f = foguetes[i];
+          f.px = f.x; f.py = f.y;
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          ctx.strokeStyle = f.cor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(f.px, f.py);
+          ctx.lineTo(f.x, f.y);
+          ctx.stroke();
+          if (f.y <= f.alvoY) {
+            explodir(f);
+            foguetes.splice(i, 1);
+          }
+        }
+
+        for (let i = particulas.length - 1; i >= 0; i--) {
+          const p = particulas[i];
+          p.vida += dt;
+          if (p.vida >= p.max) { particulas.splice(i, 1); continue; }
+          p.px = p.x; p.py = p.y;
+          const atrito = Math.pow(0.96, dt * 60);
+          p.vx *= atrito;
+          p.vy = p.vy * atrito + 90 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const alfa = Math.max(0, 1 - p.vida / p.max);
+          ctx.globalAlpha = alfa * 0.5;
+          ctx.strokeStyle = p.cor;
+          ctx.lineWidth = p.tam * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.globalAlpha = alfa * 0.9;
+          ctx.fillStyle = p.cor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+
+        if (foguetes.length || particulas.length) {
+          rafId = requestAnimationFrame(quadro);
+        } else {
+          ctx.clearRect(0, 0, largura, altura);
+          rafId = 0;
+          ultimo = 0;
+        }
+      }
+
+      function dispararFoguete() {
+        if (document.hidden) return;
+        const x = largura * (0.15 + Math.random() * 0.7);
+        const alvoY = altura * (0.16 + Math.random() * 0.26);
+        const subida = 0.75 + Math.random() * 0.35;
+        foguetes.push({
+          x, y: altura + 8, px: x, py: altura + 8,
+          vx: (Math.random() - 0.5) * 60,
+          vy: (alvoY - altura) / subida,
+          alvoY,
+          cor: CORES[Math.floor(Math.random() * CORES.length)],
+        });
+        if (!rafId) { ultimo = performance.now(); rafId = requestAnimationFrame(quadro); }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) parar();
+      });
+
+      // Rajada: 3 foguetes no desktop, 2 no celular, em sequência rápida.
+      function rajada() {
+        if (document.hidden) return;
+        const qtd = leve ? 2 : 3;
+        for (let i = 0; i < qtd; i++) {
+          setTimeout(() => { if (!document.hidden) dispararFoguete(); }, i * 220);
+        }
+      }
+
+      setTimeout(rajada, 400);
+      setInterval(rajada, CONFIG.FOGOS_INTERVALO_MS);
     }
 
     function iniciarLuzes() {
-      const cores = ['#e5384a', '#ffc233', '#2fb59f', '#5aa9ff'];
+      const cores = ['#ffd45e', '#f7e7c1', '#d4a017', '#fff4cc'];
       const frag = document.createDocumentFragment();
       for (let i = 0; i < CONFIG.QTD_LUZES; i++) {
         const luz = document.createElement('i');
@@ -198,7 +316,7 @@
       conteudo.setAttribute('aria-busy', 'false');
       conteudo.innerHTML = `
         <div class="estado-erro" role="alert">
-          <div class="estado-icone" aria-hidden="true">🎅</div>
+          <div class="estado-icone" aria-hidden="true">🎬</div>
           <h3>${titulo}</h3>
           <p>${msg}</p>
           <button type="button" class="btn btn-primary" data-acao="tentar" aria-label="Tentar carregar novamente">↻ Tentar novamente</button>
@@ -379,7 +497,7 @@
       set('meta[name="description"]', desc);
       set('meta[property="og:description"]', desc);
       set('meta[property="og:title"]', `${nome} - Clau Flix`);
-      document.title = `🎄 ${nome} - Clau Flix`;
+      document.title = `🎆 ${nome} - Clau Flix`;
     }
 
     function renderizarHero() {
@@ -422,7 +540,7 @@
         <div class="serie-inner">
           <img class="serie-poster" id="capaSerie" data-capa="${esc(capa)}" src="${esc(capa || semCapa(serieAtual.exibicao || nome))}" alt="Capa de ${esc(serieAtual.exibicao || nome)}" width="500" height="750" decoding="async">
           <div class="serie-texto">
-            <span class="eyebrow">🎄 ${ehFilme ? 'Filme' : 'Série'}</span>
+            <span class="eyebrow">🎆 ${ehFilme ? 'Filme' : 'Série'}</span>
             <h1 id="tituloSerie">${esc(serieAtual.exibicao || nome)}</h1>
             <div class="meta-linha" id="serieMeta">${partes.join('')}</div>
             <div class="serie-generos" id="serieGeneros" hidden></div>
@@ -633,7 +751,7 @@
           episodios = [normalizarEpisodio({ titulo: nome, serie: nome, temporada: 1, episodio: 1,
             link: item.l, thumbnailUrl: item.c || '', videoUrl: item.v || '', qualidade: item.q || '' })];
           serieAtual = { tipo: 'filme', nome, exibicao: nome, capa: (item.c || '').trim(), link: item.l, generos: item.g || [] };
-          document.title = `🎄 ${nome} - Clau Flix`;
+          document.title = `🎆 ${nome} - Clau Flix`;
         } else {
           item = dados.s[chave];
           if (!item) { mostrarMensagem('Nenhum episódio encontrado', 'Não encontramos episódios para esta série.'); return; }
@@ -642,7 +760,7 @@
           const nome = item.t;
           serieAtual = { tipo: 'serie', nome, exibicao: nome, capa: (item.c || '').trim(), caps: item.caps || {},
             link: `serie.html?nome=${encodeURIComponent(nome)}`, generos: item.g || [] };
-          document.title = `🎄 ${nome} - Clau Flix`;
+          document.title = `🎆 ${nome} - Clau Flix`;
         }
         temporadaAtiva = episodios[0]._temp;
 
@@ -890,7 +1008,7 @@
     const anoRodape = document.getElementById('anoAtual');
     if (anoRodape) anoRodape.textContent = new Date().getFullYear();
     iniciarSlideshow();
-    iniciarNeve();
+    iniciarFogos();
     iniciarLuzes();
 
     if (!nomeSerieParam && !ehFilme) {

@@ -14,8 +14,7 @@
       QTD_DESTAQUES: 20,
       DESTAQUES_VALIDADE_MS: 30 * 60 * 1000,
       TROCA_FUNDO_MS: 10000,
-      NEVE_INTERVALO_MS: 200,
-      NEVE_MAX_FLOCOS: 60,
+      FOGOS_INTERVALO_MS: 10000,
       QTD_LUZES: 36,
       SKELETONS: 12,
       DEBOUNCE_MS: 300,
@@ -34,15 +33,15 @@
       GENERO_INDEFINIDO: 'indefinido',
       MAX_GENEROS_CARD: 2,
       MAX_GENEROS_HERO: 3,
-      MAX_NATAL: 20,
+      MAX_ANO_NOVO: 20,
+      DIAS_FESTA_ANO_NOVO: 7,
     };
 
     const FUNDOS = [
-      'https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1200&q=55&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=1200&q=55&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&q=55&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1512909006721-3d6018887383?w=1200&q=55&auto=format&fm=webp&fit=crop',
-      'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=1200&q=55&auto=format&fm=webp&fit=crop'
+      'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=1200&q=55&auto=format&fm=webp&fit=crop',
+      'https://images.unsplash.com/photo-1524824267900-2fa9cbf7a506?w=1200&q=55&auto=format&fm=webp&fit=crop'
     ];
 
     const LS = {
@@ -97,7 +96,7 @@
     const capaMenor = (url) => String(url || '').replace(/\/t\/p\/w500\//, '/t/p/w342/');
 
     // ===================================================================
-    // 3. FUNDO, NEVE E LUZES
+    // 3. FUNDO, FOGOS E LUZES
     // ===================================================================
 
     function iniciarSlideshow() {
@@ -124,34 +123,154 @@
       setInterval(() => { if (!document.hidden) trocar(); }, CONFIG.TROCA_FUNDO_MS);
     }
 
-    function iniciarNeve() {
+    // Fogos de artifício em canvas: um ao abrir e outro a cada ~25 s. Pausa na aba oculta.
+    function iniciarFogos() {
       if (reduzirMovimento) return;
-      const container = $('snow-container');
-      // Flocos brancos e enfeites de Natal caindo (laços, corações, pirulitos, doces, brilhos).
-      const flocos = ['❅', '❆', '❄', '✧'];
-      const enfeites = ['✨', '🎀', '💖', '💗', '🍭', '🍬'];
+      const canvas = $('fogos');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-      setInterval(() => {
-        if (document.hidden || container.childElementCount >= CONFIG.NEVE_MAX_FLOCOS) return;
-        const floco = document.createElement('div');
-        const ehEnfeite = Math.random() < 0.22;
-        floco.className = ehEnfeite ? 'snowflake enfeite' : 'snowflake';
-        floco.textContent = ehEnfeite
-          ? enfeites[Math.floor(Math.random() * enfeites.length)]
-          : flocos[Math.floor(Math.random() * flocos.length)];
-        floco.style.left = Math.random() * 100 + 'vw';
-        floco.style.fontSize = (ehEnfeite ? Math.random() * 8 + 10 : Math.random() * 15 + 10) + 'px';
-        // Enfeites ficam discretos: emoji grande em cima do texto do hero atrapalhava a leitura.
-        floco.style.opacity = ehEnfeite ? Math.random() * 0.16 + 0.14 : Math.random() * 0.5 + 0.45;
-        floco.style.animationDuration = Math.random() * 6 + 5 + 's';
-        floco.style.setProperty('--deriva', Math.random() * 60 - 30 + 'px');
-        floco.addEventListener('animationend', () => floco.remove(), { once: true });
-        container.appendChild(floco);
-      }, CONFIG.NEVE_INTERVALO_MS);
+      // Paleta do Réveillon: dourado, champanhe e branco quente.
+      const CORES = ['#ffd45e', '#f7e7c1', '#d4a017', '#fff4cc', '#ffbf47', '#ffffff'];
+      const leve = window.innerWidth <= 768 || (navigator.hardwareConcurrency || 8) <= 4;
+      const QTD_PARTICULAS = leve ? 84 : 150;
+      const RAIO = leve ? 1.9 : 2.4;
+
+      let largura = 0, altura = 0, rafId = 0, ultimo = 0;
+      let foguetes = [], particulas = [];
+
+      function redimensionar() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        largura = window.innerWidth;
+        altura = window.innerHeight;
+        canvas.width = Math.round(largura * dpr);
+        canvas.height = Math.round(altura * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      redimensionar();
+      window.addEventListener('resize', redimensionar);
+
+      function parar() {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        ultimo = 0;
+        foguetes = [];
+        particulas = [];
+        ctx.clearRect(0, 0, largura, altura);
+      }
+
+      function explodir(foguete) {
+        const qtd = QTD_PARTICULAS + Math.floor(Math.random() * 30);
+        for (let i = 0; i < qtd; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const vel = 70 + Math.random() * 300;
+          particulas.push({
+            x: foguete.x, y: foguete.y,
+            px: foguete.x, py: foguete.y,
+            vx: Math.cos(ang) * vel,
+            vy: Math.sin(ang) * vel,
+            vida: 0,
+            max: 1.1 + Math.random() * 0.9,
+            cor: Math.random() < 0.75 ? foguete.cor : CORES[Math.floor(Math.random() * CORES.length)],
+            tam: RAIO * (0.6 + Math.random() * 0.8),
+          });
+        }
+      }
+
+      function quadro(agora) {
+        const dt = Math.min(0.05, (agora - ultimo) / 1000 || 0.016);
+        ultimo = agora;
+        ctx.clearRect(0, 0, largura, altura);
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (let i = foguetes.length - 1; i >= 0; i--) {
+          const f = foguetes[i];
+          f.px = f.x; f.py = f.y;
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          ctx.strokeStyle = f.cor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(f.px, f.py);
+          ctx.lineTo(f.x, f.y);
+          ctx.stroke();
+          if (f.y <= f.alvoY) {
+            explodir(f);
+            foguetes.splice(i, 1);
+          }
+        }
+
+        for (let i = particulas.length - 1; i >= 0; i--) {
+          const p = particulas[i];
+          p.vida += dt;
+          if (p.vida >= p.max) { particulas.splice(i, 1); continue; }
+          p.px = p.x; p.py = p.y;
+          const atrito = Math.pow(0.96, dt * 60);
+          p.vx *= atrito;
+          p.vy = p.vy * atrito + 90 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const alfa = Math.max(0, 1 - p.vida / p.max);
+          ctx.globalAlpha = alfa * 0.5;
+          ctx.strokeStyle = p.cor;
+          ctx.lineWidth = p.tam * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.globalAlpha = alfa * 0.9;
+          ctx.fillStyle = p.cor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+
+        if (foguetes.length || particulas.length) {
+          rafId = requestAnimationFrame(quadro);
+        } else {
+          ctx.clearRect(0, 0, largura, altura);
+          rafId = 0;
+          ultimo = 0;
+        }
+      }
+
+      function dispararFoguete() {
+        if (document.hidden) return;
+        const x = largura * (0.15 + Math.random() * 0.7);
+        const alvoY = altura * (0.16 + Math.random() * 0.26);
+        const subida = 0.75 + Math.random() * 0.35;
+        foguetes.push({
+          x, y: altura + 8, px: x, py: altura + 8,
+          vx: (Math.random() - 0.5) * 60,
+          vy: (alvoY - altura) / subida,
+          alvoY,
+          cor: CORES[Math.floor(Math.random() * CORES.length)],
+        });
+        if (!rafId) { ultimo = performance.now(); rafId = requestAnimationFrame(quadro); }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) parar();
+      });
+
+      // Rajada: 3 foguetes no desktop, 2 no celular, em sequência rápida.
+      function rajada() {
+        if (document.hidden) return;
+        const qtd = leve ? 2 : 3;
+        for (let i = 0; i < qtd; i++) {
+          setTimeout(() => { if (!document.hidden) dispararFoguete(); }, i * 220);
+        }
+      }
+
+      setTimeout(rajada, 400);
+      setInterval(rajada, CONFIG.FOGOS_INTERVALO_MS);
     }
 
     function iniciarLuzes() {
-      const cores = ['#e5384a', '#ffc233', '#2fb59f', '#5aa9ff'];
+      const cores = ['#ffd45e', '#f7e7c1', '#d4a017', '#fff4cc'];
       const frag = document.createDocumentFragment();
       for (let i = 0; i < CONFIG.QTD_LUZES; i++) {
         const luz = document.createElement('i');
@@ -184,7 +303,7 @@
       pagina: 1,
       completo: false,
       homeOk: false,
-      natal: [],
+      anoNovo: [],
       decadas: [],
       totalTitulos: 0,
       videos: null,
@@ -202,7 +321,7 @@
     const filtroGeneros = $('filtroGeneros');
     const hero = $('hero');
     const continuarEl = $('continuar');
-    const natalEl = $('natal');
+    const anoNovoEl = $('anoNovo');
     const ordemBox = $('ordem');
     const reservaBarras = $('reservaBarras');
     const selOrdem = $('selOrdem');
@@ -376,13 +495,13 @@
 
       estado.destaques = lista(home.destaques);
       if (!estado.destaques.length) throw new Error('home.json sem destaques');
-      estado.natal = lista(home.natal);
+      estado.anoNovo = lista(home.anoNovo);
       estado.generos = new Map(Object.entries(home.generos && typeof home.generos === 'object' ? home.generos : {}));
       estado.decadas = Array.isArray(home.decadas) ? home.decadas.slice() : [];
       estado.totalTitulos = Number(home.total) || 0;
       estado.homeOk = true;
 
-      [...estado.destaques, ...estado.natal].forEach((item) => {
+      [...estado.destaques, ...estado.anoNovo].forEach((item) => {
         const k = chave(item);
         if (!estado.porChave.has(k)) estado.porChave.set(k, item);
       });
@@ -677,32 +796,50 @@
       continuarEl.hidden = false;
     }
 
-    const RX_NATAL = /\b(natal|natalin[oa]s?|christmas|xmas|noel|grinch|navidad|expresso polar|polar express|santa claus)\b/;
+    const RX_ANO_NOVO = /(ano[- ]novo|reveillon|new year|vespera de ano|noite de ano novo|feliz ano)/;
 
-    function renderizarNatal() {
+    function renderizarAnoNovo() {
       const itens = (estado.view === 'home' && !estado.busca && !generoAtivo() && !filtrosExtras())
         ? (estado.completo
-          ? estado.todos.filter((i) => RX_NATAL.test(normalizar(i.titulo))).slice(0, CONFIG.MAX_NATAL)
-          : estado.natal)
+          ? estado.todos.filter((i) => RX_ANO_NOVO.test(normalizar(i.titulo))).slice(0, CONFIG.MAX_ANO_NOVO)
+          : estado.anoNovo)
         : [];
-      natalEl.classList.remove('aguardando');
-      if (!itens.length) { natalEl.hidden = true; natalEl.innerHTML = ''; return; }
-      natalEl.innerHTML = `<h2>🎄 Especial de Natal</h2><div class="fila">${itens.map((item) =>
+      anoNovoEl.classList.remove('aguardando');
+      if (!itens.length) { anoNovoEl.hidden = true; anoNovoEl.innerHTML = ''; return; }
+      anoNovoEl.innerHTML = `<h2>🎆 Especial Ano Novo</h2><div class="fila">${itens.map((item) =>
         `<div class="fila-item">${cardHtml(item)}</div>`).join('')}</div>`;
-      natalEl.hidden = false;
+      anoNovoEl.hidden = false;
     }
 
-    function diasParaNatal() {
-      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-      let natal = new Date(hoje.getFullYear(), 11, 25);
-      if (natal < hoje) natal = new Date(hoje.getFullYear() + 1, 11, 25);
-      return Math.round((natal - hoje) / 864e5);
+    // Nos primeiros dias de janeiro a contagem dá lugar à mensagem de Feliz Ano Novo.
+    function emFestaDeAnoNovo() {
+      const agora = new Date();
+      return agora.getMonth() === 0 && agora.getDate() <= CONFIG.DIAS_FESTA_ANO_NOVO;
+    }
+    // Alvo: 1º de janeiro do próximo ano (em 2026, a contagem é para 2027).
+    function alvoAnoNovo() {
+      return new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0);
+    }
+    function diasParaAnoNovo() {
+      if (emFestaDeAnoNovo()) return 0;
+      return Math.max(0, Math.ceil((alvoAnoNovo() - new Date()) / 864e5));
     }
     function textoContagem() {
-      const d = diasParaNatal();
-      if (d === 0) return '🎅 Hoje é Natal! Feliz Natal!';
-      if (d === 1) return '🎁 Falta 1 dia para o Natal!';
-      return `🎁 Faltam ${d} dias para o Natal!`;
+      const agora = new Date();
+      if (emFestaDeAnoNovo()) return `🎆 Feliz ${agora.getFullYear()}! Feliz Ano Novo!`;
+      const alvo = alvoAnoNovo();
+      const ano = alvo.getFullYear();
+      const restante = alvo - agora;
+      if (restante >= 864e5) {
+        const d = Math.ceil(restante / 864e5);
+        return d === 1 ? `🎆 Falta 1 dia para ${ano}!` : `🎆 Faltam ${d} dias para ${ano}!`;
+      }
+      if (restante <= 0) return `🎆 Feliz ${ano}!`;
+      const dois = (n) => String(n).padStart(2, '0');
+      const h = Math.floor(restante / 3600000);
+      const m = Math.floor((restante % 3600000) / 60000);
+      const s = Math.floor((restante % 60000) / 1000);
+      return `🎆 Faltam ${dois(h)}:${dois(m)}:${dois(s)} para ${ano}!`;
     }
 
     async function surpreenda() {
@@ -752,10 +889,10 @@
       reservaBarras.hidden = false;
       // O HTML já traz o trilho reservado (o primeiro paint precisa da altura); aqui só
       // decidimos se ele continua: some fora da home ou quando o catálogo já está pronto.
-      natalEl.hidden = hero.hidden || estado.homeOk;
-      if (!natalEl.hidden) {
-        natalEl.classList.add('aguardando');
-        natalEl.innerHTML = '<div class="sk rail-sk" aria-hidden="true"></div>';
+      anoNovoEl.hidden = hero.hidden || estado.homeOk;
+      if (!anoNovoEl.hidden) {
+        anoNovoEl.classList.add('aguardando');
+        anoNovoEl.innerHTML = '<div class="sk rail-sk" aria-hidden="true"></div>';
       }
       grid.innerHTML = Array.from({ length: CONFIG.SKELETONS }, () => `
         <div class="skeleton-card" aria-hidden="true">
@@ -778,7 +915,7 @@
       paginacao.innerHTML = '';
       grid.innerHTML = `
         <div class="estado-grid" role="alert">
-          <div class="estado-icone" aria-hidden="true">🎅</div>
+          <div class="estado-icone" aria-hidden="true">🎬</div>
           <h3>${titulo}</h3>
           <p>${msg}</p>
           <button type="button" class="btn btn-primary" data-acao="tentar" aria-label="Tentar carregar o catálogo novamente">↻ Tentar novamente</button>
@@ -850,7 +987,7 @@
       const k = chave(item);
       const generos = (item._generos || []).slice(0, CONFIG.MAX_GENEROS_HERO);
       const retomar = retomarDoItem(item);
-      const versao = `${k}|${generos.join(',')}|${diasParaNatal()}|${retomar ? retomar.rotulo + (retomar.inicio || '') : ''}`;
+      const versao = `${k}|${generos.join(',')}|${diasParaAnoNovo()}|${retomar ? retomar.rotulo + (retomar.inicio || '') : ''}`;
       hero.hidden = false;
       if (hero.dataset.k === versao) { atualizarBotoesFavorito(k); return; }
       hero.dataset.k = versao;
@@ -865,8 +1002,8 @@
         <div class="hero-inner">
           ${capa ? `<img class="hero-poster" src="${esc(capa)}" alt="Capa de ${titulo}" width="500" height="750" decoding="async">` : ''}
           <div class="hero-texto">
-            <span class="eyebrow">🎄 Especial de Natal · Em destaque</span>
-            <span class="contagem-natal" aria-live="off">${textoContagem()}</span>
+            <span class="eyebrow">🎆 Especial Ano Novo · Em destaque</span>
+            <span class="contagem-ano-novo" aria-live="off">${textoContagem()}</span>
             <h2 class="hero-titulo">${titulo}</h2>
             <p class="hero-sub${generos.length ? '' : ' solo'}">${item.isAgrupado ? 'Série · todos os episódios em um só lugar' : 'Filme · pronto para a sua maratona'}${item._qualidade ? ` · <b class="hero-qual" title="Qualidade do vídeo">${esc(item._qualidade)}</b>` : ''}</p>
             ${generos.length ? `<div class="hero-generos">${generos.map((g) => `<span>${esc(g)}</span>`).join('')}</div>` : ''}
@@ -893,7 +1030,7 @@
       contagem.textContent = total ? `${total} ${total === 1 ? 'título' : 'títulos'}` : '';
       renderizarHero();
       renderizarContinuar();
-      renderizarNatal();
+      renderizarAnoNovo();
 
       if (total === 0) { grid.innerHTML = htmlVazio(); paginacao.innerHTML = ''; salvarSessao(); return; }
 
@@ -944,10 +1081,10 @@
     const generoAtivo = () => (estado.generos.size ? estado.genero : '');
 
     const META_VIEW = {
-      home: ['🎄 Clau Flix - Especial de Natal', 'Clau Flix reúne filmes e séries de Natal para assistir na hora: catálogo com capas, notas, gêneros e player direto no navegador.'],
-      filmes: ['Filmes de Natal para assistir agora - Clau Flix', 'Catálogo de filmes natalinos com capa, nota e gênero. Filtre por gênero, década e ordem e assista no navegador.'],
-      series: ['Séries de Natal para maratonar - Clau Flix', 'Séries natalinas com todos os episódios organizados por temporada e player direto no navegador.'],
-      favoritos: ['Minha lista - Clau Flix', 'Os filmes e séries de Natal que você salvou para assistir depois.'],
+      home: ['🎆 Clau Flix - Especial Ano Novo', 'Clau Flix reúne filmes e séries para maratonar e curtir o Ano Novo: catálogo com capas, notas, gêneros e player direto no navegador.'],
+      filmes: ['Filmes para assistir agora - Clau Flix', 'Catálogo de filmes com capa, nota e gênero. Filtre por gênero, década e ordem e assista no navegador.'],
+      series: ['Séries para maratonar - Clau Flix', 'Séries com todos os episódios organizados por temporada e player direto no navegador.'],
+      favoritos: ['Minha lista - Clau Flix', 'Os filmes e séries que você salvou para assistir depois.'],
     };
 
     // Título e descrição acompanham a aba atual: a listagem de filmes não deve herdar o title da home.
@@ -957,13 +1094,13 @@
         ? `Busca: "${estado.busca}" - Clau Flix`
         : (meta ? meta[0] : META_VIEW.home[0]);
       const desc = estado.busca
-        ? `Resultados de filmes e séries de Natal para "${estado.busca}" no catálogo Clau Flix.`
+        ? `Resultados de filmes e séries para "${estado.busca}" no catálogo Clau Flix.`
         : (meta ? meta[1] : META_VIEW.home[1]);
       document.title = titulo;
       const pdesc = document.querySelector('meta[name="description"]');
       if (pdesc) pdesc.setAttribute('content', desc);
       const ogt = document.querySelector('meta[property="og:title"]');
-      if (ogt) ogt.setAttribute('content', titulo.replace(/^🎄 /, ''));
+      if (ogt) ogt.setAttribute('content', titulo.replace(/^🎆 /, ''));
       const ogd = document.querySelector('meta[property="og:description"]');
       if (ogd) ogd.setAttribute('content', desc);
     }
@@ -1474,7 +1611,7 @@
       contagem.textContent = '';
       hero.hidden = true;
       continuarEl.hidden = true;
-      natalEl.hidden = true;
+      anoNovoEl.hidden = true;
       reservaBarras.hidden = true;
       filtroGeneros.hidden = true;
       ordemBox.hidden = true;
@@ -1522,7 +1659,12 @@
 
     $('anoAtual').textContent = new Date().getFullYear();
     iniciarSlideshow();
-    iniciarNeve();
+    iniciarFogos();
     iniciarLuzes();
+    // A contagem regressiva vira horas/minutos/segundos no dia 31: atualiza o texto a cada segundo.
+    setInterval(() => {
+      const el = document.querySelector('.contagem-ano-novo');
+      if (el) el.textContent = textoContagem();
+    }, 1000);
     iniciar();
   })();
