@@ -118,7 +118,9 @@
       const RAIO = leve ? 1.9 : 2.4;
 
       let largura = 0, altura = 0, rafId = 0, ultimo = 0;
-      let foguetes = [], particulas = [], flashes = [];
+      let foguetes = [], particulas = [], flashes = [], confetes = [];
+      let acumuladorConfete = 0;
+      const MAX_CONFETES = leve ? 110 : 190;
 
       function redimensionar() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -138,6 +140,8 @@
         foguetes = [];
         particulas = [];
         flashes = [];
+        confetes = [];
+        acumuladorConfete = 0;
         ctx.clearRect(0, 0, largura, altura);
       }
 
@@ -165,10 +169,44 @@
         }
       }
 
+      // Chuva de confete: últimos 10 s antes da virada e primeiros 10 s do ano novo.
+      function confeteAtivo() {
+        const agora = new Date();
+        if (agora.getMonth() === 0 && agora.getDate() <= CONFIG.DIAS_FESTA_ANO_NOVO) {
+          const inicio = new Date(agora.getFullYear(), 0, 1, 0, 0, 0);
+          return agora - inicio < 10000;
+        }
+        const alvo = new Date(agora.getFullYear() + 1, 0, 1, 0, 0, 0);
+        const restante = alvo - agora;
+        return restante > 0 && restante <= 10000;
+      }
+
+      function nascerConfete() {
+        return {
+          x: Math.random() * largura,
+          y: -14 - Math.random() * 50,
+          vy: 70 + Math.random() * 110,
+          osc: 18 + Math.random() * 34,
+          velOsc: 1.2 + Math.random() * 2.2,
+          fase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 5,
+          tam: 6 + Math.random() * 7,
+          cor: CORES[Math.floor(Math.random() * CORES.length)],
+        };
+      }
+
       function quadro(agora) {
         const dt = Math.min(0.05, (agora - ultimo) / 1000 || 0.016);
         ultimo = agora;
         ctx.clearRect(0, 0, largura, altura);
+        if (confeteAtivo()) {
+          acumuladorConfete += dt * (leve ? 45 : 80);
+          while (acumuladorConfete >= 1 && confetes.length < MAX_CONFETES) {
+            acumuladorConfete -= 1;
+            confetes.push(nascerConfete());
+          }
+        }
         ctx.globalCompositeOperation = 'lighter';
 
         // Clarão no ponto da explosão.
@@ -234,7 +272,26 @@
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
 
-        if (foguetes.length || particulas.length || flashes.length) {
+        // Confetes por cima dos fogos, girando como papel.
+        for (let i = confetes.length - 1; i >= 0; i--) {
+          const c = confetes[i];
+          c.fase += c.velOsc * dt;
+          c.x += Math.sin(c.fase) * c.osc * dt + 10 * dt;
+          c.y += c.vy * dt;
+          c.rot += c.vr * dt;
+          if (c.y > altura + 20 || c.x < -30 || c.x > largura + 30) { confetes.splice(i, 1); continue; }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.scale(1, 0.35 + Math.abs(Math.cos(c.fase)) * 0.65);
+          ctx.globalAlpha = 0.92;
+          ctx.fillStyle = c.cor;
+          ctx.fillRect(-c.tam / 2, -c.tam / 4, c.tam, c.tam / 2);
+          ctx.restore();
+        }
+        ctx.globalAlpha = 1;
+
+        if (foguetes.length || particulas.length || flashes.length || confetes.length || confeteAtivo()) {
           rafId = requestAnimationFrame(quadro);
         } else {
           ctx.clearRect(0, 0, largura, altura);
@@ -243,11 +300,14 @@
         }
       }
 
-      function dispararFoguete(forca) {
+      function dispararFoguete(forca, origemX, origemY) {
         if (document.hidden) return;
         const f = forca || 1;
-        const x = largura * (0.12 + Math.random() * 0.76);
-        const alvoY = altura * (0.14 + Math.random() * 0.3);
+        // Sem ponto (rajada): sobe de um x aleatório. Com ponto (clique): sobe e estoura no clique.
+        const noPonto = typeof origemX === 'number' && typeof origemY === 'number';
+        const x = noPonto ? Math.max(12, Math.min(largura - 12, origemX)) : largura * (0.12 + Math.random() * 0.76);
+        const alvoY = noPonto ? Math.max(24, Math.min(altura * 0.82, origemY)) : altura * (0.14 + Math.random() * 0.3);
+        const inicioY = noPonto ? Math.min(altura + 8, alvoY + 70 + Math.random() * 40) : altura + 8;
         const subida = 0.75 + Math.random() * 0.35;
         const cor = CORES[Math.floor(Math.random() * CORES.length)];
         // Estilo 0: estouro comum. 1: anel. 2: duas cores.
@@ -257,9 +317,9 @@
           do { cor2 = CORES[Math.floor(Math.random() * CORES.length)]; } while (cor2 === cor);
         }
         foguetes.push({
-          x, y: altura + 8, px: x, py: altura + 8,
-          vx: (Math.random() - 0.5) * 60,
-          vy: (alvoY - altura) / subida,
+          x, y: inicioY, px: x, py: inicioY,
+          vx: noPonto ? (Math.random() - 0.5) * 20 : (Math.random() - 0.5) * 60,
+          vy: (alvoY - inicioY) / subida,
           alvoY,
           cor,
           cor2,
@@ -269,10 +329,28 @@
         if (!rafId) { ultimo = performance.now(); rafId = requestAnimationFrame(quadro); }
       }
 
+      // Clique na tela: um foguete sobe e estoura no ponto do clique.
+      let ultimoClique = 0;
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const agora = performance.now();
+        if (agora - ultimoClique < 160) return;
+        ultimoClique = agora;
+        dispararFoguete(0.9, e.clientX, e.clientY);
+      });
+
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) parar();
         else if (showPendente) showDeVirada();
       });
+
+      // A chuva de confete acorda o canvas mesmo sem foguete no ar.
+      setInterval(() => {
+        if (!document.hidden && confeteAtivo() && !rafId) {
+          ultimo = performance.now();
+          rafId = requestAnimationFrame(quadro);
+        }
+      }, 300);
 
       // Rajada: 5 foguetes no desktop, 3 no celular, em sequência rápida.
       function rajada() {
