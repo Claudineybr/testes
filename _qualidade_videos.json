@@ -2575,6 +2575,27 @@
 "quando": "2026-12-24T20:44:50Z",
 "url": "http://shd12.oneplayer.site/token/SHD12/102621/1x1.mp4"
 },
+"102625s01e01": {
+"altura": 480,
+"largura": 853,
+"q": "480p",
+"quando": "2026-12-28T13:48:05Z",
+"url": "http://shd1.oneplayer.site/y45y456y45y54eytg345t4rfwserdfwe4rtrf34t65435redso/SHD1/102625/1x1.mp4"
+},
+"102625s02e01": {
+"altura": 480,
+"largura": 853,
+"q": "480p",
+"quando": "2026-12-28T13:48:05Z",
+"url": "http://shd1.oneplayer.site/y45y456y45y54eytg345t4rfwserdfwe4rtrf34t65435redso/SHD1/102625/2x1.mp4"
+},
+"102625s03e01": {
+"altura": 480,
+"largura": 853,
+"q": "480p",
+"quando": "2026-12-28T13:48:04Z",
+"url": "http://shd1.oneplayer.site/y45y456y45y54eytg345t4rfwserdfwe4rtrf34t65435redso/SHD1/102625/3x1.mp4"
+},
 "1026377": {
 "altura": 534,
 "largura": 1282,
@@ -21191,7 +21212,7 @@
 "1284465": {
 "erro": "ConnectionResetError: [Errno 104] Connection reset by peer",
 "q": "",
-"quando": "2026-12-24T21:59:08Z",
+"quando": "2026-12-28T13:48:05Z",
 "url": "http://152.233.36.158/vauth/414170.mp4?token=gXt8P48b1OzVibOc3o4BkXgk-6fDbps93pBDjXP6LYJbCpXUt7iBgPsfUQqqOPILiuJhyKPObVOYj82DilFQqERuO_A3iDbfVMqIBZ2JvwKa7boPcAC_JZKqlYMDQUn1FzxX1O2RdEj2otv3quljvxYsrLKg-iqSQdk2prWVa5cMntJMIr-yOOTq9PPxprNeWwXlJK4llI_656hnp4S0YXzOHT6fedJjKTcJOkOMBsQgm2YUqselx9U59dZpHK-HnymL5iy2km5UK-82HZ9X1EvH_x66aDQ7iaWs8kb05ICuxwWCLgna9ana5AZ-_2ynl5iTI2flkK0HUXHFxykNHVtExSsl1R-DLYFGGL1mml992wfnKhn5k7j0YdafASRphIcobFPbQZ0PuumCwqI78Lnme1sQXU2sFDtiA7cXZGpVKMdrGVUdY6_0YIKhL0dzard8_QTomTcKhLA4Gq9fbJiGhldmHK2e0sZVtc9ILryqS8mubArVqoIERXeuworTYP0i2M91_whAnaXFEm1cj9jd2RaEj6evzGR07sOJdliFEDz6_Q9gX7_FZuRRGo9RK7I_23Jf33RTtHTokh1E-bqC3xokZXlN16NtQOcXOFo"
 },
 "128475": {
@@ -29765,7 +29786,7 @@
 "144616": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T21:59:08Z",
+"quando": "2026-12-28T13:48:10Z",
 "url": "http://awnagk.gviudclrb.com/vod/A992D5868D714BAABABD085400D09EC5_media.mp4"
 },
 "1446943": {
@@ -31234,7 +31255,7 @@
 "150213": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T21:59:33Z",
+"quando": "2026-12-28T13:48:16Z",
 "url": "http://fcoidok.cisantkdh.com/vod/8A2AF9A244FB480D8E992EF818D10F2B_media.mp4"
 },
 "150229": {
@@ -31457,7 +31478,7 @@
 "15137": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T21:59:08Z",
+"quando": "2026-12-28T13:48:05Z",
 "url": "https://redetoons.fun/evangelion-1-11-voce-nao-esta-sozinho-2007/uoIIHnd8ox.mp4"
 },
 "15138": {
@@ -49033,7 +49054,7 @@
 "23566": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-24T21:59:30Z",
+"quando": "2026-12-28T13:48:15Z",
 "url": "https://fcoidok.cisantkdh.com/vod/4B991B9296FC4C4491F5C449BC7691F6_media.mp4"
 },
 "235678": {
@@ -80245,7 +80266,7 @@
 "441168": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T21:59:08Z",
+"quando": "2026-12-28T13:48:04Z",
 "url": "https://redetoons.fun/a-casa-monstro-2006/YCrFTlEgky.mp4"
 },
 "44125": {
@@ -88749,7 +88770,7 @@
 "502140": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:05Z",
+"quando": "2026-12-28T13:48:02Z",
 "url": "https://play-1.cnvods.com/m/Paradox_2018_tt7949046.mp4"
 },
 "502147": {
@@ -92617,9 +92638,10 @@
 "url": "http://shd8.oneplayer.site/67i567uyh56r4tgyh54rteh45yhg465uhy456ju56l2q/SHD8/54653/1x1.mp4"
 },
 "546549": {
-"erro": "HTTPError: HTTP Error 403: Forbidden",
-"q": "",
-"quando": "2026-12-24T21:59:09Z",
+"altura": 960,
+"largura": 1280,
+"q": "720p",
+"quando": "2026-12-28T13:48:08Z",
 "url": "http://egecalu.online/movie/690376312/279153532/24aba520-d6f9-45b9-b906-ddfccb43e9c2.mp4"
 },
 "54660": {
@@ -115074,7 +115096,7 @@
 "71849s01e01": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:14Z",
+"quando": "2026-12-28T13:48:10Z",
 "url": "http://shd11.oneplayer.site/token/SHD11/71849/1x1.mp4"
 },
 "718632": {
@@ -127309,7 +127331,7 @@
 "82452s02e01": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-24T21:59:11Z",
+"quando": "2026-12-28T13:48:05Z",
 "url": "https://redetoons.fun/avatar-o-ultimo-mestre-do-ar-2024/bl2wf2oqcL.mp4"
 },
 "82456s01e01": {
@@ -146082,7 +146104,7 @@
 "tt0025878": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:20Z",
+"quando": "2026-12-28T13:48:14Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0025878.mp4"
 },
 "tt0026138": {
@@ -155811,7 +155833,7 @@
 "tt0103596": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:18Z",
+"quando": "2026-12-28T13:48:14Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0103596.mp4"
 },
 "tt0103617": {
@@ -157770,7 +157792,7 @@
 "tt0110950": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:22Z",
+"quando": "2026-12-28T13:48:13Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0110950.mp4"
 },
 "tt0110978": {
@@ -159932,7 +159954,7 @@
 "tt0119080": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:21Z",
+"quando": "2026-12-28T13:48:13Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0119080.mp4"
 },
 "tt0119081": {
@@ -161366,7 +161388,7 @@
 "tt0127723": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:22Z",
+"quando": "2026-12-28T13:48:13Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0127723.mp4"
 },
 "tt0128278": {
@@ -183296,7 +183318,7 @@
 "tt1781769": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:27Z",
+"quando": "2026-12-28T13:48:14Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt1781769.mp4"
 },
 "tt1781922": {
@@ -211519,7 +211541,7 @@
 "tt8652818": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-24T21:59:29Z",
+"quando": "2026-12-28T13:48:13Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt8652818.mp4"
 },
 "tt8655470": {
