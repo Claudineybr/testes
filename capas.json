@@ -142301,6 +142301,43 @@
     },
     "tmdb_id": 102621
   },
+  "serie:102625": {
+    "det_v": 2,
+    "ep_v": 1,
+    "episodios": {
+      "1x1": "https://image.tmdb.org/t/p/w300/jPGyx7vYxxKCXJWLbuVt9L0ydVj.jpg",
+      "1x10": "https://image.tmdb.org/t/p/w300/gVrcNJaQsQRX8nrlp158c0yJlpq.jpg",
+      "1x2": "https://image.tmdb.org/t/p/w300/Ae2I8crogF8UWMivLGxfiKGqCja.jpg",
+      "1x3": "https://image.tmdb.org/t/p/w300/aW3Q0mHYvWJskGsylGAtO9TH6d8.jpg",
+      "1x4": "https://image.tmdb.org/t/p/w300/pDC9CQXlKYrklspVO5Uu9iGHyH7.jpg",
+      "1x5": "https://image.tmdb.org/t/p/w300/8d7npNQKlzdQEfKpRG05CWEdt9n.jpg",
+      "1x6": "https://image.tmdb.org/t/p/w300/t6HjlbnzMj8Pd1FuuTzVymKHjMW.jpg",
+      "1x7": "https://image.tmdb.org/t/p/w300/45wHrwBZDhex5vOcUHUozjbX3hL.jpg",
+      "1x8": "https://image.tmdb.org/t/p/w300/wnTEH5iL3cYl17cTt51ytBFoVDr.jpg",
+      "1x9": "https://image.tmdb.org/t/p/w300/14pETWKL5X3FSUzetPMASGDMKwH.jpg",
+      "2x1": "https://image.tmdb.org/t/p/w300/4kjeBmc70CSrAnjjvGrqrhMOkNG.jpg",
+      "2x2": "https://image.tmdb.org/t/p/w300/578oZyCOs06O0nS5ltIKi9V8zNz.jpg",
+      "2x3": "https://image.tmdb.org/t/p/w300/ssW2R62HwCuCMbJz7vc3xmb0gmU.jpg",
+      "2x4": "https://image.tmdb.org/t/p/w300/vv10Dj5qhEKKDCsLr5rCUE6pFcR.jpg",
+      "2x5": "https://image.tmdb.org/t/p/w300/vi3ZIdGWvwalcwwNvvBztaPlerJ.jpg",
+      "2x6": "https://image.tmdb.org/t/p/w300/4MRjhFB7FFxa1A4bxSFJS4QDecr.jpg",
+      "3x1": "https://image.tmdb.org/t/p/w300/izaYqKdgeQsaVKuSPDdsx6D7t1G.jpg",
+      "3x2": "https://image.tmdb.org/t/p/w300/5Wb971afFLBj312fuCGjP8dWIWV.jpg",
+      "3x3": "https://image.tmdb.org/t/p/w300/uexm8feA8aP03Lb9KL3fUKV4saY.jpg",
+      "3x4": "https://image.tmdb.org/t/p/w300/8PVLov8ePNzg78zfAUemI7dzMux.jpg",
+      "3x5": "https://image.tmdb.org/t/p/w300/l9Qe8npnLNXsuy6jJzjhdR2gURT.jpg",
+      "3x6": "https://image.tmdb.org/t/p/w300/6g3dHRbR1UikZvletpYboLTLZ7t.jpg"
+    },
+    "fonte": "tmdb",
+    "nome": "Ana",
+    "poster": "https://image.tmdb.org/t/p/w500/hg2GfkZeaXkQ8KBQYXymg4liPon.jpg",
+    "temporadas": {
+      "1": "https://image.tmdb.org/t/p/w500/5acmynX3jlY08TGI9uzlXWVyxUz.jpg",
+      "2": "https://image.tmdb.org/t/p/w500/nzPk9IxCXruC0VS6RVBHJ2i2WRp.jpg",
+      "3": "https://image.tmdb.org/t/p/w500/wzuGHptG4IQoevXZ6VbKUCH0B5H.jpg"
+    },
+    "tmdb_id": 102625
+  },
   "serie:102903": {
     "det_v": 2,
     "ep_v": 1,
