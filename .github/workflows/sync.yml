@@ -20,18 +20,61 @@ jobs:
       - name: Checkout do repositório testes
         uses: actions/checkout@v4
 
+      - name: Identificar e respaldar vídeos protegidos (link de melhor qualidade)
+        run: |
+          mkdir -p /tmp/videos_protegidos
+          python3 - <<'PY'
+          import glob, re, os, shutil
+          hosts_padrao = ("oneplayer.site", "cnvods.com")
+          ids = set()
+          # Lista manual (arquivo versionado).
+          lista = ".github/videos_protegidos.txt"
+          if os.path.exists(lista):
+              for linha in open(lista, encoding="utf-8"):
+                  linha = linha.strip()
+                  if not linha or linha.startswith("#"):
+                      continue
+                  ids.add(linha)
+          # Auto-detecção: qualquer vídeo cujo host não é o padrão do repo rede.
+          for f in glob.glob("*.html"):
+              if f in ("index.html", "serie.html", "404.html"):
+                  continue
+              try:
+                  txt = open(f, encoding="utf-8", errors="ignore").read()
+              except OSError:
+                  continue
+              m = re.search(r'"contentUrl"\s*:\s*"([^"]+)"', txt)
+              if not m:
+                  m = re.search(r'data-src="([^"]+)"', txt)
+              if not m:
+                  continue
+              url = m.group(1)
+              host = url.split("://", 1)[-1].split("/", 1)[0].split(":")[0] if "://" in url else ""
+              if host and not any(h in host for h in hosts_padrao):
+                  ids.add(f[:-5])
+          with open("/tmp/videos_protegidos.txt", "w", encoding="utf-8") as fh:
+              for i in sorted(ids):
+                  fh.write(i + "\n")
+          print(f"protegidos: {len(ids)}")
+          PY
+          # Respaldar o conteúdo atual (melhor qualidade) de cada vídeo protegido.
+          while IFS= read -r id; do
+            [ -z "$id" ] && continue
+            [ -f "$id.html" ] && cp "$id.html" "/tmp/videos_protegidos/$id.html"
+          done < /tmp/videos_protegidos.txt
+
       - name: Clonar repo rede e extrair arquivos soltos
         run: |
           # Aumenta o buffer do git para suportar pushes grandes (5 milhões de linhas)
           git config --global http.postBuffer 524288000
-          
+
           # Clona o repositório rede
           git clone --depth 1 https://github.com/Claudineybr/rede.git temp_rede
-          
+
           # O comando abaixo varre TODAS as subpastas de oneplayer e series_html
           # e copia apenas os ARQUIVOS para a raiz (.)
           find temp_rede/oneplayer temp_rede/series_html -type f -exec cp {} . \;
-          
+
           # Limpa a pasta temporária
           rm -rf temp_rede
 
@@ -53,6 +96,18 @@ jobs:
             echo "Removidos $(wc -l < cnvods_duplicados.txt) títulos duplicados."
           fi
 
+      - name: Restaurar vídeos protegidos (não sobrescrever link de melhor qualidade)
+        run: |
+          # Devolve o HTML original (com link melhor) para os títulos protegidos,
+          # desfazendo a sobrescrita feita pela cópia do repo rede.
+          while IFS= read -r id; do
+            [ -z "$id" ] && continue
+            if [ -f "/tmp/videos_protegidos/$id.html" ]; then
+              cp "/tmp/videos_protegidos/$id.html" "$id.html"
+            fi
+          done < /tmp/videos_protegidos.txt
+          echo "Restaurados $(wc -l < /tmp/videos_protegidos.txt) vídeos protegidos."
+
       - name: Corrigir canonical, analytics e acessibilidade
         run: python3 .github/scripts/corrigir_htmls.py --aplicar
 
@@ -60,19 +115,32 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          
+
           git add .
-          
+
           if git diff --cached --quiet; then
             echo "Sem mudanças nos arquivos."
             exit 0
           fi
-          
+
           git commit -m "sync: atualizando arquivos soltos do repo rede"
-          
+
           # Sincroniza com o repositório remoto ANTES de enviar, resolvendo o erro de lock
           git pull origin main --no-rebase -X ours --no-edit || true
-          
+
+          # Reaplicar a proteção após o merge: o pull pode ter trazido versões do
+          # remoto para os títulos protegidos; devolvemos o link de melhor qualidade.
+          while IFS= read -r id; do
+            [ -z "$id" ] && continue
+            if [ -f "/tmp/videos_protegidos/$id.html" ]; then
+              cp "/tmp/videos_protegidos/$id.html" "$id.html"
+            fi
+          done < /tmp/videos_protegidos.txt
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "sync: restaurar vídeos protegidos [skip ci]"
+          fi
+
           # Tenta enviar com até 5 tentativas em caso de falha de rede
           for i in $(seq 1 5); do
             if git push origin main; then
@@ -81,5 +149,17 @@ jobs:
             fi
             echo "[FALHA] Tentando sincronizar novamente..."
             git pull origin main --no-rebase -X ours --no-edit || true
+            # Reaplicar proteção após cada pull de retry.
+            while IFS= read -r id; do
+              [ -z "$id" ] && continue
+              if [ -f "/tmp/videos_protegidos/$id.html" ]; then
+                cp "/tmp/videos_protegidos/$id.html" "$id.html"
+              fi
+            done < /tmp/videos_protegidos.txt
+            git add .
+            if ! git diff --cached --quiet; then
+              git commit -m "sync: restaurar vídeos protegidos [skip ci]"
+            fi
             sleep 5
           done
+          exit 1
