@@ -22231,6 +22231,13 @@
     "poster": "https://image.tmdb.org/t/p/w500/suINgVVyYa0NVturyZ1ELstNVnf.jpg",
     "tmdb_id": 1299925
   },
+  "12_encontros_antes_do_natal_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "12 Encontros Antes Do Natal (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/ptNrncObjTFOQBBsfh5u6uXW8bV.jpg",
+    "tmdb_id": 1600653
+  },
   "1300115": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140117,6 +140124,294 @@
     "nome": "Sweethearts",
     "poster": "https://image.tmdb.org/t/p/w500/890UDXYal6i8A9NbMV5TAxZpOzH.jpg",
     "tmdb_id": 999890
+  },
+  "a_lenda_de_aang_o_ultimo_mestre_do_ar": {
+    "fonte": "nao_achou",
+    "nome": "A Lenda De Aang O Ultimo Mestre Do Ar",
+    "tentativas": 1,
+    "v": 2
+  },
+  "a_vida_de_chuck_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Vida De Chuck (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/xHPycdo2OOzsXf9GqdPp1zCEHuU.jpg",
+    "tmdb_id": 842924
+  },
+  "as_1001_historias_do_pernalonga": {
+    "fonte": "nao_achou",
+    "nome": "As 1001 Historias Do Pernalonga",
+    "tentativas": 1,
+    "v": 2
+  },
+  "bob_esponja_acampamento_do_terror_2024": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Bob Esponja Acampamento Do Terror (2024)",
+    "poster": "https://image.tmdb.org/t/p/w500/7z2nruGaWwPpUvUG61sjDvEOREJ.jpg",
+    "tmdb_id": 1354627
+  },
+  "capitao_america_2_o_soldado_invernal_2014": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Capitao America 2 O Soldado Invernal (2014)",
+    "poster": "https://image.tmdb.org/t/p/w500/9sTDXtIIfHza1rAbmHU2djyzEXA.jpg",
+    "tmdb_id": 100402
+  },
+  "cara_de_barro_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Cara De Barro (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/dqvHs2YXks989ScXvsngbqAeBHX.jpg",
+    "tmdb_id": 1400940
+  },
+  "coracao_de_dragao_vinganca_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Coracao De Dragao Vinganca (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/tGsD7kCegBuI9MPCQvFsOUe26V2.jpg",
+    "tmdb_id": 666750
+  },
+  "criaturas_extraordinariamente_brilhantes_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Criaturas Extraordinariamente Brilhantes (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/iMJaRPY4xx4lScIaIWd67yWJuqc.jpg",
+    "tmdb_id": 1330021
+  },
+  "da_magia_a_seducao_feitico_de_amor_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Da Magia A Seducao Feitico De Amor (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/uCk5M16zyvdLYdE2SKKgJfiiyv6.jpg",
+    "tmdb_id": 1302904
+  },
+  "de_volta_para_o_futuro_3_1990": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "De Volta Para O Futuro 3 (1990)",
+    "poster": "https://image.tmdb.org/t/p/w500/rqSB3YlJlUbQWevmaRo7rjg9KMA.jpg",
+    "tmdb_id": 196
+  },
+  "ebenezer_e_os_fantasmas_do_natal_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Ebenezer E Os Fantasmas Do Natal (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/7MBeM27NNcCYUszjTNYJUycPDhV.jpg",
+    "tmdb_id": 1567605
+  },
+  "eu_quero_comer_seu_pancreas_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Eu Quero Comer Seu Pancreas (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/8xAwcL3ALTHzHMKkVIApiKwVEzt.jpg",
+    "tmdb_id": 504253
+  },
+  "feliz_natal_sr_plankton_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Feliz Natal Sr Plankton (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/zrYc1ibji9YthFG6iIIOtnw0k6X.jpg",
+    "tmdb_id": 1723884
+  },
+  "free_guy_assumindo_o_controle_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Free Guy Assumindo O Controle (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/zEAl0w90NxNcXtFPlHyivFlZkbt.jpg",
+    "tmdb_id": 550988
+  },
+  "george_washington_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "George Washington (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/xgi2dObKLcSeUeFIT2Gw3U6Ed9d.jpg",
+    "tmdb_id": 1308767
+  },
+  "hotel_transilvania_4_transformonstrao_2022": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Hotel Transilvania 4 Transformonstrao (2022)",
+    "poster": "https://image.tmdb.org/t/p/w500/9PbtCo5IIkd26WPQfZUpPyn6fTz.jpg",
+    "tmdb_id": 585083
+  },
+  "inferno_no_pantano_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Inferno No Pantano (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/ygbHafMDeuwpZcGAh9cjs9c5FUA.jpg",
+    "tmdb_id": 1407861
+  },
+  "jack_ryan_de_tom_clancy_guerra_fantasma_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Jack Ryan De Tom Clancy Guerra Fantasma (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/bPue4NKPiGNrIbZFeOsZfnovFAM.jpg",
+    "tmdb_id": 1380291
+  },
+  "jogos_mortais_o_final_2010": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Jogos Mortais O Final (2010)",
+    "poster": "https://image.tmdb.org/t/p/w500/4Nqg7M6LXFxY51GK0dup1BB8g49.jpg",
+    "tmdb_id": 41439
+  },
+  "masterplan_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Masterplan (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/5xmXVd7nCK3tAo34XkO58SxUCip.jpg",
+    "tmdb_id": 1561726
+  },
+  "matchbox_o_filme_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Matchbox O Filme (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/hgPJA0NTmXYpPA3cgh4ZrI1PubL.jpg",
+    "tmdb_id": 1148365
+  },
+  "mib_homens_de_preto_internacional_2019": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Mib Homens De Preto Internacional (2019)",
+    "poster": "https://image.tmdb.org/t/p/w500/mxopI5VyShCeAlJf3X4Q1T40Bub.jpg",
+    "tmdb_id": 479455
+  },
+  "mogli_o_menino_lobo_1990": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Mogli O Menino Lobo (1990)",
+    "poster": "https://image.tmdb.org/t/p/w500/w58hW5VnYbCNE70iqmOkDDGcdlJ.jpg",
+    "tmdb_id": 308870
+  },
+  "mononoke_o_fantasma_na_chuva_o_filme_2024": {
+    "fonte": "nao_achou",
+    "nome": "Mononoke O Fantasma Na Chuva O Filme (2024)",
+    "tentativas": 1,
+    "v": 2
+  },
+  "mortal_kombat_2_legendado": {
+    "fonte": "nao_achou",
+    "nome": "Mortal Kombat 2 Legendado",
+    "tentativas": 1,
+    "v": 2
+  },
+  "nuremberg_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Nuremberg (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/saPapyxafNZxIPqYa2xm4QkaxpE.jpg",
+    "tmdb_id": 1214931
+  },
+  "o_amor_de_sua_vida_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "O Amor De Sua Vida (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/noVjD52nAvgPK2XtVZSej1nFzin.jpg",
+    "tmdb_id": 1381078
+  },
+  "o_drama_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "O Drama (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/tM3hbeEwJZdQAjwwt5UjFn638AY.jpg",
+    "tmdb_id": 1325734
+  },
+  "o_jogo_do_predador_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "O Jogo Do Predador (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/s0ub7FDXEyu8DqGcHKQpaOSem49.jpg",
+    "tmdb_id": 1318447
+  },
+  "paixao_de_escritorio_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Paixao De Escritorio (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/kN86jEhf5xeHTPwlVeZ1ZAW861r.jpg",
+    "tmdb_id": 1358005
+  },
+  "paraisos_artificiais_2012": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Paraisos Artificiais (2012)",
+    "poster": "https://image.tmdb.org/t/p/w500/w4dK2zv8KHixXNW6e5qz4fPhfgS.jpg",
+    "tmdb_id": 113329
+  },
+  "patolino_a_ilha_fantastica_1983": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Patolino A Ilha Fantastica (1983)",
+    "poster": "https://image.tmdb.org/t/p/w500/gxUjv0g1BkNdVQkvBE99Y918DpN.jpg",
+    "tmdb_id": 80607
+  },
+  "patolino_em_os_caca_fantasmas_1988": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Patolino Em Os Caca Fantasmas (1988)",
+    "poster": "https://image.tmdb.org/t/p/w500/2op0542aMkfq8la0JinfCLEDEXL.jpg",
+    "tmdb_id": 23521
+  },
+  "perfeitos_mentirosos_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Perfeitos Mentirosos (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/lKgbxuLuupPgIUAw0Ren7ZlOHLg.jpg",
+    "tmdb_id": 1568060
+  },
+  "pinoquio_2026": {
+    "fonte": "nao_achou",
+    "nome": "Pinóquio 2026",
+    "tentativas": 1,
+    "v": 2
+  },
+  "ponto_sem_retorno_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Ponto Sem Retorno (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/1C2qbfUW3lTzb8vpZeG8pjYzW3Q.jpg",
+    "tmdb_id": 1384216
+  },
+  "primeiro_as_damas_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Primeiro As Damas (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/tW10rRdxMwJC4r1zldQzxcyzEUS.jpg",
+    "tmdb_id": 1368881
+  },
+  "quasimodo_a_alma_de_paris_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Quasimodo A Alma De Paris (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/gs5gsFA8FN9Oxur6utsCwjVDh78.jpg",
+    "tmdb_id": 1480665
+  },
+  "ray_gunn_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Ray Gunn (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
+    "tmdb_id": 940009
+  },
+  "rede_toxica_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Rede Toxica (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/rwMo9OOl4mMSaaRFoe0qWf8evLX.jpg",
+    "tmdb_id": 1215020
+  },
+  "sacrificio_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sacrifício (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/3t3NNw4h7Y8QATqzBSo6tdZrxfy.jpg",
+    "tmdb_id": 1284186
+  },
+  "scooby_2002": {
+    "fonte": "nao_achou",
+    "nome": "SCOOBY! (2002)",
+    "tentativas": 1,
+    "v": 2
   },
   "serie:100010": {
     "det_v": 2,
@@ -323518,6 +323813,62 @@
     },
     "tmdb_id": 99935
   },
+  "snoopy_apresenta_12_dias_do_beagle_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Snoopy Apresenta 12 Dias Do Beagle (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/AccTOvxpGMfPM8mO8GrAxUY8zix.jpg",
+    "tmdb_id": 1780407
+  },
+  "soulm8te_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Soulm8te (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/l7zdh8qUKDNCGApX3KBOBUOoIdd.jpg",
+    "tmdb_id": 1307118
+  },
+  "space_jam_o_jogo_do_seculo_1996": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Space Jam O Jogo Do Seculo (1996)",
+    "poster": "https://image.tmdb.org/t/p/w500/zgenqfTIvoEs6jcmokKfbi1ZURS.jpg",
+    "tmdb_id": 2300
+  },
+  "space_jam_um_novo_legado_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Space Jam Um Novo Legado (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/itN4fscYy1hIQy5lSdv44SddsoG.jpg",
+    "tmdb_id": 379686
+  },
+  "street_fighter_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Street Fighter (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/yxLlhLztByJ7vQA8PzaCLtSh77G.jpg",
+    "tmdb_id": 1153576
+  },
+  "super_mario_galaxy_o_filme_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Super Mario Galaxy O Filme (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/b3WeTp42eJSRuE4UZfyPCOJW4c.jpg",
+    "tmdb_id": 1226863
+  },
+  "todo_mundo_em_panico_6_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Todo Mundo Em Panico 6 (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/y9yJd2qIIwhZcllHeKHsz5eRvNr.jpg",
+    "tmdb_id": 1273221
+  },
+  "tres_horas_para_viver_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Tres Horas Para Viver (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/cFpgpQi2IJlsffcO8FqEw4x1Rm2.jpg",
+    "tmdb_id": 1377237
+  },
   "tt0018773": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -403324,5 +403675,40 @@
     "nome": "Silenciadas",
     "poster": "https://image.tmdb.org/t/p/w500/3pJRTOJiuRM3C7PKu9UOnmMzLyJ.jpg",
     "tmdb_id": 655187
+  },
+  "um_drink_no_inferno_2_texas_sangrento_1999": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Um Drink No Inferno 2 Texas Sangrento (1999)",
+    "poster": "https://image.tmdb.org/t/p/w500/mqNwRG6UtCpESP6wnr1OUUyo9hR.jpg",
+    "tmdb_id": 12095
+  },
+  "um_drink_no_inferno_3_a_filha_do_carrasco_2000": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Um Drink No Inferno 3 A Filha Do Carrasco (2000)",
+    "poster": "https://image.tmdb.org/t/p/w500/lZSoPr7E3MiKz08nfjccU7utOIt.jpg",
+    "tmdb_id": 10213
+  },
+  "um_sonho_de_ferias_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Um Sonho De Ferias (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/9hK62ch7L3nP2wlfSKV1b35QEJt.jpg",
+    "tmdb_id": 1588626
+  },
+  "uma_pitada_de_acucar_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Uma Pitada De Acucar (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/42DuIn8shpyDx7DPB2G7szHJG0w.jpg",
+    "tmdb_id": 1559982
+  },
+  "yellow_mirror_a_realidade_paralela_de_homer_2026": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Yellow Mirror A Realidade Paralela De Homer (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/4IZMDMvy1ayRguIIPTZ6NT8Dk0V.jpg",
+    "tmdb_id": 1729723
   }
 }
