@@ -140125,11 +140125,46 @@
     "poster": "https://image.tmdb.org/t/p/w500/890UDXYal6i8A9NbMV5TAxZpOzH.jpg",
     "tmdb_id": 999890
   },
+  "a_bela_e_a_fera_1991": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Bela E A Fera (1991)",
+    "poster": "https://image.tmdb.org/t/p/w500/is4c02QuP70BCVLp27SSlDeByoe.jpg",
+    "tmdb_id": 10020
+  },
+  "a_centopeia_humana_2009": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Centopeia Humana (2009)",
+    "poster": "https://image.tmdb.org/t/p/w500/9CJBXYOs1dpmMZzvHm8XTbKfNos.jpg",
+    "tmdb_id": 37169
+  },
+  "a_freira_2_2023": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Freira 2 (2023)",
+    "poster": "https://image.tmdb.org/t/p/w500/omV2IW2OlFTSw6Hih13hz6lFdvP.jpg",
+    "tmdb_id": 968051
+  },
+  "a_hora_do_pesadelo_1984": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Hora Do Pesadelo (1984)",
+    "poster": "https://image.tmdb.org/t/p/w500/8cXxfVhSdTL1tC5ivC0mX74QQyI.jpg",
+    "tmdb_id": 377
+  },
   "a_lenda_de_aang_o_ultimo_mestre_do_ar": {
     "fonte": "nao_achou",
     "nome": "A Lenda De Aang O Ultimo Mestre Do Ar",
     "tentativas": 2,
     "v": 2
+  },
+  "a_saga_crepusculo_amanhecer_parte_1_2011": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "A Saga Crepusculo Amanhecer Parte 1 (2011)",
+    "poster": "https://image.tmdb.org/t/p/w500/a6PexAo0jJRLlPNBfdiXXr0HYyz.jpg",
+    "tmdb_id": 50619
   },
   "a_vida_de_chuck_2025": {
     "det_v": 2,
@@ -140138,11 +140173,74 @@
     "poster": "https://image.tmdb.org/t/p/w500/xHPycdo2OOzsXf9GqdPp1zCEHuU.jpg",
     "tmdb_id": 842924
   },
+  "alien_vs_predador_2004": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Alien Vs Predador (2004)",
+    "poster": "https://image.tmdb.org/t/p/w500/3geC51BIBZYSttTfDHXO82Heoec.jpg",
+    "tmdb_id": 395
+  },
+  "anaconda_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Anaconda (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/hRzpf8QELtzJnMt4SiDoFUmZ9KM.jpg",
+    "tmdb_id": 1234731
+  },
+  "apocalipse_z_o_principio_do_fim_2024": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Apocalipse Z O Principio Do Fim (2024)",
+    "poster": "https://image.tmdb.org/t/p/w500/tsFAhay6bcjkawEVoOiu66GRkLT.jpg",
+    "tmdb_id": 1118031
+  },
   "as_1001_historias_do_pernalonga": {
     "fonte": "nao_achou",
     "nome": "As 1001 Historias Do Pernalonga",
     "tentativas": 2,
     "v": 2
+  },
+  "as_cronicas_de_narnia_a_viagem_peregrino_da_alvorada_2010": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "As Cronicas De Narnia A Viagem Peregrino Da Alvorada (2010)",
+    "poster": "https://image.tmdb.org/t/p/w500/vcAYeNXMJoywxccPQLrESaBJane.jpg",
+    "tmdb_id": 10140
+  },
+  "as_cronicas_de_narnia_principe_caspian_2008": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "As Cronicas De Narnia Principe Caspian (2008)",
+    "poster": "https://image.tmdb.org/t/p/w500/ylf6hzCN4MU8Xt9xlypEySd75Z2.jpg",
+    "tmdb_id": 2454
+  },
+  "as_tartarugas_ninja_2014": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "As Tartarugas Ninja (2014)",
+    "poster": "https://image.tmdb.org/t/p/w500/wlWJNUYTgnatBsPDfe5HZUS7lJF.jpg",
+    "tmdb_id": 98566
+  },
+  "batman_o_cavaleiro_das_trevas_2008": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Batman O Cavaleiro Das Trevas (2008)",
+    "poster": "https://image.tmdb.org/t/p/w500/dutnVGV9ljCZh84bkTE1TVZ4s4Y.jpg",
+    "tmdb_id": 155
+  },
+  "battleship_a_batalha_dos_mares_2012": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Battleship A Batalha Dos Mares (2012)",
+    "poster": "https://image.tmdb.org/t/p/w500/vUTrHashD5jrUdQhwtpWzlmyyZf.jpg",
+    "tmdb_id": 44833
+  },
+  "besouro_azul_2023": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Besouro Azul (2023)",
+    "poster": "https://image.tmdb.org/t/p/w500/y5sdkgO4IJMTnkjh9PG7kREPWrP.jpg",
+    "tmdb_id": 565770
   },
   "bob_esponja_acampamento_do_terror_2024": {
     "det_v": 2,
@@ -140158,12 +140256,40 @@
     "poster": "https://image.tmdb.org/t/p/w500/9sTDXtIIfHza1rAbmHU2djyzEXA.jpg",
     "tmdb_id": 100402
   },
+  "capitao_america_o_primeiro_vingador_2011": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Capitao America O Primeiro Vingador (2011)",
+    "poster": "https://image.tmdb.org/t/p/w500/19wxfSXHhuJBRbbfUweCsfXFhpv.jpg",
+    "tmdb_id": 1771
+  },
   "cara_de_barro_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Cara De Barro (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/dqvHs2YXks989ScXvsngbqAeBHX.jpg",
     "tmdb_id": 1400940
+  },
+  "cara_de_barro_2026_2": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Cara De Barro (2026)",
+    "poster": "https://image.tmdb.org/t/p/w500/dqvHs2YXks989ScXvsngbqAeBHX.jpg",
+    "tmdb_id": 1400940
+  },
+  "cemiterio_maldito_a_origem_2023": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Cemiterio Maldito A Origem (2023)",
+    "poster": "https://image.tmdb.org/t/p/w500/cTtrFUxMKUX4ZGfMfydym2AZQba.jpg",
+    "tmdb_id": 830764
+  },
+  "como_treinar_seu_dragao_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Como Treinar Seu Dragao (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/vdvEClt3J8sFWxyMo0Jm7JpouEo.jpg",
+    "tmdb_id": 1087192
   },
   "coracao_de_dragao_vinganca_2021": {
     "det_v": 2,
@@ -140186,12 +140312,39 @@
     "poster": "https://image.tmdb.org/t/p/w500/uCk5M16zyvdLYdE2SKKgJfiiyv6.jpg",
     "tmdb_id": 1302904
   },
+  "de_repete_30_2004": {
+    "fonte": "nao_achou",
+    "nome": "De Repete 30 (2004)",
+    "tentativas": 1,
+    "v": 2
+  },
   "de_volta_para_o_futuro_3_1990": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "De Volta Para O Futuro 3 (1990)",
     "poster": "https://image.tmdb.org/t/p/w500/rqSB3YlJlUbQWevmaRo7rjg9KMA.jpg",
     "tmdb_id": 196
+  },
+  "deadpool_wolverine_2024": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Deadpool Wolverine (2024)",
+    "poster": "https://image.tmdb.org/t/p/w500/cJFqqiDYprqExaXatu4AaoMzDG2.jpg",
+    "tmdb_id": 533535
+  },
+  "dias_2022": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Dias (2022)",
+    "poster": "https://image.tmdb.org/t/p/w500/sqI6aCka4Ngf3Dlbi7xJ9ww5yjP.jpg",
+    "tmdb_id": 662400
+  },
+  "dr_dolittle_2_2001": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Dr Dolittle 2 (2001)",
+    "poster": "https://image.tmdb.org/t/p/w500/mznxoYMKFOmJt7TOn12XHy4YiH1.jpg",
+    "tmdb_id": 10808
   },
   "ebenezer_e_os_fantasmas_do_natal_2026": {
     "det_v": 2,
@@ -140214,6 +140367,19 @@
     "poster": "https://image.tmdb.org/t/p/w500/zrYc1ibji9YthFG6iIIOtnw0k6X.jpg",
     "tmdb_id": 1723884
   },
+  "five_hights_at_freddy_s_2": {
+    "fonte": "nao_achou",
+    "nome": "Five Hights At Freddy S 2",
+    "tentativas": 1,
+    "v": 2
+  },
+  "freddy_vs_jason_2003": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Freddy Vs Jason (2003)",
+    "poster": "https://image.tmdb.org/t/p/w500/qGtIS0hhiMjMBHOOnQcLzvr8OAM.jpg",
+    "tmdb_id": 6466
+  },
   "free_guy_assumindo_o_controle_2021": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140221,12 +140387,75 @@
     "poster": "https://image.tmdb.org/t/p/w500/zEAl0w90NxNcXtFPlHyivFlZkbt.jpg",
     "tmdb_id": 550988
   },
+  "furia_de_titas_2010": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Furia De Titas (2010)",
+    "poster": "https://image.tmdb.org/t/p/w500/mo0clKzmkQ4cEogZrkbip8nrfd7.jpg",
+    "tmdb_id": 18823
+  },
   "george_washington_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "George Washington (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/xgi2dObKLcSeUeFIT2Gw3U6Ed9d.jpg",
     "tmdb_id": 1308767
+  },
+  "guardioes_da_galaxia_vol_3_2023": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Guardioes Da Galaxia Vol 3 (2023)",
+    "poster": "https://image.tmdb.org/t/p/w500/4yycSPnchdNAZirGkmCYQwTd3cr.jpg",
+    "tmdb_id": 447365
+  },
+  "halloween_kills_o_terror_continua_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Halloween Kills O Terror Continua (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/4NphuHmnuROLqCjAEr5LS7Aage6.jpg",
+    "tmdb_id": 610253
+  },
+  "halloween_o_inicio_2007": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Halloween O Inicio (2007)",
+    "poster": "https://image.tmdb.org/t/p/w500/911XlyHgPDz7aaemmwL8Em50TE1.jpg",
+    "tmdb_id": 2082
+  },
+  "hannibal_a_origem_do_mal_2007": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Hannibal A Origem Do Mal (2007)",
+    "poster": "https://image.tmdb.org/t/p/w500/jWKqCIbsIazwClatV58ESuqNtf3.jpg",
+    "tmdb_id": 1248
+  },
+  "hereditario_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Hereditário() (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/x9tUYQj6WrdVwoKimSdoMzkDABS.jpg",
+    "tmdb_id": 493922
+  },
+  "homem_formiga_2015": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Homem Formiga (2015)",
+    "poster": "https://image.tmdb.org/t/p/w500/lsiy4IcnbtChkayPMxLda2fq4xM.jpg",
+    "tmdb_id": 102899
+  },
+  "homem_formiga_e_a_vespa_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Homem Formiga E A Vespa (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/5BKRuGVxx8qsB7WGSJ0oWRCHsgN.jpg",
+    "tmdb_id": 363088
+  },
+  "homem_formiga_e_a_vespa_quantumania_2023": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Homem Formiga E A Vespa Quantumania (2023)",
+    "poster": "https://image.tmdb.org/t/p/w500/qZDafbofrZn46MmDwJS8fCSCe6l.jpg",
+    "tmdb_id": 640146
   },
   "hotel_transilvania_4_transformonstrao_2022": {
     "det_v": 2,
@@ -140242,6 +140471,27 @@
     "poster": "https://image.tmdb.org/t/p/w500/ygbHafMDeuwpZcGAh9cjs9c5FUA.jpg",
     "tmdb_id": 1407861
   },
+  "invocacao_do_mal_3_a_ordem_do_demonio_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Invocacao Do Mal 3 A Ordem Do Demonio (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/fNu88PdpStJGe09AUYmqTn6NEXB.jpg",
+    "tmdb_id": 423108
+  },
+  "invocacao_do_mal_ultimo_ritual_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Invocacao Do Mal Ultimo Ritual (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/aXpMqIPndxuDxDA3d2uoNlwc4L.jpg",
+    "tmdb_id": 1038392
+  },
+  "jack_o_cacador_de_gigantes_2013": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Jack O Cacador De Gigantes (2013)",
+    "poster": "https://image.tmdb.org/t/p/w500/nmuZF8KsD2yfHtaPv21WDNdCZA3.jpg",
+    "tmdb_id": 81005
+  },
   "jack_ryan_de_tom_clancy_guerra_fantasma_2026": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140256,6 +140506,25 @@
     "poster": "https://image.tmdb.org/t/p/w500/4Nqg7M6LXFxY51GK0dup1BB8g49.jpg",
     "tmdb_id": 41439
   },
+  "la_la_land_cantando_estacoes_2016": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "La La Land Cantando Estacoes (2016)",
+    "poster": "https://image.tmdb.org/t/p/w500/AvMietG6xuobpSSdmVnKuTjv4bL.jpg",
+    "tmdb_id": 313369
+  },
+  "liga_da_justica_de_zack_2021": {
+    "fonte": "nao_achou",
+    "nome": "Liga Da Justica De Zack (2021)",
+    "tentativas": 1,
+    "v": 2
+  },
+  "lowlifes_2021": {
+    "fonte": "nao_achou",
+    "nome": "lowlifes (2021)",
+    "tentativas": 1,
+    "v": 2
+  },
   "masterplan_2026": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140269,6 +140538,20 @@
     "nome": "Matchbox O Filme (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/hgPJA0NTmXYpPA3cgh4ZrI1PubL.jpg",
     "tmdb_id": 1148365
+  },
+  "men_o_confronto_final_2006": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Men O Confronto Final (2006)",
+    "poster": "https://image.tmdb.org/t/p/w500/rcPewUA6Lszt25wIa1nkW3A82JX.jpg",
+    "tmdb_id": 36668
+  },
+  "men_primeira_classe_2011": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Men Primeira Classe (2011)",
+    "poster": "https://image.tmdb.org/t/p/w500/hMVzCXh2vmCMzZS2mM2QvMqQZZs.jpg",
+    "tmdb_id": 49538
   },
   "mib_homens_de_preto_internacional_2019": {
     "det_v": 2,
@@ -140290,11 +140573,46 @@
     "tentativas": 2,
     "v": 2
   },
+  "monstros_s_a_2001": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Monstros S A (2001)",
+    "poster": "https://image.tmdb.org/t/p/w500/5p6cdAeUevsLOX0oI1T4JIul4QO.jpg",
+    "tmdb_id": 585
+  },
+  "mortal_kombat_2021": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Mortal Kombat (2021)",
+    "poster": "https://image.tmdb.org/t/p/w500/w8BVC3qrCWCiTHRz4Rft12dtQF0.jpg",
+    "tmdb_id": 460465
+  },
   "mortal_kombat_2_legendado": {
     "fonte": "nao_achou",
     "nome": "Mortal Kombat 2 Legendado",
     "tentativas": 2,
     "v": 2
+  },
+  "motoqueiro_fantasma_espirito_de_vinganca": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Motoqueiro Fantasma Espirito De Vinganca",
+    "poster": "https://image.tmdb.org/t/p/w500/qL3fnJ3JC4mW05z9VB6IM3hA0Ld.jpg",
+    "tmdb_id": 71676
+  },
+  "nao_alimente_as_criancas_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Nao Alimente As Criancas (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/lapUdWQkuMvrTLHj6f1eMP9YtAy.jpg",
+    "tmdb_id": 1103437
+  },
+  "naruto_guardioes_do_reino_da_lua_crescente_2006": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Naruto Guardioes Do Reino Da Lua Crescente (2006)",
+    "poster": "https://image.tmdb.org/t/p/w500/2wwVFqDULo63dxQGp4jOKzClIGt.jpg",
+    "tmdb_id": 18861
   },
   "nuremberg_2025": {
     "det_v": 2,
@@ -140310,6 +140628,13 @@
     "poster": "https://image.tmdb.org/t/p/w500/noVjD52nAvgPK2XtVZSej1nFzin.jpg",
     "tmdb_id": 1381078
   },
+  "o_demonio_que_habita_em_mim_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "O Demonio Que Habita Em Mim (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/qUoznhGA1izG3G9xUE218JltOoz.jpg",
+    "tmdb_id": 1052558
+  },
   "o_drama_2026": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140324,12 +140649,44 @@
     "poster": "https://image.tmdb.org/t/p/w500/s0ub7FDXEyu8DqGcHKQpaOSem49.jpg",
     "tmdb_id": 1318447
   },
+  "o_lorax_em_busca_da_triufala_perdida": {
+    "fonte": "nao_achou",
+    "nome": "O Lorax Em Busca Da Triufala Perdida",
+    "tentativas": 1,
+    "v": 2
+  },
+  "one_piece_episodio_skypiea_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "One Piece Episodio Skypiea (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/yV1ktIC8YdWVDVuvVaG3yolrTcs.jpg",
+    "tmdb_id": 545742
+  },
+  "os_feiticeiros_de_waverly_place_o_filme_2009": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Os Feiticeiros De Waverly Place O Filme (2009)",
+    "poster": "https://image.tmdb.org/t/p/w500/iLH4qYOgfpSrvZAnGAKuIS2feqN.jpg",
+    "tmdb_id": 26736
+  },
   "paixao_de_escritorio_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Paixao De Escritorio (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/kN86jEhf5xeHTPwlVeZ1ZAW861r.jpg",
     "tmdb_id": 1358005
+  },
+  "panico_5_2013": {
+    "fonte": "nao_achou",
+    "nome": "Panico 5 (2013)",
+    "tentativas": 1,
+    "v": 2
+  },
+  "panico_6_2014": {
+    "fonte": "nao_achou",
+    "nome": "Panico 6 (2014)",
+    "tentativas": 1,
+    "v": 2
   },
   "paraisos_artificiais_2012": {
     "det_v": 2,
@@ -140365,12 +140722,32 @@
     "tentativas": 2,
     "v": 2
   },
+  "planeta_dos_macacos_a_guerra_2017": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Planeta Dos Macacos A Guerra (2017)",
+    "poster": "https://image.tmdb.org/t/p/w500/n336SuXSxpQkrzWJbSAeWFcKWy4.jpg",
+    "tmdb_id": 281338
+  },
   "ponto_sem_retorno_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Ponto Sem Retorno (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/1C2qbfUW3lTzb8vpZeG8pjYzW3Q.jpg",
     "tmdb_id": 1384216
+  },
+  "predador_terras_selvagens_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Predador Terras Selvagens (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/f3yLlUrJDdDL8d4nxywyotN45SL.jpg",
+    "tmdb_id": 1242898
+  },
+  "presas_no_abismo_2025": {
+    "fonte": "nao_achou",
+    "nome": "Presas No Abismo (2025)",
+    "tentativas": 1,
+    "v": 2
   },
   "primeiro_as_damas_2026": {
     "det_v": 2,
@@ -140379,6 +140756,13 @@
     "poster": "https://image.tmdb.org/t/p/w500/tW10rRdxMwJC4r1zldQzxcyzEUS.jpg",
     "tmdb_id": 1368881
   },
+  "procurando_nemo_2003": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Procurando Nemo (2003)",
+    "poster": "https://image.tmdb.org/t/p/w500/djbivExXSZb0sTO8uYaaQC5vMRM.jpg",
+    "tmdb_id": 12
+  },
   "quasimodo_a_alma_de_paris_2026": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140386,12 +140770,33 @@
     "poster": "https://image.tmdb.org/t/p/w500/gs5gsFA8FN9Oxur6utsCwjVDh78.jpg",
     "tmdb_id": 1480665
   },
+  "rampage_destruicao_total_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Rampage Destruicao Total (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/7bhqCvl771uepyt6wbzEiryxEoc.jpg",
+    "tmdb_id": 427641
+  },
   "ray_gunn_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Ray Gunn (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/zSy4FqG1TLGxOewR8up3nuK7E5g.jpg",
     "tmdb_id": 940009
+  },
+  "rec3_genesis_2012": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Rec3 Genesis (2012)",
+    "poster": "https://image.tmdb.org/t/p/w500/uLIyUugRBrJrKPAFw3cC4oY31k0.jpg",
+    "tmdb_id": 80280
+  },
+  "rec_2_possuidos_2009": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Rec 2 Possuidos (2009)",
+    "poster": "https://image.tmdb.org/t/p/w500/83A9LTmRsqmWEfhquZ3cAGoxATp.jpg",
+    "tmdb_id": 10664
   },
   "rede_toxica_2025": {
     "det_v": 2,
@@ -323813,12 +324218,67 @@
     },
     "tmdb_id": 99935
   },
+  "sexta_feira_13_1980": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sexta Feira 13 (1980)",
+    "poster": "https://image.tmdb.org/t/p/w500/rdrVW0qN16Ho8BDwmcqW9oLQtn3.jpg",
+    "tmdb_id": 4488
+  },
+  "sexta_feira_13_parte_4_capitulo_final_1984": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sexta Feira 13 Parte 4 Capitulo Final (1984)",
+    "poster": "https://image.tmdb.org/t/p/w500/a8oJhgssKN9zOz4o4GJcQcmjHYF.jpg",
+    "tmdb_id": 9730
+  },
+  "sexta_feira_13_parte_5_um_novo_comeco_1985": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sexta Feira 13 Parte 5 Um Novo Comeco (1985)",
+    "poster": "https://image.tmdb.org/t/p/w500/79mHifVkNPFe1mNdscrBJaUW60k.jpg",
+    "tmdb_id": 9731
+  },
+  "sexta_feira_13_parte_6_jason_vive_1986": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sexta Feira 13 Parte 6 Jason Vive (1986)",
+    "poster": "https://image.tmdb.org/t/p/w500/sm5eRvhLGkj3KfQOFc8ZZMe3BDF.jpg",
+    "tmdb_id": 10225
+  },
+  "sexta_feira_13_parte_7_a_matanca_continua_1988": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sexta Feira 13 Parte 7 A Matanca Continua (1988)",
+    "poster": "https://image.tmdb.org/t/p/w500/jZtAGb27TYrhva4Cb5Cw6AWI0Cv.jpg",
+    "tmdb_id": 10281
+  },
+  "sexta_feira_13_um_novo_comeco_parte_5_1985": {
+    "fonte": "nao_achou",
+    "nome": "Sexta Feira 13 Um Novo Comeco Parte 5 (1985)",
+    "tentativas": 1,
+    "v": 2
+  },
   "snoopy_apresenta_12_dias_do_beagle_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Snoopy Apresenta 12 Dias Do Beagle (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/AccTOvxpGMfPM8mO8GrAxUY8zix.jpg",
     "tmdb_id": 1780407
+  },
+  "sobrenatural_capitulo_2_2013": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sobrenatural Capitulo 2 (2013)",
+    "poster": "https://image.tmdb.org/t/p/w500/9NyTTmE6H1qUcmx4bNxF6R8CTil.jpg",
+    "tmdb_id": 91586
+  },
+  "sonic_2_o_filme_2022": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Sonic 2 O Filme (2022)",
+    "poster": "https://image.tmdb.org/t/p/w500/f4SvCKIUrC2cDR7Xo4k1kaGAqQ2.jpg",
+    "tmdb_id": 675353
   },
   "soulm8te_2026": {
     "det_v": 2,
@@ -323848,12 +324308,38 @@
     "poster": "https://image.tmdb.org/t/p/w500/yxLlhLztByJ7vQA8PzaCLtSh77G.jpg",
     "tmdb_id": 1153576
   },
+  "super_mario_bros_2023": {
+    "fonte": "nao_achou",
+    "nome": "Super Mario Bros (2023)",
+    "tentativas": 1,
+    "v": 2
+  },
   "super_mario_galaxy_o_filme_2026": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "Super Mario Galaxy O Filme (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/b3WeTp42eJSRuE4UZfyPCOJW4c.jpg",
     "tmdb_id": 1226863
+  },
+  "tarzan_a_evolucao_da_lenda_2013": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Tarzan A Evolucao Da Lenda (2013)",
+    "poster": "https://image.tmdb.org/t/p/w500/su68nrElPaykcVGJpklNK3Tpd8F.jpg",
+    "tmdb_id": 230222
+  },
+  "the_sadness_2021": {
+    "fonte": "nao_achou",
+    "nome": "The Sadness (2021)",
+    "tentativas": 1,
+    "v": 2
+  },
+  "titanic_1997": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Titanic (1997)",
+    "poster": "https://image.tmdb.org/t/p/w500/As0zX43h3w6kD2NS4uVHu9HKdEh.jpg",
+    "tmdb_id": 597
   },
   "todo_mundo_em_panico_6_2026": {
     "det_v": 2,
@@ -403710,6 +404196,83 @@
     "nome": "Uma Segunda Chance (2026)",
     "poster": "https://image.tmdb.org/t/p/w500/yC3byha23vhC2GMR139p4W42n36.jpg",
     "tmdb_id": 1367642
+  },
+  "v_h_s_beyond_2024": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "V H S Beyond (2024)",
+    "poster": "https://image.tmdb.org/t/p/w500/aQ58wWA5Zcclb74BZawLK3zEg3f.jpg",
+    "tmdb_id": 1190868
+  },
+  "valente_2012": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Valente (2012)",
+    "poster": "https://image.tmdb.org/t/p/w500/gYbCpjAsyJ0uO0rKcvJ295INZZp.jpg",
+    "tmdb_id": 62177
+  },
+  "velozes_e_furiosos_7_2015": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Velozes E Furiosos 7 (2015)",
+    "poster": "https://image.tmdb.org/t/p/w500/spydMyyD81HjGJVwZvjajkrWW1h.jpg",
+    "tmdb_id": 168259
+  },
+  "vingadores_era_de_ultron_2015": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Vingadores Era De Ultron (2015)",
+    "poster": "https://image.tmdb.org/t/p/w500/uvzqTsRmUzk9mJVzX8cMSWMyM5l.jpg",
+    "tmdb_id": 99861
+  },
+  "vingadores_guerra_infinita_2018": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Vingadores Guerra Infinita (2018)",
+    "poster": "https://image.tmdb.org/t/p/w500/A4kvp7vY1BDLrrQIagRCffLKj1t.jpg",
+    "tmdb_id": 299536
+  },
+  "wicked_parte_2025": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Wicked Parte (2025)",
+    "poster": "https://image.tmdb.org/t/p/w500/8VUn52P2qFepxG8b5W8pjS7DzCT.jpg",
+    "tmdb_id": 967941
+  },
+  "x_men_2_2003": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men 2 (2003)",
+    "poster": "https://image.tmdb.org/t/p/w500/pwQo1ehiPBqAbiVqD6rfNM8GCFE.jpg",
+    "tmdb_id": 36658
+  },
+  "x_men_apocalipse_2016": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men Apocalipse (2016)",
+    "poster": "https://image.tmdb.org/t/p/w500/czKpsvSmpzMoOuuJXGjBHMoH1qq.jpg",
+    "tmdb_id": 246655
+  },
+  "x_men_dias_de_um_futuro_esquecido_2014": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men Dias De Um Futuro Esquecido (2014)",
+    "poster": "https://image.tmdb.org/t/p/w500/cAGrjXVQoNyqHgxPoXr68JGqmp0.jpg",
+    "tmdb_id": 127585
+  },
+  "x_men_fenix_negra_2019": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men Fenix Negra (2019)",
+    "poster": "https://image.tmdb.org/t/p/w500/w4mvEKtjawXdYaq1bORuodLX6ti.jpg",
+    "tmdb_id": 320288
+  },
+  "x_men_origens_wolverine_2009": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men Origens Wolverine (2009)",
+    "poster": "https://image.tmdb.org/t/p/w500/a3V6xhrI4gpMv4MI5RKj9AtK3Nf.jpg",
+    "tmdb_id": 2080
   },
   "yellow_mirror_a_realidade_paralela_de_homer_2026": {
     "det_v": 2,
