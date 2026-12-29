@@ -104392,7 +104392,7 @@
 "1284465": {
 "erro": "ConnectionResetError: [Errno 104] Connection reset by peer",
 "q": "",
-"quando": "2026-12-29T01:29:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "http://152.233.36.158/vauth/414170.mp4?token=gXt8P48b1OzVibOc3o4BkXgk-6fDbps93pBDjXP6LYJbCpXUt7iBgPsfUQqqOPILiuJhyKPObVOYj82DilFQqERuO_A3iDbfVMqIBZ2JvwKa7boPcAC_JZKqlYMDQUn1FzxX1O2RdEj2otv3quljvxYsrLKg-iqSQdk2prWVa5cMntJMIr-yOOTq9PPxprNeWwXlJK4llI_656hnp4S0YXzOHT6fedJjKTcJOkOMBsQgm2YUqselx9U59dZpHK-HnymL5iy2km5UK-82HZ9X1EvH_x66aDQ7iaWs8kb05ICuxwWCLgna9ana5AZ-_2ynl5iTI2flkK0HUXHFxykNHVtExSsl1R-DLYFGGL1mml992wfnKhn5k7j0YdafASRphIcobFPbQZ0PuumCwqI78Lnme1sQXU2sFDtiA7cXZGpVKMdrGVUdY6_0YIKhL0dzard8_QTomTcKhLA4Gq9fbJiGhldmHK2e0sZVtc9ILryqS8mubArVqoIERXeuworTYP0i2M91_whAnaXFEm1cj9jd2RaEj6evzGR07sOJdliFEDz6_Q9gX7_FZuRRGo9RK7I_23Jf33RTtHTokh1E-bqC3xokZXlN16NtQOcXOFo"
 },
 "128475": {
@@ -179555,7 +179555,7 @@
 "144616": {
 "erro": "HTTPError: HTTP Error 500: Internal Server Error",
 "q": "",
-"quando": "2026-12-29T01:44:50Z",
+"quando": "2026-12-29T05:03:19Z",
 "url": "http://awnagk.gviudclrb.com/vod/A992D5868D714BAABABD085400D09EC5_media.mp4"
 },
 "1446943": {
@@ -187695,7 +187695,7 @@
 "150213": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-29T01:46:36Z",
+"quando": "2026-12-29T05:03:25Z",
 "url": "http://fcoidok.cisantkdh.com/vod/8A2AF9A244FB480D8E992EF818D10F2B_media.mp4"
 },
 "150229": {
@@ -188394,7 +188394,7 @@
 "15137": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-29T01:46:40Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://redetoons.fun/evangelion-1-11-voce-nao-esta-sozinho-2007/uoIIHnd8ox.mp4"
 },
 "15138": {
@@ -389504,7 +389504,7 @@
 "23566": {
 "erro": "HTTPError: HTTP Error 502: Bad Gateway",
 "q": "",
-"quando": "2026-12-29T02:23:13Z",
+"quando": "2026-12-29T05:03:36Z",
 "url": "https://fcoidok.cisantkdh.com/vod/4B991B9296FC4C4491F5C449BC7691F6_media.mp4"
 },
 "235678": {
@@ -611896,7 +611896,7 @@
 "441168": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-29T03:08:30Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://redetoons.fun/a-casa-monstro-2006/YCrFTlEgky.mp4"
 },
 "44125": {
@@ -699566,7 +699566,7 @@
 "502140": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T03:25:47Z",
+"quando": "2026-12-29T05:03:11Z",
 "url": "https://play-1.cnvods.com/m/Paradox_2018_tt7949046.mp4"
 },
 "502147": {
@@ -922927,32 +922927,8 @@
 "71849s01e02": {
 "erro": "resolução não encontrada",
 "q": "",
-"quando": "2026-12-29T04:17:51Z",
-"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x2.mp4"
-},
-"71849s01e03": {
-"erro": "resolução não encontrada",
-"q": "",
-"quando": "2026-12-29T04:17:51Z",
-"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x3.mp4"
-},
-"71849s01e04": {
-"erro": "resolução não encontrada",
-"q": "",
-"quando": "2026-12-29T04:17:52Z",
-"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x4.mp4"
-},
-"71849s01e05": {
-"erro": "resolução não encontrada",
-"q": "",
-"quando": "2026-12-29T04:17:52Z",
-"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x5.mp4"
-},
-"71849s01e06": {
-"erro": "resolução não encontrada",
-"q": "",
-"quando": "2026-12-29T04:17:52Z",
-"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x6.mp4"
+"quando": "2026-12-29T05:03:15Z",
+"url": "http://shd11.oneplayer.site/token/SHD11/71849/1x1.mp4"
 },
 "718632": {
 "altura": 720,
@@ -1006548,7 +1006524,7 @@
 "82452s02e01": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-29T04:39:05Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://redetoons.fun/avatar-o-ultimo-mestre-do-ar-2024/bl2wf2oqcL.mp4"
 },
 "82452s02e02": {
@@ -1124447,13 +1124423,13 @@
 "a_bela_e_a_fera_1991": {
 "erro": "InvalidURL: URL can't contain control characters. '/A Bela e a Fera 2017_321612.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar01.s3.us-east-005.backblazeb2.com/A Bela e a Fera 2017_321612.mp4"
 },
 "a_centopeia_humana_2009": {
 "erro": "InvalidURL: URL can't contain control characters. '/A Centopeia Humana 2009_37169.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar01.s3.us-east-005.backblazeb2.com/A Centopeia Humana 2009_37169.mp4"
 },
 "a_freira_2_2023": {
@@ -1124466,7 +1124442,7 @@
 "a_hora_do_pesadelo_1984": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar01.s3.us-east-005.backblazeb2.com/A%20Hora%20do%20Pesadelo%201984_377.mp4"
 },
 "a_lenda_de_aang_o_ultimo_mestre_do_ar": {
@@ -1124479,7 +1124455,7 @@
 "a_saga_crepusculo_amanhecer_parte_1_2011": {
 "erro": "InvalidURL: URL can't contain control characters. '/A Saga Crepusculo Amanhecer Parte 1 2011_50619.mp4' (found at least ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar02.s3.us-east-005.backblazeb2.com/A Saga Crepusculo Amanhecer Parte 1 2011_50619.mp4"
 },
 "a_vida_de_chuck_2025": {
@@ -1124499,13 +1124475,13 @@
 "anaconda_2025": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar02.s3.us-east-005.backblazeb2.com/Anaconda%202025_1234731.mp4"
 },
 "apocalipse_z_o_principio_do_fim_2024": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-as02.s3.us-east-005.backblazeb2.com/Apocalipse%20Z%20O%20Principio%20do%20Fim%202024_1118031.mp4"
 },
 "as_1001_historias_do_pernalonga": {
@@ -1124518,37 +1124494,37 @@
 "as_cronicas_de_narnia_a_viagem_peregrino_da_alvorada_2010": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar02.s3.us-east-005.backblazeb2.com/As%20Cronicas%20de%20Narnia%20A%20Viagem%20do%20Peregrino%20da%20Alvorada%202010_10140.mp4"
 },
 "as_cronicas_de_narnia_principe_caspian_2008": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ai02.s3.us-east-005.backblazeb2.com/Amores%20Materialistas%202025_1136867.mp4"
 },
 "as_tartarugas_ninja_2014": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar02.s3.us-east-005.backblazeb2.com/As%20Tartarugas%20Ninja%202014_98566.mp4"
 },
 "batman_o_cavaleiro_das_trevas_2008": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ai03.s3.us-east-005.backblazeb2.com/Batman%20O%20Cavaleiro%20das%20Trevas%202008_155.mp4"
 },
 "battleship_a_batalha_dos_mares_2012": {
 "erro": "InvalidURL: URL can't contain control characters. '/Battleship A Batalha dos Mares 2012_44833.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar03.s3.us-east-005.backblazeb2.com/Battleship A Batalha dos Mares 2012_44833.mp4"
 },
 "besouro_azul_2023": {
 "erro": "InvalidURL: URL can't contain control characters. '/Besouro Azul 2023_565770.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar03.s3.us-east-005.backblazeb2.com/Besouro Azul 2023_565770.mp4"
 },
 "bob_esponja_acampamento_do_terror_2024": {
@@ -1124568,7 +1124544,7 @@
 "capitao_america_o_primeiro_vingador_2011": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:32Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar03.s3.us-east-005.backblazeb2.com/Capitao%20America%20O%20Primeiro%20Vingador%202011_1771.mp4"
 },
 "cara_de_barro_2026": {
@@ -1124581,13 +1124557,13 @@
 "cara_de_barro_2026_2": {
 "erro": "HTTPError: HTTP Error 403: Forbidden",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:15Z",
 "url": "https://infynix-p.com/movie/Cinek01/Gloriadeus.7/2484143.mp4"
 },
 "cemiterio_maldito_a_origem_2023": {
 "erro": "InvalidURL: URL can't contain control characters. '/Cemiterio Maldito A Origem 2023_830764.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar03.s3.us-east-005.backblazeb2.com/Cemiterio Maldito A Origem 2023_830764.mp4"
 },
 "como_treinar_seu_dragao_2025": {
@@ -1124621,7 +1124597,7 @@
 "de_repete_30_2004": {
 "erro": "InvalidURL: URL can't contain control characters. '/De Repente 30 2004_10096.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar04.s3.us-east-005.backblazeb2.com/De Repente 30 2004_10096.mp4"
 },
 "de_volta_para_o_futuro_3_1990": {
@@ -1124634,19 +1124610,19 @@
 "deadpool_wolverine_2024": {
 "erro": "InvalidURL: URL can't contain control characters. '/Deadpool e Wolverine 2024_533535.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar04.s3.us-east-005.backblazeb2.com/Deadpool e Wolverine 2024_533535.mp4"
 },
 "dias_2022": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar01.s3.us-east-005.backblazeb2.com/365%20Dias%202020_664413.mp4"
 },
 "dr_dolittle_2_2001": {
 "erro": "InvalidURL: URL can't contain control characters. '/Dr Dolittle 2 2001_10808.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar04.s3.us-east-005.backblazeb2.com/Dr Dolittle 2 2001_10808.mp4"
 },
 "ebenezer_e_os_fantasmas_do_natal_2026": {
@@ -1124680,7 +1124656,7 @@
 "freddy_vs_jason_2003": {
 "erro": "InvalidURL: URL can't contain control characters. '/Freddy X Jason 2003_6466.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Freddy X Jason 2003_6466.mp4"
 },
 "free_guy_assumindo_o_controle_2021": {
@@ -1124693,7 +1124669,7 @@
 "furia_de_titas_2010": {
 "erro": "InvalidURL: URL can't contain control characters. '/Furia de Titas 2010_18823.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Furia de Titas 2010_18823.mp4"
 },
 "george_washington_2026": {
@@ -1124706,49 +1124682,49 @@
 "guardioes_da_galaxia_vol_3_2023": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Guardioes%20da%20Galaxia%20Vol%203%202023_447365.mp4"
 },
 "halloween_kills_o_terror_continua_2021": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-as05.s3.us-east-005.backblazeb2.com/Halloween%20Kills%20O%20Terror%20Continua%202021_610253.mp4"
 },
 "halloween_o_inicio_2007": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Halloween%20O%20Inicio%202007_2082.mp4"
 },
 "hannibal_a_origem_do_mal_2007": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Hannibal%20a%20Origem%20do%20Mal%202007_1248.mp4"
 },
 "hereditario_2018": {
 "erro": "InvalidURL: URL can't contain control characters. '/Hereditario 2018_493922.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Hereditario 2018_493922.mp4"
 },
 "homem_formiga_2015": {
 "erro": "InvalidURL: URL can't contain control characters. '/Homem Formiga 2015_102899.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Homem Formiga 2015_102899.mp4"
 },
 "homem_formiga_e_a_vespa_2018": {
 "erro": "InvalidURL: URL can't contain control characters. '/Homem Formiga e a Vespa 2018_363088.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:33Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Homem Formiga e a Vespa 2018_363088.mp4"
 },
 "homem_formiga_e_a_vespa_quantumania_2023": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar05.s3.us-east-005.backblazeb2.com/Homem%20Formiga%20e%20a%20Vespa%20Quantumania%202023_640146.mp4"
 },
 "hotel_transilvania_4_transformonstrao_2022": {
@@ -1124782,7 +1124758,7 @@
 "jack_o_cacador_de_gigantes_2013": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar06.s3.us-east-005.backblazeb2.com/Jack%20O%20Cacador%20de%20Gigantes%202013_81005.mp4"
 },
 "jack_ryan_de_tom_clancy_guerra_fantasma_2026": {
@@ -1124802,7 +1124778,7 @@
 "la_la_land_cantando_estacoes_2016": {
 "erro": "InvalidURL: URL can't contain control characters. '/La La Land Cantando Estacoes 2016_313369.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar06.s3.us-east-005.backblazeb2.com/La La Land Cantando Estacoes 2016_313369.mp4"
 },
 "liga_da_justica_de_zack_2021": {
@@ -1124857,7 +1124833,7 @@
 "monstros_s_a_2001": {
 "erro": "InvalidURL: URL can't contain control characters. '/Monstros SA 2001_585.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar07.s3.us-east-005.backblazeb2.com/Monstros SA 2001_585.mp4"
 },
 "mortal_kombat_2021": {
@@ -1124877,19 +1124853,19 @@
 "motoqueiro_fantasma_espirito_de_vinganca": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar07.s3.us-east-005.backblazeb2.com/Motoqueiro%20Fantasma%20Espirito%20de%20Vinganca%202011_71676.mp4"
 },
 "nao_alimente_as_criancas_2025": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar07.s3.us-east-005.backblazeb2.com/Nao%20Alimente%20As%20Criancas%202025_1103437.mp4"
 },
 "naruto_guardioes_do_reino_da_lua_crescente_2006": {
 "erro": "InvalidURL: URL can't contain control characters. '/Naruto Guardi\u00f5es do Reino da Lua Crescente 2006_18861.mp4' (found at",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar07.s3.us-east-005.backblazeb2.com/Naruto Guardiões do Reino da Lua Crescente 2006_18861.mp4"
 },
 "nuremberg_2025": {
@@ -1124909,7 +1124885,7 @@
 "o_demonio_que_habita_em_mim_2025": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-as100.s3.us-east-005.backblazeb2.com/O%20Demonio%20que%20Habita%20em%20Mim%202025_1052558.mp4"
 },
 "o_drama_2026": {
@@ -1124929,19 +1124905,19 @@
 "o_lorax_em_busca_da_trufala_perdida": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ai08.s3.us-east-005.backblazeb2.com/O%20Lorax%20Em%20Busca%20da%20Trufula%20Perdida%202012_73723.mp4"
 },
 "one_piece_episodio_skypiea_2018": {
 "erro": "InvalidURL: URL can't contain control characters. '/One Piece Episodio de Skypiea 2018_545742.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar08.s3.us-east-005.backblazeb2.com/One Piece Episodio de Skypiea 2018_545742.mp4"
 },
 "os_feiticeiros_de_waverly_place_o_filme_2009": {
 "erro": "InvalidURL: URL can't contain control characters. '/Os Feiticeiros de Waverly Place O Filme 2009_26736.mp4' (found at le",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:13Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Os Feiticeiros de Waverly Place O Filme 2009_26736.mp4"
 },
 "paixao_de_escritorio_2026": {
@@ -1124954,13 +1124930,13 @@
 "panico_5_2013": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:14Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Panico%205%202022_646385.mp4"
 },
 "panico_6_2014": {
 "erro": "InvalidURL: URL can't contain control characters. '/Panico 6 2023_934433.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:34Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Panico 6 2023_934433.mp4"
 },
 "paraisos_artificiais_2012": {
@@ -1125001,7 +1124977,7 @@
 "planeta_dos_macacos_a_guerra_2017": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Planeta%20dos%20Macacos%20A%20Guerra%202017_281338.mp4"
 },
 "ponto_sem_retorno_2026": {
@@ -1125014,13 +1124990,13 @@
 "predador_terras_selvagens_2025": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-as100.s3.us-east-005.backblazeb2.com/Predador%20Terras%20Selvagens%202025_1242898.mp4"
 },
 "presas_no_abismo_2025": {
 "erro": "InvalidURL: URL can't contain control characters. '/Presas do Abismo 2025_1388808.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Presas do Abismo 2025_1388808.mp4"
 },
 "primeiro_as_damas_2026": {
@@ -1125033,7 +1125009,7 @@
 "procurando_nemo_2003": {
 "erro": "InvalidURL: URL can't contain control characters. '/Procurando Nemo 2003_12.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Procurando Nemo 2003_12.mp4"
 },
 "quasimodo_a_alma_de_paris_2026": {
@@ -1125046,7 +1125022,7 @@
 "rampage_destruicao_total_2018": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/Rampage%20Destruicao%20Total%202018_427641.mp4"
 },
 "ray_gunn_2026": {
@@ -1125059,13 +1125035,13 @@
 "rec3_genesis_2012": {
 "erro": "InvalidURL: URL can't contain control characters. '/R E C 3 Genesis 2012_80280.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/R E C 3 Genesis 2012_80280.mp4"
 },
 "rec_2_possuidos_2009": {
 "erro": "InvalidURL: URL can't contain control characters. '/R E C 2 Possuidos 2009_10664.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar09.s3.us-east-005.backblazeb2.com/R E C 2 Possuidos 2009_10664.mp4"
 },
 "rede_toxica_2025": {
@@ -1125092,37 +1125068,37 @@
 "sexta_feira_13_1980": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ai10.s3.us-east-005.backblazeb2.com/SextaFeira%2013%202009_13207.mp4"
 },
 "sexta_feira_13_parte_4_capitulo_final_1984": {
 "erro": "InvalidURL: URL can't contain control characters. '/SextaFeira 13 Parte 4 O Capitulo Final 1984_9730.mp4' (found at leas",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/SextaFeira 13 Parte 4 O Capitulo Final 1984_9730.mp4"
 },
 "sexta_feira_13_parte_5_um_novo_comeco_1985": {
 "erro": "InvalidURL: URL can't contain control characters. '/SextaFeira 13 Parte 5 Um Novo Comeco 1985_9731.mp4' (found at least ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/SextaFeira 13 Parte 5 Um Novo Comeco 1985_9731.mp4"
 },
 "sexta_feira_13_parte_6_jason_vive_1986": {
 "erro": "InvalidURL: URL can't contain control characters. '/SextaFeira 13 Parte 6 Jason Vive 1986_10225.mp4' (found at least ' '",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/SextaFeira 13 Parte 6 Jason Vive 1986_10225.mp4"
 },
 "sexta_feira_13_parte_7_a_matanca_continua_1988": {
 "erro": "InvalidURL: URL can't contain control characters. '/SextaFeira 13 Parte 7 A Matanca Continua 1988_10281.mp4' (found at l",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/SextaFeira 13 Parte 7 A Matanca Continua 1988_10281.mp4"
 },
 "sexta_feira_13_um_novo_comeco_parte_5_1985": {
 "erro": "InvalidURL: URL can't contain control characters. '/SextaFeira 13 Parte 5 Um Novo Comeco 1985_9731.mp4' (found at least ",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/SextaFeira 13 Parte 5 Um Novo Comeco 1985_9731.mp4"
 },
 "snoopy_apresenta_12_dias_do_beagle_2026": {
@@ -1125135,13 +1125111,13 @@
 "sobrenatural_capitulo_2_2013": {
 "erro": "InvalidURL: URL can't contain control characters. '/Sobrenatural Capitulo 2 2013_91586.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:35Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar10.s3.us-east-005.backblazeb2.com/Sobrenatural Capitulo 2 2013_91586.mp4"
 },
 "sonic_2_o_filme_2022": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:36Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ai10.s3.us-east-005.backblazeb2.com/Sonic%202%20O%20Filme%202022_675353.mp4"
 },
 "soulm8te_2026": {
@@ -1125189,7 +1125165,7 @@
 "tarzan_a_evolucao_da_lenda_2013": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:36Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ar01.s3.us-east-005.backblazeb2.com/365%20Dias%202020_664413.mp4"
 },
 "the_sadness_2021": {
@@ -1125202,7 +1125178,7 @@
 "titanic_1997": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:36Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ar75.s3.us-east-005.backblazeb2.com/Titanic%201997_597.mp4"
 },
 "todo_mundo_em_panico_6_2026": {
@@ -1125271,7 +1125247,7 @@
 "tt0025878": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:42Z",
+"quando": "2026-12-29T05:03:24Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0025878.mp4"
 },
 "tt0026138": {
@@ -1135000,7 +1134976,7 @@
 "tt0103596": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:41Z",
+"quando": "2026-12-29T05:03:25Z",
 "url": "http://hd5.oneplayer.site/token/FHD5/tt0103596.mp4"
 },
 "tt0103617": {
@@ -1136959,7 +1136935,7 @@
 "tt0110950": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:40Z",
+"quando": "2026-12-29T05:03:23Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0110950.mp4"
 },
 "tt0110978": {
@@ -1139121,7 +1139097,7 @@
 "tt0119080": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:41Z",
+"quando": "2026-12-29T05:03:23Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0119080.mp4"
 },
 "tt0119081": {
@@ -1140555,7 +1140531,7 @@
 "tt0127723": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:41Z",
+"quando": "2026-12-29T05:03:23Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt0127723.mp4"
 },
 "tt0128278": {
@@ -1143984,7 +1143960,7 @@
 "tt0266915": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:36Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD3/tt0266915.mp4"
 },
 "tt0266987": {
@@ -1162484,7 +1162460,7 @@
 "tt1781769": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:42Z",
+"quando": "2026-12-29T05:03:24Z",
 "url": "http://fhd1.oneplayer.site/ertg43r5g34ty34yt543t43wer234t34y3s7/FHD10/tt1781769.mp4"
 },
 "tt1781922": {
@@ -1190707,7 +1190683,7 @@
 "tt8652818": {
 "erro": "resolu\u00e7\u00e3o n\u00e3o encontrada",
 "q": "",
-"quando": "2026-12-29T04:58:41Z",
+"quando": "2026-12-29T05:03:23Z",
 "url": "http://fhd4.oneplayer.site/343rt342wtg34wetg34retg4rgh5kh4/FHD4/tt8652818.mp4"
 },
 "tt8655470": {
@@ -1195074,79 +1195050,79 @@
 "v_h_s_beyond_2024": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-as11.s3.us-east-005.backblazeb2.com/VHS%20Alem%202024_1190868.mp4"
 },
 "valente_2012": {
 "erro": "InvalidURL: URL can't contain control characters. '/Valente 2012_62177.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:36Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/Valente 2012_62177.mp4"
 },
 "velozes_e_furiosos_7_2015": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/Velozes%20Furiosos%207%202015_168259.mp4"
 },
 "vingadores_era_de_ultron_2015": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-as10.s3.us-east-005.backblazeb2.com/Vingadores%20Era%20de%20Ultron%202015_99861.mp4"
 },
 "vingadores_guerra_infinita_2018": {
 "erro": "HTTPError: HTTP Error 400: ",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ai12.s3.us-east-005.backblazeb2.com/Vingadores%20Guerra%20Infinita%202018_299536.mp4"
 },
 "wicked_parte_2025": {
 "erro": "InvalidURL: URL can't contain control characters. '/Wicked Parte II 2025_967941.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/Wicked Parte II 2025_967941.mp4"
 },
 "x_men_2_2003": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men 2 2003_36658.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men 2 2003_36658.mp4"
 },
 "x_men_apocalipse_2016": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men Apocalipse 2016_246655.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men Apocalipse 2016_246655.mp4"
 },
 "x_men_dias_de_um_futuro_esquecido_2014": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men Dias de um Futuro Esquecido 2014_127585.mp4' (found at least '",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men Dias de um Futuro Esquecido 2014_127585.mp4"
 },
 "x_men_fenix_negra_2019": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men Fenix Negra 2019_320288.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men Fenix Negra 2019_320288.mp4"
 },
 "x_men_o_confronto_final_2006": {
 "erro": "InvalidURL: URL can't contain control characters. '/X X-Men O Confronto Final 2006_36668.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X X-Men O Confronto Final 2006_36668.mp4"
 },
 "x_men_origens_wolverine_2009": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men Origens Wolverine 2009_2080.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:16Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men Origens Wolverine 2009_2080.mp4"
 },
 "x_men_primeira_classe_2011": {
 "erro": "InvalidURL: URL can't contain control characters. '/X Men Primeira Classe 2011_49538.mp4' (found at least ' ')",
 "q": "",
-"quando": "2026-12-29T04:58:37Z",
+"quando": "2026-12-29T05:03:17Z",
 "url": "https://filmes-ar11.s3.us-east-005.backblazeb2.com/X Men Primeira Classe 2011_49538.mp4"
 },
 "yellow_mirror_a_realidade_paralela_de_homer_2026": {
