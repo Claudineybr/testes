@@ -140315,7 +140315,7 @@
   "de_repete_30_2004": {
     "fonte": "nao_achou",
     "nome": "De Repete 30 (2004)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "de_volta_para_o_futuro_3_1990": {
@@ -140372,6 +140372,13 @@
     "nome": "Five Hights At Freddy S 2",
     "tentativas": 1,
     "v": 2
+  },
+  "five_nights_at_freddys_2": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "Five Nights At Freddys 2",
+    "poster": "https://image.tmdb.org/t/p/w500/12H82Xrr2ijDF0lJWUarqGFV7bC.jpg",
+    "tmdb_id": 1228246
   },
   "freddy_vs_jason_2003": {
     "det_v": 2,
@@ -140432,7 +140439,7 @@
   "hereditario_2018": {
     "det_v": 2,
     "fonte": "tmdb",
-    "nome": "Hereditário() (2018)",
+    "nome": "Hereditário (2018)",
     "poster": "https://image.tmdb.org/t/p/w500/x9tUYQj6WrdVwoKimSdoMzkDABS.jpg",
     "tmdb_id": 493922
   },
@@ -140516,13 +140523,13 @@
   "liga_da_justica_de_zack_2021": {
     "fonte": "nao_achou",
     "nome": "Liga Da Justica De Zack (2021)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "lowlifes_2021": {
     "fonte": "nao_achou",
     "nome": "lowlifes (2021)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "masterplan_2026": {
@@ -140655,6 +140662,12 @@
     "tentativas": 1,
     "v": 2
   },
+  "o_lorax_em_busca_da_trufala_perdida": {
+    "fonte": "nao_achou",
+    "nome": "O Lorax Em Busca Da Trufala Perdida",
+    "tentativas": 1,
+    "v": 2
+  },
   "one_piece_episodio_skypiea_2018": {
     "det_v": 2,
     "fonte": "tmdb",
@@ -140679,13 +140692,13 @@
   "panico_5_2013": {
     "fonte": "nao_achou",
     "nome": "Panico 5 (2013)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "panico_6_2014": {
     "fonte": "nao_achou",
     "nome": "Panico 6 (2014)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "paraisos_artificiais_2012": {
@@ -140746,7 +140759,7 @@
   "presas_no_abismo_2025": {
     "fonte": "nao_achou",
     "nome": "Presas No Abismo (2025)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "primeiro_as_damas_2026": {
@@ -324256,7 +324269,7 @@
   "sexta_feira_13_um_novo_comeco_parte_5_1985": {
     "fonte": "nao_achou",
     "nome": "Sexta Feira 13 Um Novo Comeco Parte 5 (1985)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "snoopy_apresenta_12_dias_do_beagle_2026": {
@@ -324311,7 +324324,7 @@
   "super_mario_bros_2023": {
     "fonte": "nao_achou",
     "nome": "Super Mario Bros (2023)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "super_mario_galaxy_o_filme_2026": {
@@ -324331,7 +324344,7 @@
   "the_sadness_2021": {
     "fonte": "nao_achou",
     "nome": "The Sadness (2021)",
-    "tentativas": 1,
+    "tentativas": 2,
     "v": 2
   },
   "titanic_1997": {
@@ -404267,12 +404280,26 @@
     "poster": "https://image.tmdb.org/t/p/w500/w4mvEKtjawXdYaq1bORuodLX6ti.jpg",
     "tmdb_id": 320288
   },
+  "x_men_o_confronto_final_2006": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men O Confronto Final (2006)",
+    "poster": "https://image.tmdb.org/t/p/w500/rcPewUA6Lszt25wIa1nkW3A82JX.jpg",
+    "tmdb_id": 36668
+  },
   "x_men_origens_wolverine_2009": {
     "det_v": 2,
     "fonte": "tmdb",
     "nome": "X Men Origens Wolverine (2009)",
     "poster": "https://image.tmdb.org/t/p/w500/a3V6xhrI4gpMv4MI5RKj9AtK3Nf.jpg",
     "tmdb_id": 2080
+  },
+  "x_men_primeira_classe_2011": {
+    "det_v": 2,
+    "fonte": "tmdb",
+    "nome": "X Men Primeira Classe (2011)",
+    "poster": "https://image.tmdb.org/t/p/w500/hMVzCXh2vmCMzZS2mM2QvMqQZZs.jpg",
+    "tmdb_id": 49538
   },
   "yellow_mirror_a_realidade_paralela_de_homer_2026": {
     "det_v": 2,
