@@ -1,1 +1,8 @@
-102625 | Ana -> TMDB 102625 | Ana (2020) | 3 temp. no TMDB, 3 no txt
+124124 | Café com Aroma de Mulher -> TMDB 124124 | Café com Aroma de Mulher (2021) | 1 temp. no TMDB, 1 no txt
+210955 | First Love -> TMDB 210955 | First Love (2022) | 1 temp. no TMDB, 1 no txt
+301376 | Páginas da Vida -> TMDB 301376 | Páginas da Vida (2026) | 3 temp. no TMDB, 1 no txt
+330129 | A Mulher Proibida -> TMDB 330129 | A Mulher Proibida (2026) | 1 temp. no TMDB, 1 no txt
+58142 | Paraíso -> TMDB 58142 | Paraíso (2021) | 2 temp. no TMDB, 1 no txt
+70496 | Riviera -> TMDB 70496 | Riviera (2017) | 3 temp. no TMDB, 3 no txt
+79240 | O Monstro do Pântano -> TMDB 79240 | Monstro do Pântano (2019) | 1 temp. no TMDB, 1 no txt
+82092 | Grand Hôtel -> TMDB 82092 | Grand Hotel (2019) | 1 temp. no TMDB, 1 no txt
